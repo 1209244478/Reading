@@ -1,6 +1,8 @@
 package com.wrz.reading.ui.read.compose
 
+import android.content.Context
 import android.graphics.Typeface
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.ViewGroup
@@ -14,8 +16,10 @@ import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.wrz.reading.R
 import com.wrz.reading.app.MyApplication
+import com.wrz.reading.ui.read.data.ComicDatabase
 import com.wrz.reading.ui.read.model.Comic
 import com.wrz.reading.ui.read.model.FileType
+import com.wrz.reading.ui.read.utils.FileUtils
 import com.wrz.reading.ui.read.utils.VideoUtils
 import java.io.File
 
@@ -51,7 +55,7 @@ internal fun ComicCover(
     )
 }
 
-private fun createCoverView(context: android.content.Context, isTv: Boolean): FrameLayout {
+private fun createCoverView(context: Context, isTv: Boolean): FrameLayout {
     val frame = FrameLayout(context)
     if (isTv) {
         frame.setBackgroundColor(ContextCompat.getColor(context, R.color.tv_surface_alt))
@@ -108,7 +112,25 @@ private fun bindCover(view: FrameLayout, comic: Comic) {
     title.text = ""
 
     val coverPath = comic.coverPath
-    if (!coverPath.isNullOrEmpty()) {
+    if (!File(coverPath).exists() && File(comic.path).isDirectory) {
+        VideoUtils.runOnIoThread {
+            val firstImage = FileUtils.getFirstImageFile(File(comic.path))
+            var newCover: String
+            if (firstImage == null) {
+                val firstVideo = FileUtils.getFirstVideoFile(File(comic.path))
+
+                val bitmap = VideoUtils.extractThumbnail(firstVideo)
+                if (bitmap == null) return@runOnIoThread
+                val savedPath = VideoUtils.saveThumbnail(bitmap, comic.title)
+                newCover = savedPath
+            } else {
+                newCover = firstImage.path
+            }
+            ComicDatabase.updateCover(comic.id, newCover)
+        }
+    }
+
+    if (!coverPath.isNullOrEmpty() && File(coverPath).exists()) {
         Glide.with(image)
             .load(coverPath)
             .placeholder(R.drawable.ic_launcher_background)

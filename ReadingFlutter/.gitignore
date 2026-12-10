@@ -1,0 +1,61 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Rust 编译产物（target 下有上千个 .o/rlib，绝不入库；原生 .so 例外见下）
+/rust/target/
+
+# 构建/中间产物（历史遺留）
+**/build/
+**/.gradle/
+**/captures/
+**/.cxx/
+**/intermediates/
+
+# 注意：android/app/src/main/jniLibs/**/*.so 是项目必需的预编译原生库，
+# 未忽略，需要随源码一起入库（apk 构建时直接打包）。

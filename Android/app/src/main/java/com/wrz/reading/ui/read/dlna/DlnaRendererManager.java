@@ -36,16 +36,13 @@ import java.util.UUID;
 
 /**
  * DLNA 投屏接收端（MediaRenderer）管理器（单例）。
- *
  * 职责：绑定 Cling 的 AndroidUpnpService（与 {@link DlnaManager} 独立的 ServiceConnection，
  * 同一服务可被多次绑定），构建并注册本机 MediaRenderer 设备（含 AVTransport 与
  * RenderingControl 两个服务），接收控制点的播放控制指令并转发给当前注册的
  * {@link PlayerBridge}（即接收模式的 VideoPlayerActivity）。
- *
  * 接收方式（{@link ReceiveMode}）持久化在独立 SharedPreferences 中，{@link #start(Context)}
  * 按当前方式启停对应协议（DLNA / WrzCast / AirPlay）；Chromecast 接收端受认证硬件限制
  * 暂未实现，仅保留扩展入口。
- *
  * 线程模型：AVTransport/RenderingControl 动作由 Cling 后台线程调用，状态字段使用 volatile
  * 保证可见性；对 ExoPlayer 的操作（play/pause/seek/setUri）通过主线程 Handler 派发，
  * 因为 ExoPlayer 只能在主线程访问。
@@ -525,23 +522,9 @@ public class DlnaRendererManager {
         if (appContext == null) {
             return;
         }
-        /*activityLaunched = true;*/
 
         activityLaunched = VideoPlayerActivity.RenderStart(appContext,
-                currentUri, currentTitle, currentCasterName, true);
-
-        /*Intent intent = new Intent(appContext, VideoPlayerActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        intent.putExtra(VideoPlayerActivity.EXTRA_RECEIVER_MODE, true);
-        intent.putExtra(VideoPlayerActivity.EXTRA_CAST_URI, currentUri);
-        intent.putExtra(VideoPlayerActivity.EXTRA_CAST_TITLE, currentTitle);
-        intent.putExtra(VideoPlayerActivity.EXTRA_CASTER_NAME, currentCasterName);
-        try {
-            appContext.startActivity(intent);
-        } catch (Exception e) {
-            Log.w(TAG, "启动接收 Activity 失败", e);
-            activityLaunched = false;
-        }*/
+                currentUri, currentTitle, currentCasterName);
     }
 
     // ===== 状态查询（返回响应 Bean） =====
@@ -673,7 +656,7 @@ public class DlnaRendererManager {
                 try {
                     wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "dlna-renderer-cpu");
                     wakeLock.setReferenceCounted(false);
-                    wakeLock.acquire();
+                    wakeLock.acquire(10*60*1000L /*10 minutes*/);
                 } catch (Exception e) {
                     Log.w(TAG, "获取 WakeLock 失败", e);
                     wakeLock = null;

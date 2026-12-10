@@ -42,6 +42,7 @@ public class CollectionFragment extends BaseFragment {
      * 未分组集合的特殊 ID
      */
     public static final long UNCATEGORIZED_ID = -1L;
+    public static final long ALL_ID = -2L;
     public static final String ARG_COLLECTION_ID = "collectionId";
     public static final String ARG_COLLECTION_NAME = "collectionName";
 
@@ -191,17 +192,27 @@ public class CollectionFragment extends BaseFragment {
         threadPool.execute(() -> {
             // 阶段一：仅查库构建列表并立即渲染，进页不再等待体积统计
             List<Collection> collections = MyApplication.comicDatabase.collectionDao().getAllCollections();
-            List<Comic> comics = MyApplication.comicDatabase.comicDao().getUncategorizedComics();
-            int uncategorizedCount = comics.size();
+            List<Comic> uncategorizedComics = MyApplication.comicDatabase.comicDao().getUncategorizedComics();
+            List<Comic> allComics = MyApplication.comicDatabase.comicDao().getAllComics();
+
 
             // 在后台线程构建临时列表，避免与主线程 Adapter 访问竞态
             ArrayList<CollectionItem> tempList = new ArrayList<>();
-            // 未分组入口始终置顶；体积先沿用上次统计值，阶段二修正
+
+            // 全部组入口始终置顶；体积先沿用上次统计值，阶段二修正
+            Collection all = new Collection();
+            all.setId(ALL_ID);
+            all.setName("全部");
+            all.setCacheSize(0);
+            tempList.add(new CollectionItem(all, allComics.size()));
+
+            // 未分组入口始终置第二；体积先沿用上次统计值，阶段二修正
             Collection uncategorized = new Collection();
             uncategorized.setId(UNCATEGORIZED_ID);
             uncategorized.setName("未分组");
             uncategorized.setCacheSize(lastUncategorizedCacheSize);
-            tempList.add(new CollectionItem(uncategorized, uncategorizedCount));
+            tempList.add(new CollectionItem(uncategorized, uncategorizedComics.size()));
+
 
             for (Collection c : collections) {
                 int count = MyApplication.comicDatabase.collectionDao().getComicCountInCollection(c.getId());
@@ -235,9 +246,9 @@ public class CollectionFragment extends BaseFragment {
             });
 
             // 阶段二：统计未分组体积（递归遍历解压目录，重磁盘 IO），完成后仅刷新「未分组」项
-            ComicSizeCalculator.calculate(comics);
+            ComicSizeCalculator.calculate(uncategorizedComics);
             long totalSize = 0;
-            for (Comic c : comics) {
+            for (Comic c : uncategorizedComics) {
                 totalSize += c.getCacheSize();
             }
             lastUncategorizedCacheSize = totalSize;

@@ -1,6 +1,7 @@
 package com.wrz.reading.ui.read.activity;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.media.AudioManager;
 import android.os.Handler;
@@ -9,6 +10,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.OptIn;
@@ -30,7 +32,22 @@ import com.wrz.reading.ui.read.dlna.DlnaManager;
 @OptIn(markerClass = UnstableApi.class)
 public class GestureHandler {
 
-    private final VideoPlayerActivity host;
+    /**
+     * 手势宿主：本地播放页与投屏接收页共用同一套手势。
+     */
+    public interface GestureHost {
+        ExoPlayer getPlayer();
+
+        PlayerView getPlayerView();
+
+        TextView getGestureIndicator();
+
+        /** 锁定时吞掉所有手势（接收页无锁定，返回 false） */
+        boolean isControlsLocked();
+    }
+
+    private final GestureHost host;
+    private final Activity activity;
     // 统一主线程 Handler：长按连续快进/手势提示自动隐藏共用
     private final Handler mainHandler;
 
@@ -72,12 +89,12 @@ public class GestureHandler {
     private final Runnable longSeekRunnable = new Runnable() {
         @Override
         public void run() {
-            if (host.player == null /*|| host.isCasting*/) return;
-            long dur = host.player.getDuration();
+            if (host.getPlayer() == null /*|| host.isCasting*/) return;
+            long dur = host.getPlayer().getDuration();
             if (dur <= 0) return;
-            long target = host.player.getCurrentPosition() + (longSeekForward ? LONG_TAP_SEEK_MS : -LONG_TAP_SEEK_MS);
+            long target = host.getPlayer().getCurrentPosition() + (longSeekForward ? LONG_TAP_SEEK_MS : -LONG_TAP_SEEK_MS);
             target = Math.max(0, Math.min(target, dur));
-            host.player.seekTo(target);
+            host.getPlayer().seekTo(target);
             showGestureHint((longSeekForward ? "▶ " : "◀ ") + DlnaManager.formatTimeReadable(target));
             mainHandler.postDelayed(this, LONG_TAP_REPEAT_INTERVAL_MS);
         }
@@ -91,14 +108,15 @@ public class GestureHandler {
     private final Runnable hideHintRunnable = new Runnable() {
         @Override
         public void run() {
-            if (host.gesture_indicator != null) {
-                host.gesture_indicator.setVisibility(View.GONE);
+            if (host.getGestureIndicator() != null) {
+                host.getGestureIndicator().setVisibility(View.GONE);
             }
         }
     };
 
-    public GestureHandler(VideoPlayerActivity host, Handler mainHandler) {
+    public GestureHandler(GestureHost host, Activity activity, Handler mainHandler) {
         this.host = host;
+        this.activity = activity;
         this.mainHandler = mainHandler;
     }
 
@@ -121,61 +139,61 @@ public class GestureHandler {
      */
     @SuppressLint("ClickableViewAccessibility")
     public void setupGestures() {
-        audioManager = (AudioManager) host.getSystemService(Context.AUDIO_SERVICE);
+        audioManager = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
         if (audioManager != null) {
             streamMaxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
         }
-        gestureDetector = new GestureDetector(host, new GestureDetector.SimpleOnGestureListener() {
+        gestureDetector = new GestureDetector(activity, new GestureDetector.SimpleOnGestureListener() {
             @OptIn(markerClass = UnstableApi.class)
             @Override
             public boolean onSingleTapConfirmed(@NonNull MotionEvent e) {
-                if (host.player_view.isControllerFullyVisible()) {
-                    host.player_view.hideController();
+                if (host.getPlayerView().isControllerFullyVisible()) {
+                    host.getPlayerView().hideController();
                 } else {
-                    host.player_view.showController();
+                    host.getPlayerView().showController();
                 }
                 return true;
             }
 
             @Override
             public void onLongPress(@NonNull MotionEvent e) {
-                if (host.player == null /*|| host.isCasting*/) return;
-                long dur = host.player.getDuration();
+                if (host.getPlayer() == null /*|| host.isCasting*/) return;
+                long dur = host.getPlayer().getDuration();
                 if (dur <= 0) return;
-                longSeekForward = e.getX() >= host.player_view.getWidth() / 2f;
+                longSeekForward = e.getX() >= host.getPlayerView().getWidth() / 2f;
                 longSeekRunnable.run(); // 立即执行一次
             }
 
             @Override
             public boolean onDoubleTap(@NonNull MotionEvent e) {
-                if (host.player == null /*|| host.isCasting*/) return true;
-                long dur = host.player.getDuration();
+                if (host.getPlayer() == null /*|| host.isCasting*/) return true;
+                long dur = host.getPlayer().getDuration();
                 if (dur <= 0) return true;
 
-                if (e.getX() < host.player_view.getWidth() / 3f) {
-                    long target = host.player.getCurrentPosition() - DOUBLE_TAP_SEEK_MS;
+                if (e.getX() < host.getPlayerView().getWidth() / 3f) {
+                    long target = host.getPlayer().getCurrentPosition() - DOUBLE_TAP_SEEK_MS;
                     target = Math.max(0, Math.min(target, dur));
-                    host.player.seekTo(target);
+                    host.getPlayer().seekTo(target);
                     showGestureHint(("◀ ")
                             + DlnaManager.formatTimeReadable(target));
-                } else if (e.getX() > (2 * host.player_view.getWidth()) / 3f) {
-                    long target = host.player.getCurrentPosition() + DOUBLE_TAP_SEEK_MS;
+                } else if (e.getX() > (2 * host.getPlayerView().getWidth()) / 3f) {
+                    long target = host.getPlayer().getCurrentPosition() + DOUBLE_TAP_SEEK_MS;
                     target = Math.max(0, Math.min(target, dur));
-                    host.player.seekTo(target);
+                    host.getPlayer().seekTo(target);
                     showGestureHint(("▶ ")
                             + DlnaManager.formatTimeReadable(target));
                 } else {
-                    if (host.player.isPlaying()) {
-                        host.player.pause();
+                    if (host.getPlayer().isPlaying()) {
+                        host.getPlayer().pause();
                     } else {
-                        host.player.setPlayWhenReady(true);
+                        host.getPlayer().setPlayWhenReady(true);
                     }
                 }
 
                 return true;
             }
         });
-        host.player_view.setOnTouchListener((v, event) -> handleGestureTouch(event));
+        host.getPlayerView().setOnTouchListener((v, event) -> handleGestureTouch(event));
     }
 
     private boolean handleGestureTouch(MotionEvent event) {
@@ -184,7 +202,7 @@ public class GestureHandler {
             gestureMode = MODE_NONE;
             return true;
         }
-        if (host.player == null /*|| host.isCasting*/) {
+        if (host.getPlayer() == null /*|| host.isCasting*/) {
             gestureMode = MODE_NONE;
             return false;
         }
@@ -197,11 +215,11 @@ public class GestureHandler {
             case MotionEvent.ACTION_DOWN:
                 downX = x;
                 downY = y;
-                leftHalf = downX < host.player_view.getWidth() / 2f;
+                leftHalf = downX < host.getPlayerView().getWidth() / 2f;
                 gestureMode = MODE_NONE;
-                seekStartPosMs = host.player.getCurrentPosition();
+                seekStartPosMs = host.getPlayer().getCurrentPosition();
                 seekTargetPosMs = seekStartPosMs;
-                startBrightness = host.getWindow().getAttributes().screenBrightness;
+                startBrightness = activity.getWindow().getAttributes().screenBrightness;
                 if (startBrightness < 0) startBrightness = 0.5f; // 未设过则按 50% 起算
                 startVolume = audioManager != null
                         ? audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) : 0;
@@ -210,29 +228,29 @@ public class GestureHandler {
             case MotionEvent.ACTION_MOVE: {
                 float dx = x - downX;
                 float dy = y - downY;
-                float slop = ViewConfiguration.get(host).getScaledTouchSlop();
+                float slop = ViewConfiguration.get(activity).getScaledTouchSlop();
                 if (gestureMode == MODE_NONE) {
                     if (Math.abs(dx) > slop && Math.abs(dx) > Math.abs(dy)
-                            && host.player.getDuration() > 0) {
+                            && host.getPlayer().getDuration() > 0) {
                         gestureMode = MODE_SEEK;
                     } else if (Math.abs(dy) > slop && Math.abs(dy) > Math.abs(dx)) {
                         gestureMode = leftHalf ? MODE_BRIGHTNESS : MODE_VOLUME;
                     }
                 }
                 if (gestureMode == MODE_SEEK) {
-                    long dur = host.player.getDuration();
-                    long delta = (long) (dx / host.player_view.getWidth() * SWIPE_SEEK_MS_PER_WIDTH);
+                    long dur = host.getPlayer().getDuration();
+                    long delta = (long) (dx / host.getPlayerView().getWidth() * SWIPE_SEEK_MS_PER_WIDTH);
                     long target = seekStartPosMs + delta;
                     target = Math.max(0, Math.min(target, dur));
                     seekTargetPosMs = target;
                     showGestureHint(DlnaManager.formatTimeReadable(target)
                             + " / " + DlnaManager.formatTimeReadable(dur));
                 } else if (gestureMode == MODE_BRIGHTNESS) {
-                    float b = startBrightness - dy / host.player_view.getHeight();
+                    float b = startBrightness - dy / host.getPlayerView().getHeight();
                     applyBrightness(Math.max(0f, Math.min(1f, b)));
                 } else if (gestureMode == MODE_VOLUME) {
                     int v = startVolume
-                            - (int) (dy / host.player_view.getHeight() * streamMaxVolume);
+                            - (int) (dy / host.getPlayerView().getHeight() * streamMaxVolume);
                     applyVolume(Math.max(0, Math.min(v, streamMaxVolume)));
                 }
                 break;
@@ -242,7 +260,7 @@ public class GestureHandler {
             case MotionEvent.ACTION_CANCEL:
                 mainHandler.removeCallbacks(longSeekRunnable);
                 if (gestureMode == MODE_SEEK) {
-                    host.player.seekTo(seekTargetPosMs);
+                    host.getPlayer().seekTo(seekTargetPosMs);
                 }
                 gestureMode = MODE_NONE;
                 break;
@@ -253,22 +271,22 @@ public class GestureHandler {
     }
 
     private void applyBrightness(float b) {
-        WindowManager.LayoutParams lp = host.getWindow().getAttributes();
+        WindowManager.LayoutParams lp = activity.getWindow().getAttributes();
         lp.screenBrightness = b;
-        host.getWindow().setAttributes(lp);
-        showGestureHint(host.getString(R.string.msg_brightness, (int) (b * 100)));
+        activity.getWindow().setAttributes(lp);
+        showGestureHint(activity.getString(R.string.msg_brightness, (int) (b * 100)));
     }
 
     private void applyVolume(int v) {
         if (audioManager == null) return;
         audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0);
-        showGestureHint(host.getString(R.string.msg_volume, streamMaxVolume > 0 ? v * 100 / streamMaxVolume : 0));
+        showGestureHint(activity.getString(R.string.msg_volume, streamMaxVolume > 0 ? v * 100 / streamMaxVolume : 0));
     }
 
     private void showGestureHint(String text) {
-        if (host.gesture_indicator == null) return;
-        host.gesture_indicator.setText(text);
-        host.gesture_indicator.setVisibility(View.VISIBLE);
+        if (host.getGestureIndicator() == null) return;
+        host.getGestureIndicator().setText(text);
+        host.getGestureIndicator().setVisibility(View.VISIBLE);
         mainHandler.removeCallbacks(hideHintRunnable);
         mainHandler.postDelayed(hideHintRunnable, GESTURE_HINT_HIDE_MS);
     }

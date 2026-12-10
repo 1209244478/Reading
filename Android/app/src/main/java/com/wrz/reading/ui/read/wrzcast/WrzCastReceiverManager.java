@@ -433,7 +433,7 @@ public class WrzCastReceiverManager {
             return;
         }
         activityLaunched = VideoPlayerActivity.RenderStart(
-                appContext, currentUri, currentTitle, currentCaster, true);
+                appContext, currentUri, currentTitle, currentCaster);
     }
 
     // ===== PlayerBridge 注册 =====

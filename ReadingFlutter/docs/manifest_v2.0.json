@@ -1,0 +1,51 @@
+{
+  "version": "v2.0",
+  "pages": [
+    "shelf",
+    "collection_detail",
+    "image_reader",
+    "pdf_reader",
+    "epub_reader",
+    "video_player",
+    "wheel",
+    "wheel_editor",
+    "random",
+    "settings",
+    "download_list",
+    "remote_import"
+  ],
+  "routes": [
+    "/shelf",
+    "/collection/:id",
+    "/reader/:id",
+    "/wheel",
+    "/wheel/edit/:id",
+    "/wheel/edit/new",
+    "/random",
+    "/settings",
+    "/downloads",
+    "/remote-import/:collectionId"
+  ],
+  "c_abi_symbols": [
+    "core_version",
+    "core_free_string",
+    "core_scan_directory",
+    "core_inspect_archive",
+    "core_weighted_pick",
+    "core_flip_coin",
+    "core_random_ints",
+    "core_local_ip",
+    "core_start_upload_server",
+    "core_stop_upload_server"
+  ],
+  "db_version": 2,
+  "db_tables": ["collections", "comics", "wheels", "wheel_templates", "download_tasks"],
+  "features_v2": [
+    "pdf_reader",
+    "epub_reader",
+    "video_player",
+    "resumable_download",
+    "remote_qr_import"
+  ],
+  "notes": "V1 MVP + V2 全功能；V3 待做投屏/TV/数据迁移"
+}

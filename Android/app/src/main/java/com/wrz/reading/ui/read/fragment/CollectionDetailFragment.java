@@ -230,10 +230,11 @@ public class CollectionDetailFragment extends BaseFragment {
         tvBtnShare = findId(R.id.tv_btn_share);
     }
 
+    public String collectionName = "";
+
     @Override
     public void initData() {
         Bundle args = getArguments();
-        String collectionName = "";
         if (args != null) {
             collectionId = args.getLong(CollectionFragment.ARG_COLLECTION_ID, CollectionFragment.UNCATEGORIZED_ID);
             collectionName = args.getString(CollectionFragment.ARG_COLLECTION_NAME, "");
@@ -244,13 +245,12 @@ public class CollectionDetailFragment extends BaseFragment {
         navController = NavHostFragment.findNavController(this);
 
         if (tvDetailTitle != null) {
-            tvDetailTitle.setText(collectionName.isEmpty()
-                    ? getString(R.string.uncategorized) : collectionName);
+            tvDetailTitle.setText(returnCollectionName());
         }
 
         // 设置 Toolbar 标题与返回按钮（手机/平板布局；电视端使用独立操作块）
         if (mCommonToolbar != null) {
-            mCommonToolbar.setTitle(collectionName.isEmpty() ? getString(R.string.uncategorized) : collectionName);
+            mCommonToolbar.setTitle(returnCollectionName());
             mCommonToolbar.setNavigationOnClickListener(v -> navController.navigateUp());
             // 挂载溢出菜单并处理点击
             mCommonToolbar.inflateMenu(R.menu.collection_detail_menu);
@@ -297,6 +297,16 @@ public class CollectionDetailFragment extends BaseFragment {
         btnEditName.setVisibility(View.GONE);
 
         loadComics();
+    }
+
+    private String returnCollectionName() {
+        if (collectionId == CollectionFragment.UNCATEGORIZED_ID) {
+            return getString(R.string.uncategorized);
+        } else if (collectionId == CollectionFragment.ALL_ID) {
+            return getString(R.string.category_all);
+        } else {
+            return collectionName;
+        }
     }
 
     @Override
@@ -441,6 +451,8 @@ public class CollectionDetailFragment extends BaseFragment {
             List<Comic> comics;
             if (collectionId == CollectionFragment.UNCATEGORIZED_ID) {
                 comics = MyApplication.comicDatabase.comicDao().getUncategorizedComics();
+            } else if (collectionId == CollectionFragment.ALL_ID) {
+                comics = MyApplication.comicDatabase.comicDao().getAllComics();
             } else {
                 comics = MyApplication.comicDatabase.comicDao().getComicsByCollection(collectionId);
             }
@@ -456,7 +468,7 @@ public class CollectionDetailFragment extends BaseFragment {
             if (!useDiff) {
                 // 全量加载：统计体积（重磁盘 IO，含 fileSize/isDirectory 预计算）并持久化集合总大小
                 long[] totalSize = ComicSizeCalculator.calculate(comics);
-                if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
+                if (collectionId != CollectionFragment.UNCATEGORIZED_ID && collectionId != CollectionFragment.ALL_ID) {
                     updateCollectionSizeInDb(collectionId, totalSize[0], totalSize[1]);
                 }
             }
@@ -502,7 +514,7 @@ public class CollectionDetailFragment extends BaseFragment {
      * 体积统计（重磁盘 IO）在共享线程池执行，避免阻塞数据库单线程。
      */
     private void persistCollectionSize(long targetCollectionId) {
-        if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID) {
+        if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID || targetCollectionId == CollectionFragment.ALL_ID) {
             return; // 未分组没有集合记录，无需持久化
         }
         threadPool.execute(() -> {

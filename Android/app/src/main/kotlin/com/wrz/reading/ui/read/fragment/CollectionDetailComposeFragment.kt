@@ -2,8 +2,6 @@ package com.wrz.reading.ui.read.fragment
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Bitmap
-import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
@@ -228,6 +226,8 @@ class CollectionDetailComposeFragment : BaseFragment() {
         threadPool.execute {
             val comics = if (collectionId == CollectionFragment.UNCATEGORIZED_ID) {
                 MyApplication.comicDatabase.comicDao().getUncategorizedComics()
+            } else if (collectionId == CollectionFragment.ALL_ID) {
+                MyApplication.comicDatabase.comicDao().getAllComics()
             } else {
                 MyApplication.comicDatabase.comicDao().getComicsByCollection(collectionId)
             }
@@ -242,7 +242,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
 
             if (!useDiff) {
                 val totalSize = ComicSizeCalculator.calculate(comics)
-                if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
+                if (collectionId != CollectionFragment.UNCATEGORIZED_ID && collectionId != CollectionFragment.ALL_ID) {
                     updateCollectionSizeInDb(collectionId, totalSize[0], totalSize[1])
                 }
             }
@@ -606,7 +606,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
     }
 
     private fun persistCollectionSize(targetCollectionId: Long) {
-        if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID) return
+        if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID || targetCollectionId == CollectionFragment.ALL_ID) return
         threadPool.execute {
             val comics = MyApplication.comicDatabase.comicDao()
                 .getComicsByCollection(targetCollectionId)

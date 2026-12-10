@@ -1,6 +1,7 @@
 package com.wrz.reading.ui.read.adapter;
 
 import android.graphics.Bitmap;
+import android.util.Log;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 
@@ -57,11 +58,12 @@ public class ComicAdapter extends BaseQuickAdapter<Comic, BaseViewHolder> {
 
         ImageView coverImageView = holder.getView(R.id.comic_cover_image);
         String coverPath = comic.getCoverPath();
+        Log.e("convert", "convert: coverPath" + coverPath);
         FileType fileType = comic.getFileTypeEnum();
 
         // coverPath 的存在性已在数据加载时于后台线程预校验（失效的已被置空），
         // 此处不再做磁盘 stat，避免滚动时每个 item 都产生文件系统调用
-        if (coverPath != null && !coverPath.isEmpty()) {
+        if (coverPath != null && !coverPath.isEmpty() && new File(coverPath).exists()) {
             Glide.with(holder.itemView)
                     .load(coverPath)
                     .placeholder(R.drawable.ic_launcher_background)

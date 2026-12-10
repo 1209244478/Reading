@@ -40,6 +40,8 @@ import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -268,6 +270,11 @@ public class FileUtils {
         return false;
     }
 
+    /** 文件是否存在 */
+    public static boolean isFileExist(String filePath) {
+        return new File(filePath).exists();
+    }
+
     public static String isWhatFile(String fileName) {
         if (isVideoFile(fileName)) {
             return "v";
@@ -293,9 +300,21 @@ public class FileUtils {
         return imageFiles.isEmpty() ? null : imageFiles.get(0);
     }
 
+    public static File getFirstVideoFile(File directory) {
+        List<File> videoFiles = getVideoFiles(directory);
+        return videoFiles.isEmpty() ? null : videoFiles.get(0);
+    }
+
+
     /** 递归获取目录下所有视频文件，按文件名排序 */
     public static List<File> getVideoFiles(File dir) {
         List<File> result = collect(dir, f -> isVideoFile(f.getName()), true);
+        result.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+        return result;
+    }
+
+    public static List<File> getImageFiles(File dir) {
+        List<File> result = collect(dir, f -> isImageFile(f.getName()), true);
         result.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
         return result;
     }

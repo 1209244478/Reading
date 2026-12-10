@@ -91,6 +91,18 @@
             android:exported="false"
             android:screenOrientation="sensor" />
         <activity
+            android:name=".ui.read.activity.TvVideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ComicReader.FullScreen"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name=".ui.read.activity.ReceiverVideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ComicReader.FullScreen"
+            android:exported="false"
+            android:screenOrientation="sensor" />
+        <activity
             android:name=".ui.read.airplay.AirPlayReceiverActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:theme="@style/Theme.ComicReader.FullScreen"

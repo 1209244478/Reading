@@ -263,16 +263,25 @@ class CollectionComposeFragment : BaseFragment() {
         val generation = loadGeneration.incrementAndGet()
         threadPool.execute {
             val collections = MyApplication.comicDatabase.collectionDao().getAllCollections()
-            val comics = MyApplication.comicDatabase.comicDao().getUncategorizedComics()
-            val uncategorizedCount = comics.size
+            val uncategorizedComics = MyApplication.comicDatabase.comicDao().getUncategorizedComics()
+            val allComics = MyApplication.comicDatabase.comicDao().getAllComics()
 
             val freshItems = ArrayList<CollectionUiItem>(collections.size + 1)
+
+            val all = Collection().apply {
+                id = CollectionFragment.ALL_ID
+                name = "全部"
+                cacheSize = 0
+            }
+            freshItems.add(CollectionUiItem(all, allComics.size))
+
             val uncategorized = Collection().apply {
                 id = CollectionFragment.UNCATEGORIZED_ID
                 name = "未分组"
                 cacheSize = lastUncategorizedCacheSize
             }
-            freshItems.add(CollectionUiItem(uncategorized, uncategorizedCount))
+            freshItems.add(CollectionUiItem(uncategorized, uncategorizedComics.size))
+
             for (collection in collections) {
                 val count = MyApplication.comicDatabase.collectionDao()
                     .getComicCountInCollection(collection.id)
@@ -288,9 +297,9 @@ class CollectionComposeFragment : BaseFragment() {
             }
 
             // 阶段二：统计未分组体积（重磁盘 IO）
-            ComicSizeCalculator.calculate(comics)
+            ComicSizeCalculator.calculate(uncategorizedComics)
             var totalSize = 0L
-            for (comic in comics) {
+            for (comic in uncategorizedComics) {
                 totalSize += comic.cacheSize
             }
             lastUncategorizedCacheSize = totalSize

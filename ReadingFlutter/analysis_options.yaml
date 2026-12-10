@@ -1,0 +1,18 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    prefer_const_constructors: ignore
+    avoid_print: warning
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - macos/**
+
+linter:
+  rules:
+    always_declare_return_types: true
+    directives_ordering: true
+    sort_child_properties_last: true
+    unnecessary_this: true

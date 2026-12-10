@@ -40,22 +40,7 @@
             tools:text="@string/about_us" />
 
 
-        <!-- 下载按钮：仅接收投屏模式下显示（把发送端视频下载到本地） -->
-        <ImageButton
-            android:id="@+id/download_button"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_gravity="top|end"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="4dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_download"
-            android:focusable="true"
-            android:src="@drawable/ic_download"
-            android:visibility="gone"
-            app:tint="@android:color/white" />
-
-        <!-- 音轨按钮：多音轨视频可选音轨（本地/接收模式切换播放器音轨；投屏模式重封装后重投） -->
+        <!-- 音轨按钮：多音轨视频可选音轨（投屏模式重封装后重投） -->
         <ImageButton
             android:id="@+id/audio_track_button"
             android:layout_width="48dp"

@@ -231,6 +231,7 @@ public class FolderPickerActivity extends BaseActivity implements View.OnClickLi
                 currentDir = parent;
                 updateFolderList();
             }
+            return;
         }
         super.goBack();
     }

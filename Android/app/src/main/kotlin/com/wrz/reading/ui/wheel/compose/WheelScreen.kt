@@ -469,7 +469,7 @@ private fun WheelPointer(size: Dp, onClick: () -> Unit) {
         contentDescription = null,
         modifier = Modifier
             .size(size)
-            .shadow(4.dp, CircleShape)
+            .shadow(0.dp, CircleShape)
             .hoverable(interactionSource)
             .pressFeedback(interactionSource)
             .clickable(

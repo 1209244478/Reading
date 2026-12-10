@@ -145,4 +145,13 @@ public abstract class ComicDatabase extends RoomDatabase {
             }
         });
     }
+
+    /**
+     * 更新：单事务写入，失败整体回滚，避免逐条提交的性能与一致性问题。
+     * 调用方需在后台线程调用（与 Room 主线程检查约定一致）。
+     */
+    public static void updateCover(long id, String path) {
+        MyApplication.comicDatabase.runInTransaction(() ->
+                MyApplication.comicDatabase.comicDao().updateCoverPath(id, path));
+    }
 }

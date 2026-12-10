@@ -1,0 +1,25 @@
+[package]
+name = "reading_core"
+version = "0.1.0"
+edition = "2021"
+description = "妙妙小工具 Rust 内核：文件扫描、压缩包解析、随机算法"
+
+[lib]
+name = "reading_core"
+# cdylib 供 Flutter(dart:ffi) 动态加载；rlib 供 Rust 单元测试使用
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+walkdir = "2"
+zip = "2"
+rand = "0.8"
+log = "0.4"
+socket2 = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

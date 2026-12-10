@@ -14,7 +14,7 @@ android {
         applicationId "com.wrz.reading"
         minSdk 23
         targetSdk 36
-        versionCode 2026102202
+        versionCode 2026111804
         versionName "Reading_v1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
