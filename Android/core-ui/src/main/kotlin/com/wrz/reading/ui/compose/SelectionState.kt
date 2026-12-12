@@ -7,7 +7,7 @@ package com.wrz.reading.ui.compose
  * 长按进入选择模式并选中；选择模式下点击切换；退出选择模式清空选中；
  * 数据刷新后清空选中但保留选择模式。
  */
-internal data class SelectionState(
+public data class SelectionState(
     val selectMode: Boolean = false,
     val selectedIds: Set<Long> = emptySet()
 ) {

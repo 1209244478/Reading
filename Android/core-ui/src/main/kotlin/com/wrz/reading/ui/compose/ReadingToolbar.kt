@@ -20,7 +20,7 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 
 /**
  * 读取主题中的 ?attr/actionBarSize，避免硬编码 56dp 后与设备/主题覆盖不一致。

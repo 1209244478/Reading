@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.library'
     id 'org.jetbrains.kotlin.android'
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -12,6 +13,7 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
     kotlinOptions { jvmTarget = '11' }
+    buildFeatures { compose true }
 }
 
 dependencies {
@@ -24,6 +26,12 @@ dependencies {
     implementation 'androidx.fragment:fragment:1.6.0'
     implementation 'com.github.li-xiaojun:XPopup:2.9.4'
     implementation 'com.github.chrisbanes:photoview:2.3.0'
+    // Compose（公共主题所需）
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.ui.graphics
+    implementation libs.androidx.compose.material
+    implementation libs.androidx.lifecycle.runtime.compose
 }
 
 // 离线缓存版本收敛：将传递依赖锁定到本机缓存已有的版本。

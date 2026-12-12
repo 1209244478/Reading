@@ -4,10 +4,6 @@
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
     <color name="gray_50">#FAFAFA</color>
     <color name="gray_100">#F5F5F5</color>
     <color name="gray_200">#EEEEEE</color>
@@ -125,7 +121,6 @@
     <color name="light_red">#EC4A48</color>
 
     <!-- 红色系 -->
-    <color name="apple_red">#FF6B6B</color>
     <color name="apple_light_red">#FFA07A</color>
     <color name="apple_dark_red">#D64545</color>
     <color name="apple_tomato">#FF6347</color>
@@ -233,17 +228,12 @@
     <color name="shadow_light">#1a000000</color>
     <color name="color_null">#00000000</color>
     <color name="ios_background_reverse">#FFFF</color>
-
-    <color name="ios_text_primary">#1D1D1F</color>
-    <color name="ios_background">#F5F7FA</color>
     <color name="ios_background_primary">#A0F5F7FA</color>
     <color name="ios_button_background">#0071E3</color>
     <color name="ios_click_ripple">#E5E5EA</color>
     <color name="color_wheel_list">#FFFFFF</color>
-    <color name="ios_blue">#0071E3</color>
     <color name="ios_red">#FF3B30</color>
     <color name="ios_border">#E5E5EA</color>
-    <color name="ios_card_background">#FFFFFF</color>
     <color name="ios_text_secondary">#86868B</color>
     <color name="ios_text_placeholder">#C7C7CC</color>
     <color name="ios_rv_background">#FAFAFA</color>

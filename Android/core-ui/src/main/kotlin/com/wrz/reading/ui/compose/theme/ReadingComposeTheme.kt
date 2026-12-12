@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 
 /**
  * 与 XML 主题（Theme.Reading / MaterialComponents DayNight）对齐的 Compose 主题。

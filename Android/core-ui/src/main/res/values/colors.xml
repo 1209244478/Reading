@@ -1,3 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources><color name="reader_menu_bg_color">#191919</color>
+
+<color name="apple_red">#FF6B6B</color>
+<color name="black">#000000</color>
+<color name="ios_background">#F5F7FA</color>
+<color name="ios_blue">#0071E3</color>
+<color name="ios_card_background">#FFFFFF</color>
+<color name="ios_text_primary">#1D1D1F</color>
+<color name="teal_200">#FF03DAC5</color>
+<color name="teal_700">#FF018786</color>
+<color name="white">#FFFFFF</color>
+<color name="tv_ink">#0A0A0D</color>
+<color name="tv_muted">#A9A6B8</color>
+<color name="tv_paper">#F5F0E6</color>
+<color name="tv_yellow">#FFDD3D</color>
 </resources>
