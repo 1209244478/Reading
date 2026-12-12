@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="com.wrz.reading.ui.read.activity.PdfReaderActivity" android:exported="false" />
+        <activity android:name="com.wrz.reading.ui.read.activity.EpubReaderActivity" android:exported="false" />
+        <activity android:name="com.wrz.reading.ui.read.activity.FolderPickerActivity" android:exported="false" />
+        <activity android:name="com.wrz.reading.ui.read.activity.ReaderActivity" android:exported="false" />
+        <activity android:name="com.wrz.reading.ui.read.activity.VideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ComicReader.FullScreen"
+            android:exported="false"
+            android:screenOrientation="sensor" />
+        <activity android:name="com.wrz.reading.ui.read.activity.TvVideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ComicReader.FullScreen"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity android:name="com.wrz.reading.ui.read.activity.ReceiverVideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ComicReader.FullScreen"
+            android:exported="false"
+            android:screenOrientation="sensor" />
+        <activity android:name="com.wrz.reading.ui.read.airplay.AirPlayReceiverActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.ComicReader.FullScreen"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <service android:name="com.wrz.reading.ui.read.dlna.CustomAndroidUpnpServiceImpl"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="DLNA MediaRenderer,接收投屏" />
+        </service>
+        <service android:name="com.wrz.reading.ui.read.airplay.AirPlayReceiverService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+    </application>
+</manifest>

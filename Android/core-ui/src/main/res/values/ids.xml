@@ -15,4 +15,5 @@
     <item name="wheel" type="id" />
     <item name="collection_name_layout" type="id" />
     <item name="et_collection_name" type="id" />
+    <item name="item_view" type="id" />
 </resources>

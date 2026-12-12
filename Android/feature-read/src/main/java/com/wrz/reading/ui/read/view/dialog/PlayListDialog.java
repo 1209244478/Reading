@@ -1,0 +1,122 @@
+package com.wrz.reading.ui.read.view.dialog;
+
+import android.content.Context;
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.wrz.reading.featureread.R;
+import com.wrz.reading.common.BaseDialog;
+import com.wrz.reading.common.TvFocusHelper;
+import com.wrz.reading.common.LogUtil;
+import com.wrz.reading.ui.read.model.Comic;
+import com.wrz.reading.ui.read.adapter.PlayListAdapter;
+import com.wrz.reading.ui.read.model.FileType;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class PlayListDialog extends BaseDialog {
+
+    onClickListener listener;
+    private PlayListAdapter adapter;
+    private RecyclerView recycler_view;
+
+    public interface onClickListener {
+        void onClicked(Comic c);
+    }
+
+    public interface onSubItemClickListener {
+        void onSubClicked(long parentId, java.io.File videoFile);
+    }
+
+    private onSubItemClickListener subItemClickListener;
+
+    ArrayList<Comic> comics = new ArrayList<>();
+
+    public PlayListDialog(@NonNull Context context, List<Comic> comics) {
+        super(context);
+
+        this.comics.addAll(comics);
+    }
+
+    public void setOnSubItemClickListener(onSubItemClickListener listener) {
+        this.subItemClickListener = listener;
+    }
+
+    @Override
+    public int getLayoutId() {
+        return R.layout.dialog_play_list;
+    }
+
+
+    @Override
+    protected boolean isPressFeedbackEnabled() {
+        return false;
+    }
+
+    @Override
+    public void initView() {
+        recycler_view = findId(R.id.recycler_view);
+
+        adapter = new PlayListAdapter(R.layout.item_play_list, comics);
+
+        recycler_view.setAdapter(adapter);
+        recycler_view.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        adapter.setOnItemClickListener((adapter1, view, position) -> {
+            FileType fileType = comics.get(position).getFileTypeEnum();
+            if (fileType == FileType.VIDEO || fileType == FileType.MUSIC) {
+                adapter.setSelectedId(comics.get(position).getId());
+                if (listener != null) listener.onClicked(comics.get(position));
+            }
+        });
+
+        adapter.setOnSubItemClickListener((parent, videoFile) -> {
+            adapter.setSelectedId(parent.getId());
+            if (subItemClickListener != null) {
+                subItemClickListener.onSubClicked(parent.getId(), videoFile);
+            } else if (listener != null) {
+                // 降级：没有 subItemClickListener 时走原有回调
+                listener.onClicked(parent);
+            }
+        });
+    }
+
+    @Override
+    public void onShow() {
+        super.onShow();
+        // 电视端把遥控器焦点直接交给列表首项，避免停在不可操作的容器上
+        if (getContext().getResources().getBoolean(R.bool.is_tv)) {
+            TvFocusHelper.focusFirstIfNeeded(recycler_view);
+        }
+    }
+
+    public void setCurrentId(long id) {
+        if (adapter != null) {
+            adapter.setSelectedId(id);
+
+            int pos = -1;
+
+            for (Comic c : comics) {
+                if (c.getId() == id) {
+                    pos = comics.indexOf(c);
+                }
+            }
+            LogUtil.e("PlayListDialog", "setCurrentId: " + pos);
+            if (pos != -1) {
+                recycler_view.scrollToPosition(pos);
+            }
+        }
+    }
+
+    public void setSubSelect(String fileName) {
+        adapter.setSubSelect(fileName);
+    }
+
+    public void setListener(onClickListener listener) {
+        this.listener = listener;
+    }
+}

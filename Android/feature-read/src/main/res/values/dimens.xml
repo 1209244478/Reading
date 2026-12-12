@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<dimen name="tv_page_padding_horizontal">32dp</dimen>
+<dimen name="tv_page_padding_vertical">20dp</dimen>
+<dimen name="tv_collection_icon_box">52dp</dimen>
+<dimen name="tv_comic_cover_height">150dp</dimen>
+<dimen name="tv_card_shadow">5dp</dimen>
+<dimen name="tv_select_size">38dp</dimen>
+<dimen name="tv_card_gap">6dp</dimen>
+</resources>

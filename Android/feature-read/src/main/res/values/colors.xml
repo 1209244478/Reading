@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="light_black">#515151</color>
+<color name="gray_300">#E0E0E0</color>
+<color name="progress_track">#333333</color>
+<color name="ios_text_placeholder">#C7C7CC</color>
+<color name="text_primary">#212121</color>
+<color name="secondary">#ff6d00</color>
+<color name="text_secondary">#757575</color>
+<color name="colorAccent">#4CAF50</color>
+</resources>

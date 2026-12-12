@@ -23,4 +23,13 @@
     <color name="ios_text_secondary">#86868B</color>
     <color name="ios_text_placeholder">#C7C7CC</color>
     <color name="ios_rv_background">#FAFAFA</color>
+<color name="tv_ink_soft">#121218</color>
+<color name="tv_surface">#17171F</color>
+<color name="tv_surface_alt">#24242F</color>
+<color name="tv_pink">#FF5C8A</color>
+<color name="tv_cyan">#5BE1E6</color>
+<color name="tv_lime">#B8FF4A</color>
+<color name="tv_orange">#FF8A3D</color>
+<color name="tv_scrim">#E60A0A0D</color>
+<color name="tv_selected_fill">#173222</color>
 </resources>
