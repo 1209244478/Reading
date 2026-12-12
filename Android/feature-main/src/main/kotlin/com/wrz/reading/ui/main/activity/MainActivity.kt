@@ -12,7 +12,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.NavigationUI
 import com.google.android.material.navigation.NavigationBarView
-import com.wrz.reading.R
+import com.wrz.reading.featuremain.R
 import com.wrz.reading.common.BaseActivity
 import com.wrz.reading.common.LogUtil
 import com.wrz.reading.ui.main.view.BottomNavBar

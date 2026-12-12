@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.wrz.reading.R
+import com.wrz.reading.featuremain.R
 import com.wrz.reading.ui.compose.rememberActionBarSize
 import com.wrz.reading.ui.main.adapter.DownloadListAdapter
 import com.wrz.reading.ui.read.model.DownloadTask

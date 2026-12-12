@@ -1,7 +1,7 @@
 package com.wrz.reading.ui.main.compose
 
 import androidx.annotation.StringRes
-import com.wrz.reading.R
+import com.wrz.reading.featuremain.R
 import com.wrz.reading.ui.read.dlna.DlnaRendererManager.ReceiveMode
 
 /** 接收方式的展示文案，弹窗与 Compose 设置页共用同一映射。 */

@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.viewholder.BaseViewHolder;
-import com.wrz.reading.R;
+import com.wrz.reading.featuremain.R;
 import com.wrz.reading.ui.read.model.DownloadTask;
 
 import java.util.Locale;

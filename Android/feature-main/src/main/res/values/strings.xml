@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="msg_download_not_completed">下载尚未完成，无法播放</string>
+<string name="msg_chromecast_not_supported">当前设备暂不支持 Chromecast 接收，请使用 DLNA、WrzCast 或 AirPlay</string>
+<string name="msg_local_network_permission_required">未授予本地网络权限，无法开启投屏接收。请在系统设置中允许本应用访问本地网络</string>
+<string name="msg_airplay_not_supported">当前设备不支持 AirPlay 接收（原生库不可用）</string>
+<string name="msg_download_empty">暂无下载任务</string>
+<string name="msg_download_delete_confirm">确定删除「%1$s」及其已下载文件？</string>
+<string name="msg_receive_mode_unsupported_protocol">部分接收方式在当前设备不可用，其余方式已启用</string>
+<string name="btn_download_resume">继续</string>
+<string name="title_set_cast_name">设置接收投屏名称</string>
+<string name="title_receive_mode">选择接收方式</string>
+<string name="btn_download_pause">暂停</string>
+<string name="title_download_list">下载列表</string>
+<string name="download_status_downloading">下载中</string>
+<string name="download_status_pending">等待下载</string>
+<string name="download_percent">%1$d%%</string>
+<string name="download_status_completed">已完成</string>
+<string name="download_progress_sizes">%1$s / %2$s</string>
+<string name="download_status_paused">已暂停</string>
+<string name="download_progress_unknown">已下载 %1$s</string>
+<string name="download_status_failed">下载失败</string>
+<string name="setting_download_list">下载列表</string>
+<string name="setting_download_list_desc">查看下载进度，支持暂停与断点续传</string>
+<string name="setting_receive_mode">接收方式</string>
+<string name="setting_receive_cast_desc">允许本机接收其他设备的投屏，接收协议可在下方选择</string>
+<string name="receive_mode_all">全部（DLNA + WrzCast + AirPlay）</string>
+<string name="setting_receive_cast">接收投屏</string>
+<string name="receive_mode_airplay">AirPlay（镜像 + 音频）</string>
+<string name="receive_mode_wrzcast">WrzCast（App 互投）</string>
+<string name="receive_mode_chromecast">Chromecast</string>
+<string name="receive_mode_dlna">DLNA</string>
+<string name="btn_save">保存</string>
+<string name="btn_delete">删除</string>
+</resources>

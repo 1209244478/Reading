@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
-import com.wrz.reading.R
+import com.wrz.reading.featuremain.R
 import com.wrz.reading.common.BaseActivity
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
 import com.wrz.reading.ui.main.compose.DownloadListScreen

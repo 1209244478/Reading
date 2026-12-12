@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 
 import androidx.core.content.ContextCompat;
 
-import com.wrz.reading.R;
+import com.wrz.reading.featuremain.R;
 
 import java.util.ArrayList;
 import java.util.List;

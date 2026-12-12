@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="mainFragment" type="id" />
+    <item name="tv_download_percent" type="id" />
+    <item name="compose_view" type="id" />
+    <item name="tv_download_action" type="id" />
+    <item name="pb_download" type="id" />
+    <item name="tv_download_title" type="id" />
+    <item name="bottom_nav_container" type="id" />
+    <item name="tv_download_status" type="id" />
+    <item name="nav_host_fragment" type="id" />
+    <item name="settingFragment" type="id" />
+    <item name="tv_download_progress" type="id" />
+    <item name="home" type="id" />
+    <item name="item_view" type="id" />
+    <item name="bottom_navigation" type="id" />
+    <item name="tv_download_delete" type="id" />
+    <item name="randomFragment" type="id" />
+    <item name="wheelFragment" type="id" />
+</resources>

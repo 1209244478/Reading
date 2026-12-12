@@ -10,8 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
-import com.wrz.reading.R
-import com.wrz.reading.app.MyApplication
+import com.wrz.reading.featuremain.R
 import com.wrz.reading.common.BaseFragment
 import com.wrz.reading.common.LocalNetworkPermission
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
