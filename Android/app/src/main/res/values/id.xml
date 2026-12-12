@@ -2,4 +2,11 @@
 <resources>
     <!-- PressFeedback 绑定标记：防止同一视图重复绑定触摸反馈 -->
     <item name="tag_press_feedback" type="id" />
+
+    <!-- TV 焦点导航锚点：原定义在旧版 fragment_collection(_detail).xml，
+         这些布局随 XML→Compose 收编删除后，保留 id 声明以维持 item 布局的 nextFocusUp 引用。 -->
+    <item name="btn_splash" type="id" />
+    <item name="tv_btn_sort" type="id" />
+    <!-- WheelScreen 的 AndroidView 复用此 id 作为 wheel 实例/请求序列号的 tag key -->
+    <item name="wheel" type="id" />
 </resources>

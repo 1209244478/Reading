@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment
+import com.wrz.reading.ui.read.contract.CollectionContract;
 import com.wrz.reading.app.AppServices;
 
 import android.os.Bundle
@@ -137,8 +138,8 @@ class CollectionComposeFragment : BaseFragment() {
 
     private fun navigateToDetail(item: CollectionUiItem) {
         val args = Bundle().apply {
-            putLong(CollectionFragment.ARG_COLLECTION_ID, item.id)
-            putString(CollectionFragment.ARG_COLLECTION_NAME, item.collection.name)
+            putLong(CollectionContract.ARG_COLLECTION_ID, item.id)
+            putString(CollectionContract.ARG_COLLECTION_NAME, item.collection.name)
         }
         navController?.navigate(R.id.action_main_to_collectionDetail, args)
     }
@@ -270,14 +271,14 @@ class CollectionComposeFragment : BaseFragment() {
             val freshItems = ArrayList<CollectionUiItem>(collections.size + 1)
 
             val all = Collection().apply {
-                id = CollectionFragment.ALL_ID
+                id = CollectionContract.ALL_ID
                 name = "全部"
                 cacheSize = 0
             }
             freshItems.add(CollectionUiItem(all, allComics.size))
 
             val uncategorized = Collection().apply {
-                id = CollectionFragment.UNCATEGORIZED_ID
+                id = CollectionContract.UNCATEGORIZED_ID
                 name = "未分组"
                 cacheSize = lastUncategorizedCacheSize
             }
@@ -306,7 +307,7 @@ class CollectionComposeFragment : BaseFragment() {
             lastUncategorizedCacheSize = totalSize
             runOnUiIfAlive {
                 if (generation != loadGeneration.get()) return@runOnUiIfAlive
-                val index = items.indexOfFirst { it.id == CollectionFragment.UNCATEGORIZED_ID }
+                val index = items.indexOfFirst { it.id == CollectionContract.UNCATEGORIZED_ID }
                 if (index >= 0) {
                     val current = items[index]
                     if (current.collection.cacheSize != totalSize) {

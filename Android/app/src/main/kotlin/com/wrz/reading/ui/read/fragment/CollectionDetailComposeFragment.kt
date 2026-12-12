@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment
+import com.wrz.reading.ui.read.contract.CollectionContract;
 import com.wrz.reading.app.AppServices;
 
 import android.app.Activity
@@ -61,7 +62,7 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 class CollectionDetailComposeFragment : BaseFragment() {
 
-    private var collectionId: Long = CollectionFragment.UNCATEGORIZED_ID
+    private var collectionId: Long = CollectionContract.UNCATEGORIZED_ID
 
     private val allComics = ArrayList<Comic>()
     // 整体替换而非逐条增删：rebuildDisplayList 时只发一次重组通知，避免滑动/搜索时多次重组抖动
@@ -179,10 +180,10 @@ class CollectionDetailComposeFragment : BaseFragment() {
     override fun initData() {
         val args = arguments
         collectionId = args?.getLong(
-            CollectionFragment.ARG_COLLECTION_ID,
-            CollectionFragment.UNCATEGORIZED_ID
-        ) ?: CollectionFragment.UNCATEGORIZED_ID
-        val name = args?.getString(CollectionFragment.ARG_COLLECTION_NAME) ?: ""
+            CollectionContract.ARG_COLLECTION_ID,
+            CollectionContract.UNCATEGORIZED_ID
+        ) ?: CollectionContract.UNCATEGORIZED_ID
+        val name = args?.getString(CollectionContract.ARG_COLLECTION_NAME) ?: ""
         titleState = name.ifEmpty { getString(R.string.uncategorized) }
 
         // 旧实现在视图重建时会新建 ComicAdapter（选择模式关闭）；这里同步复位。
@@ -227,9 +228,9 @@ class CollectionDetailComposeFragment : BaseFragment() {
     private fun loadComics(useDiff: Boolean) {
         val generation = loadGeneration.incrementAndGet()
         threadPool.execute {
-            val comics = if (collectionId == CollectionFragment.UNCATEGORIZED_ID) {
+            val comics = if (collectionId == CollectionContract.UNCATEGORIZED_ID) {
                 AppServices.get().comicDatabase().comicDao().getUncategorizedComics()
-            } else if (collectionId == CollectionFragment.ALL_ID) {
+            } else if (collectionId == CollectionContract.ALL_ID) {
                 AppServices.get().comicDatabase().comicDao().getAllComics()
             } else {
                 AppServices.get().comicDatabase().comicDao().getComicsByCollection(collectionId)
@@ -245,7 +246,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
 
             if (!useDiff) {
                 val totalSize = ComicSizeCalculator.calculate(comics)
-                if (collectionId != CollectionFragment.UNCATEGORIZED_ID && collectionId != CollectionFragment.ALL_ID) {
+                if (collectionId != CollectionContract.UNCATEGORIZED_ID && collectionId != CollectionContract.ALL_ID) {
                     updateCollectionSizeInDb(collectionId, totalSize[0], totalSize[1])
                 }
             }
@@ -511,10 +512,10 @@ class CollectionDetailComposeFragment : BaseFragment() {
         singleThread.execute {
             val collections = AppServices.get().comicDatabase().collectionDao().getAllCollections()
             val targets = ArrayList<MoveTargetAdapter.MoveTarget>()
-            if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
+            if (collectionId != CollectionContract.UNCATEGORIZED_ID) {
                 targets.add(
                     MoveTargetAdapter.MoveTarget(
-                        CollectionFragment.UNCATEGORIZED_ID,
+                        CollectionContract.UNCATEGORIZED_ID,
                         "未分组",
                         "未归入任何集合"
                     )
@@ -587,7 +588,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
     private fun moveComics(comics: List<Comic>, targetCollectionId: Long) {
         val ids = comics.map { it.id }
         singleThread.execute {
-            if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID) {
+            if (targetCollectionId == CollectionContract.UNCATEGORIZED_ID) {
                 AppServices.get().comicDatabase().comicDao().moveOutOfCollection(ids)
             } else {
                 AppServices.get().comicDatabase().comicDao().moveToCollection(targetCollectionId, ids)
@@ -607,7 +608,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
     }
 
     private fun persistCollectionSize(targetCollectionId: Long) {
-        if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID || targetCollectionId == CollectionFragment.ALL_ID) return
+        if (targetCollectionId == CollectionContract.UNCATEGORIZED_ID || targetCollectionId == CollectionContract.ALL_ID) return
         threadPool.execute {
             val comics = AppServices.get().comicDatabase().comicDao()
                 .getComicsByCollection(targetCollectionId)
@@ -688,7 +689,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
                 if (!file.exists()) continue
                 val comic = Comic.buildComicFromFile(file)
                 if (comic != null && !Comic.isComicExists(comic.originalPath)) {
-                    if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
+                    if (collectionId != CollectionContract.UNCATEGORIZED_ID) {
                         comic.collectionId = collectionId
                     }
                     AppServices.get().comicDatabase().comicDao().insertComic(comic)
@@ -873,7 +874,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
                 if (Comic.isComicExists(comic.originalPath)) {
                     failReason = "文件已导入过"
                 } else {
-                    if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
+                    if (collectionId != CollectionContract.UNCATEGORIZED_ID) {
                         comic.collectionId = collectionId
                     }
                     AppServices.get().comicDatabase().comicDao().insertComic(comic)
