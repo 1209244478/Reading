@@ -1,5 +1,4 @@
 package com.wrz.reading.ui.read.data;
-import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 
@@ -10,7 +9,6 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.ExecutorManager;
 import com.wrz.reading.ui.read.model.Collection;
 import com.wrz.reading.ui.read.model.Comic;
@@ -108,8 +106,7 @@ public abstract class ComicDatabase extends RoomDatabase {
      * 从 Comic model 迁移至此，使 model 层不再依赖 AppServices。
      */
     public static boolean isComicExists(String originalPath) {
-        return com.wrz.reading.app.AppServices.get().comicDatabase().comicDao()
-                .countByOriginalPath(originalPath) > 0;
+        return instance != null && instance.comicDao().countByOriginalPath(originalPath) > 0;
     }
 
     /**
@@ -131,7 +128,7 @@ public abstract class ComicDatabase extends RoomDatabase {
         isUpdating = true;
         ExecutorManager.getInstance().getSingleThreadExecutor().execute(() -> {
             try {
-                AppServices.get().comicDatabase().comicDao().updateComic(comic);
+                instance.comicDao().updateComic(comic);
             } finally {
                 writeInFlight.set(false);
                 isUpdating = false;
@@ -147,10 +144,10 @@ public abstract class ComicDatabase extends RoomDatabase {
         if (list == null || list.isEmpty()) {
             return;
         }
-        AppServices.get().comicDatabase().runInTransaction(() -> {
+        instance.runInTransaction(() -> {
             for (Comic comic : list) {
                 if (comic != null) {
-                    AppServices.get().comicDatabase().comicDao().updateComic(comic);
+                    instance.comicDao().updateComic(comic);
                 }
             }
         });
@@ -161,7 +158,7 @@ public abstract class ComicDatabase extends RoomDatabase {
      * 调用方需在后台线程调用（与 Room 主线程检查约定一致）。
      */
     public static void updateCover(long id, String path) {
-        AppServices.get().comicDatabase().runInTransaction(() ->
-                AppServices.get().comicDatabase().comicDao().updateCoverPath(id, path));
+        instance.runInTransaction(() ->
+                instance.comicDao().updateCoverPath(id, path));
     }
 }

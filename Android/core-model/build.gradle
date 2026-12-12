@@ -23,7 +23,7 @@ android {
 dependencies {
     // Room 注解（Entity/PrimaryKey/Ignore）——DAO 仍留在 :app，此处仅注解
     implementation 'androidx.room:room-common:2.5.2'
-    implementation 'com.google.code.gson:gson:2.10.1'
+    api 'com.google.code.gson:gson:2.10.1'
     // ReadItem 实现 MultiItemEntity
     implementation 'io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.14'
 }
