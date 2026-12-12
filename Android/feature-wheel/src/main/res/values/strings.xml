@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="msg_wheel_choice">选择了 %1$s</string>
+<string name="delete">删除</string>
+<string name="close">关闭</string>
+<string name="input_empty">输入为空</string>
+<string name="choose_one_option">请选择一项</string>
+<string name="make_a_copy">复制一份</string>
+<string name="adjust_time">修改时间</string>
+<string name="adjust_weights">修改权重</string>
+<string name="cpv_custom">自定义</string>
+<string name="create_wheel">新建转盘</string>
+<string name="create_template">新建模板</string>
+<string name="create_from_template">从模板创建</string>
+<string name="create_from_blank">从空白模板创建</string>
+<string name="btn_edit">编辑选项</string>
+<string name="message_option_count">"%s" 个选项</string>
+<string name="add_batch_option">批量添加选项</string>
+<string name="wheel_template">转盘模板</string>
+<string name="wheel_explanation">转盘说明</string>
+<string name="hint_tips">💡 小提示：点击选项可暂时禁用\n点击结果可重置转盘</string>
+<string name="notification_all_selected">已经全部都选中了</string>
+<string name="edit_wheel">编辑转盘</string>
+<string name="message_result">选择了：%s</string>
+<string name="title_wheel">今晚吃什么？</string>
+<string name="hint_spinning">正在旋转…</string>
+<string name="message_delete_confirm">确定要删除"%s"吗？</string>
+<string name="start_spinning">开始旋转</string>
+<string name="my_wheel">我的转盘</string>
+<string name="wheel">转盘</string>
+<string name="message_empty_options">请先添加选项！</string>
+<string name="next_wheel">下一个</string>
+<string name="edit_template">编辑模板</string>
+</resources>

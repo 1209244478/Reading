@@ -4,10 +4,8 @@
     <string name="empty_state_hint">点击右下角按钮，导入漫画目录或压缩包</string>
     <string name="btn_cancel">取消</string>
     <string name="btn_confirm_select">选择此目录</string>
-    <string name="btn_confirm">确认</string>
     <string name="btn_create">创建</string>
     <string name="btn_go_back">返回上级</string>
-    <string name="name_should_not_empty">名称不能为空</string>
     <string name="hint_search">搜索文件夹...</string>
     <string name="empty_folder">该文件夹为空</string>
     <string name="type_folder">文件夹</string>
@@ -33,7 +31,6 @@
     <string name="title_activity_new_main">NewMainActivity</string>
     <string name="edit">编辑</string>
     <string name="edit_name">编辑名字</string>
-    <string name="delete">删除</string>
     <string name="category_hint">输入分类名称</string>
     <string name="empty"> </string>
     <string name="title_set_cast_name">设置接收投屏名称</string>

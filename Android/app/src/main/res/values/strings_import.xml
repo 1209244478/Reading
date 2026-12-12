@@ -11,13 +11,9 @@
     <string name="selected_count">已选择: 0 项</string>
     <string name="no_search_results">没有找到匹配的文件或文件夹</string>
     <string name="items_count">%d 个项目</string>
-    <string name="create_wheel">新建转盘</string>
-    <string name="create_template">新建模板</string>
     <string name="select_wheel">选择转盘</string>
     <string name="select_template">选择模板</string>
-    <string name="create_from_template">从模板创建</string>
     <string name="create_from_default">从默认模板创建</string>
-    <string name="create_from_blank">从空白模板创建</string>
     <string name="create_blank_wheel">新建空白转盘</string>
     <string name="select_target_collection">选择目标集合</string>
     <string name="import_dialog_title">导入漫画</string>

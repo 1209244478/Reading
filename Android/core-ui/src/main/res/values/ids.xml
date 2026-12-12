@@ -2,4 +2,17 @@
 <resources>
     <item name="toolbar" type="id" />
     <item name="tag_press_feedback" type="id" />
+    <item name="btn_cancel" type="id" />
+    <item name="btn_confirm" type="id" />
+    <item name="dialog_subtitle" type="id" />
+    <item name="dialog_title" type="id" />
+    <item name="tv_sub_title" type="id" />
+    <item name="tv_title" type="id" />
+    <item name="compose_view" type="id" />
+    <item name="switch_allow_duplicates" type="id" />
+    <item name="tv_cancel" type="id" />
+    <item name="tv_save" type="id" />
+    <item name="wheel" type="id" />
+    <item name="collection_name_layout" type="id" />
+    <item name="et_collection_name" type="id" />
 </resources>

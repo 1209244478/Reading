@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 <string name="setting">设置</string>
+<string name="btn_confirm">确认</string>
+<string name="confirm_deletion">确认删除</string>
+<string name="name_should_not_empty">名称不能为空</string>
 </resources>

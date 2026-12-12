@@ -60,19 +60,6 @@
         android:theme="@style/Theme.Reading"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".ui.wheel.activity.BatchAddActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.wheel.activity.WheelTemplateActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.wheel.activity.WheelListActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.wheel.activity.CreateEditActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustPan" />
-        <activity
             android:name=".ui.read.activity.PdfReaderActivity"
             android:exported="false" />
         <activity

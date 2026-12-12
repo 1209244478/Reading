@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btn_add" type="id" />
+    <item name="btn_add_list" type="id" />
+    <item name="btn_del_list" type="id" />
+    <item name="btn_go_next" type="id" />
+    <item name="btn_go_previous" type="id" />
+    <item name="card_category" type="id" />
+    <item name="color_block" type="id" />
+    <item name="color_check" type="id" />
+    <item name="color_grid" type="id" />
+    <item name="color_hex" type="id" />
+    <item name="color_preview" type="id" />
+    <item name="color_view" type="id" />
+    <item name="et_category" type="id" />
+    <item name="et_input" type="id" />
+    <item name="et_option" type="id" />
+    <item name="item_add" type="id" />
+    <item name="item_batch_add" type="id" />
+    <item name="iv_add_tag" type="id" />
+    <item name="iv_delete" type="id" />
+    <item name="iv_more" type="id" />
+    <item name="label_category" type="id" />
+    <item name="ll_explanation" type="id" />
+    <item name="ll_hide_weight" type="id" />
+    <item name="rv_emoji" type="id" />
+    <item name="rv_emoji_quick" type="id" />
+    <item name="rv_list" type="id" />
+    <item name="rv_tags" type="id" />
+    <item name="switch_hide_weight" type="id" />
+    <item name="switch_use_weight" type="id" />
+    <item name="tv_confirm" type="id" />
+    <item name="tv_count" type="id" />
+    <item name="tv_emoji" type="id" />
+    <item name="tv_option" type="id" />
+    <item name="tv_question" type="id" />
+    <item name="tv_tag" type="id" />
+    <item name="tv_time" type="id" />
+    <item name="tv_weight" type="id" />
+    <item name="vp_emoji" type="id" />
+    <item name="vp_list" type="id" />
+    <item name="wheel" type="id" />
+    <item name="xpopup_divider1" type="id" />
+    <item name="xpopup_divider2" type="id" />
+</resources>
