@@ -457,53 +457,6 @@ public class FileUtils {
         return file;
     }
 
-    public static String getEpubFolderPath(String epubFileName) {
-        return Constant.getPathEpub() + "/" + epubFileName;
-    }
-
-    /**
-     * 从 EPUB 的 META-INF/container.xml 中解析 OPF 的 full-path 属性值。
-     * 失败或不存在时返回空字符串。
-     */
-    private static String parseOpfPath(String unzipDir) {
-        String opfPath = "";
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(unzipDir
-                + "/META-INF/container.xml"), "UTF-8"))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (line.contains("full-path")) {
-                    int start = line.indexOf("full-path");
-                    int start2 = line.indexOf('\"', start);
-                    int stop2 = line.indexOf('\"', start2 + 1);
-                    if (start2 > -1 && stop2 > start2) {
-                        opfPath = line.substring(start2 + 1, stop2).trim();
-                        break;
-                    }
-                }
-            }
-        } catch (NullPointerException | IOException e) {
-            LogUtil.e(TAG, e.toString());
-        }
-        return opfPath;
-    }
-
-    public static String getPathOPF(String unzipDir) {
-        String mPathOPF = parseOpfPath(unzipDir);
-        if (!mPathOPF.contains("/")) {
-            return null;
-        }
-        int last = mPathOPF.lastIndexOf('/');
-        if (last > -1) {
-            mPathOPF = mPathOPF.substring(0, last);
-        }
-        return mPathOPF;
-    }
-
-    public static boolean checkOPFInRootDirectory(String unzipDir) {
-        String mPathOPF = parseOpfPath(unzipDir);
-        return !mPathOPF.contains("/");
-    }
-
     public static void unzipFile(String inputZip, String destinationDirectory) throws IOException {
 
         int buffer = 2048;
@@ -740,27 +693,6 @@ public class FileUtils {
     }
 
     /**
-     * 转换文件大小
-     *
-     * @param fileLen 单位B
-     * @return
-     */
-    public static String formatFileSizeToString(long fileLen) {
-        DecimalFormat df = new DecimalFormat("0.00");
-        String fileSizeString = "";
-        if (fileLen < 1024) {
-            fileSizeString = df.format((double) fileLen) + "B";
-        } else if (fileLen < 1048576) {
-            fileSizeString = df.format((double) fileLen / 1024) + "K";
-        } else if (fileLen < 1073741824) {
-            fileSizeString = df.format((double) fileLen / 1048576) + "M";
-        } else {
-            fileSizeString = df.format((double) fileLen / 1073741824) + "G";
-        }
-        return fileSizeString;
-    }
-
-    /**
      * 删除指定文件
      *
      * @param file
@@ -825,45 +757,6 @@ public class FileUtils {
             e.printStackTrace();
         }
         return size;
-    }
-
-    /***
-     * 获取文件扩展名
-     *
-     * @param filename 文件名
-     * @return
-     */
-    public static String getExtensionName(String filename) {
-        if ((filename != null) && (filename.length() > 0)) {
-            int dot = filename.lastIndexOf('.');
-            if ((dot > -1) && (dot < (filename.length() - 1))) {
-                return filename.substring(dot + 1);
-            }
-        }
-        return filename;
-    }
-
-    /**
-     * 获取文件内容
-     *
-     * @param path
-     * @return
-     */
-    public static String getFileOutputString(String path, String charset) {
-        try {
-            File file = new File(path);
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file), charset), 8192);
-            StringBuilder sb = new StringBuilder();
-            String line = null;
-            while ((line = bufferedReader.readLine()) != null) {
-                sb.append("\n").append(line);
-            }
-            bufferedReader.close();
-            return sb.toString();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
     }
 
     public static String getCharset(String fileName) {
@@ -933,28 +826,6 @@ public class FileUtils {
         return charset;
     }
 
-    public static String getCharset1(String fileName) throws IOException {
-        try (BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fileName))) {
-            int p = (bin.read() << 8) + bin.read();
-
-            String code;
-            switch (p) {
-                case 0xefbb:
-                    code = "UTF-8";
-                    break;
-                case 0xfffe:
-                    code = "Unicode";
-                    break;
-                case 0xfeff:
-                    code = "UTF-16BE";
-                    break;
-                default:
-                    code = "GBK";
-            }
-            return code;
-        }
-    }
-
     public static void saveWifiTxt(String src, String desc) {
         byte[] LINE_END = "\n".getBytes();
         try (InputStreamReader isr = new InputStreamReader(new FileInputStream(src), getCharset(src));
@@ -973,76 +844,12 @@ public class FileUtils {
         }
     }
 
-    /**
-     * 分享多个文件 或 单个文件
-     * 通过 FileProvider 以 content:// URI 调起系统分享面板。
-     * 单文件用 ACTION_SEND，多文件用 ACTION_SEND_MULTIPLE。
-     */
-    public static void shareFiles(Activity activity, List<File> files) {
-        if (activity == null || files == null) return;
-        ArrayList<Uri> uris = new ArrayList<>();
-        for (File file : files) {
-            uris.add(FileProvider.getUriForFile(activity,
-                    activity.getPackageName() + ".fileprovider", file));
-        }
-
-        String mime = getMimeType(files.get(0).getName());
-        Intent intent;
-        if (uris.size() == 1) {
-            intent = new Intent(Intent.ACTION_SEND);
-            intent.setType(mime);
-            intent.putExtra(Intent.EXTRA_STREAM, uris.get(0));
-        } else {
-            // 混合类型时统一用 */*，避免类型不匹配导致目标应用收不到
-            boolean allSame = true;
-            for (File file : files) {
-                if (!getMimeType(file.getName()).equals(mime)) {
-                    allSame = false;
-                    break;
-                }
-            }
-            intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
-            intent.setType(allSame ? mime : "*/*");
-            intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        }
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.share)));
-    }
-
-    /**
-     * 分享 单个文件
-     * 通过 FileProvider 以 content:// URI 调起系统分享面板。
-     * 单文件用 ACTION_SEND
-     */
-    public static void shareFile(Activity activity, File file) {
-        if (activity == null || file == null) return;
-        Uri uri = FileProvider.getUriForFile(activity,
-                activity.getPackageName() + ".fileprovider", file);
-
-        String mime = getMimeType(file.getName());
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType(mime);
-        intent.putExtra(Intent.EXTRA_STREAM, uri);
-
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.share)));
-    }
-
-    /**
-     * 根据文件扩展名推断 MIME 类型，未知类型回退为通用二进制流。
-     */
-    private static String getMimeType(String fileName) {
-        MimeTypeMap map = MimeTypeMap.getSingleton();
-        String lower = fileName.toLowerCase();
-        if (lower.endsWith(".wrz")) {
-            return "application/zip";
-        }
-        if (lower.endsWith(".epub")) {
-            return "application/epub+zip";
-        }
-        String ext = MimeTypeMap.getFileExtensionFromUrl(lower);
-        String mime = ext != null ? map.getMimeTypeFromExtension(ext) : null;
-        return mime != null ? mime : "application/octet-stream";
-    }
+    // ============ 门面委托：实际实现已拆分到职责类 ============
+    public static String getEpubFolderPath(String epubFileName) { return EpubPathResolver.getEpubFolderPath(epubFileName); }
+    public static String getPathOPF(String unzipDir) { return EpubPathResolver.getPathOPF(unzipDir); }
+    public static boolean checkOPFInRootDirectory(String unzipDir) { return EpubPathResolver.checkOPFInRootDirectory(unzipDir); }
+    public static String formatFileSizeToString(long fileLen) { return FileSizeFormatter.formatFileSizeToString(fileLen); }
+    public static void shareFiles(Activity activity, List<File> files) { FileShareHelper.shareFiles(activity, files); }
+    public static void shareFile(Activity activity, File file) { FileShareHelper.shareFile(activity, file); }
 
 }
