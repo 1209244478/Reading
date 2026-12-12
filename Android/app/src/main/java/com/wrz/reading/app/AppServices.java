@@ -2,6 +2,7 @@ package com.wrz.reading.app;
 
 import android.content.Context;
 
+import com.wrz.reading.common.AppContext;
 import com.wrz.reading.common.PrefManager;
 import com.wrz.reading.ui.read.data.ComicDatabase;
 import com.wrz.reading.ui.wheel.data.Template;
@@ -9,11 +10,11 @@ import com.wrz.reading.ui.wheel.data.WheelDatabase;
 import com.wrz.reading.ui.wheel.data.WheelRepository;
 
 /**
- * 应用级服务容器：集中持有全 App 共享的单例服务，取代原先散落在
- * MyApplication 中的 public static 字段。
- *
+ * 应用级服务容器：集中持有全 App 共享的单例服务。
  * 职责：仅做服务的注册与只读访问，不含业务逻辑。
- * 初始化由 MyApplication.onCreate() 调用 init() 完成。
+ * 初始化由 Application.onCreate() 调用 init() 完成。
+ *
+ * 从 :app 下沉至 :data，解除数据层对 app 模块的反向依赖。
  */
 public final class AppServices {
 
@@ -27,7 +28,7 @@ public final class AppServices {
     private final Template template;
     private final boolean tablet;
 
-    private AppServices(MyApplication app) {
+    private AppServices(Context app) {
         this.appContext = app.getApplicationContext();
         this.comicDatabase = ComicDatabase.getInstance(app);
         this.wheelDatabase = WheelDatabase.getInstance(app);
@@ -37,7 +38,6 @@ public final class AppServices {
         this.tablet = app.getResources().getBoolean(com.wrz.reading.R.bool.is_table);
     }
 
-    /** 获取全局唯一容器（MyApplication.onCreate 中完成初始化）*/
     public static AppServices get() {
         if (INSTANCE == null) {
             throw new IllegalStateException("AppServices 尚未初始化，请在 Application.onCreate 中调用 init()");
@@ -45,17 +45,19 @@ public final class AppServices {
         return INSTANCE;
     }
 
-    static void init(MyApplication app) {
+    public static void init(Context app) {
         if (INSTANCE == null) {
             synchronized (AppServices.class) {
                 if (INSTANCE == null) {
+                    // 同时初始化全局 Context 提供者，供各层取 Context
+                    AppContext.init(app);
                     INSTANCE = new AppServices(app);
                 }
             }
         }
     }
 
-    // ---- 原 MyApplication 静态字段的只读访问器 ----
+    // ---- 只读访问器 ----
     public Context context() { return appContext; }
     public ComicDatabase comicDatabase() { return comicDatabase; }
     public WheelDatabase wheelDatabase() { return wheelDatabase; }

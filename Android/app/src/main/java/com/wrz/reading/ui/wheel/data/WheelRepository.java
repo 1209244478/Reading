@@ -1,8 +1,7 @@
 package com.wrz.reading.ui.wheel.data;
-import com.wrz.reading.app.AppServices;
+import com.wrz.reading.common.AppContext;
 
 import com.wrz.reading.R;
-import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.ui.wheel.model.Wheel;
 
 import java.util.ArrayList;
@@ -15,6 +14,7 @@ import java.util.List;
 public class WheelRepository {
 
     private static volatile WheelRepository INSTANCE;
+    private static final Template TEMPLATE = new Template();
 
     private WheelRepository() {
     }
@@ -31,7 +31,7 @@ public class WheelRepository {
     }
 
     private WheelDao dao() {
-        return AppServices.get().wheelDatabase().wheelDao();
+        return WheelDatabase.getInstance(AppContext.get()).wheelDao();
     }
 
     // ==================== 用户转盘 ====================
@@ -85,9 +85,9 @@ public class WheelRepository {
     public Wheel getDefaultWheel() {
         Wheel wheel = new Wheel(
                 "-1",
-                AppServices.get().app().getString(R.string.default_list),
+                AppContext.get().getString(R.string.default_list),
                 true,
-                AppServices.get().template().getDefaultLists()
+                TEMPLATE.getDefaultLists()
         );
         wheel.setTemplate(false);
         return wheel;
@@ -117,7 +117,7 @@ public class WheelRepository {
         final WheelDao dao = dao();
         wheel.setLastTime(true);
         wheel.setTemplate(false);
-        AppServices.get().wheelDatabase().runInTransaction(() -> {
+        WheelDatabase.getInstance(AppContext.get()).runInTransaction(() -> {
             dao.clearAllLastTime();
             dao.insertOrReplace(wheel);
         });
@@ -176,8 +176,8 @@ public class WheelRepository {
         if (templates != null && !templates.isEmpty()) {
             return templates;
         }
-        final List<Wheel> defaults = AppServices.get().template().getDefaultTemplateList();
-        AppServices.get().wheelDatabase().runInTransaction(() -> {
+        final List<Wheel> defaults = TEMPLATE.getDefaultTemplateList();
+        WheelDatabase.getInstance(AppContext.get()).runInTransaction(() -> {
             for (Wheel wheel : defaults) {
                 wheel.setTemplate(true);
                 dao.insertOrReplace(wheel);
@@ -192,7 +192,7 @@ public class WheelRepository {
      */
     public void saveTemplateList(final List<Wheel> templates) {
         final WheelDao dao = dao();
-        AppServices.get().wheelDatabase().runInTransaction(() -> {
+        WheelDatabase.getInstance(AppContext.get()).runInTransaction(() -> {
             dao.deleteAllTemplates();
             if (templates == null) return;
             for (Wheel wheel : templates) {
