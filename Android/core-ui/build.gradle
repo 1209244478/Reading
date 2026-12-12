@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    alias(libs.plugins.kotlin.compose)
+}
+
+android {
+    namespace 'com.wrz.reading.coreui'
+    compileSdk { version = release(36) }
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions { jvmTarget = '11' }
+    buildFeatures { compose true }
+}
+
+dependencies {
+    api project(':core-model')
+    // 运行时由 app 提供完整 androidx 依赖链，此处仅编译期引用
+    compileOnly('androidx.core:core:1.13.0') { transitive = false }
+    compileOnly('androidx.interpolator:interpolator:1.0.0') { transitive = false }
+    // 依赖按需添加：迁移对应代码时再加，避免离线环境传递依赖版本冲突
+}
+
+// 离线依赖版本收敛
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'androidx.annotation' &&
+            (details.requested.name == 'annotation' || details.requested.name == 'annotation-jvm')) {
+            details.useVersion '1.10.0'
+        }
+        if (details.requested.group == 'org.jetbrains.kotlin' &&
+            (details.requested.name == 'kotlin-stdlib-common' || details.requested.name == 'kotlin-stdlib-jdk8' || details.requested.name == 'kotlin-stdlib-jdk7')) {
+            details.useVersion '2.2.0'
+        }
+    }
+}

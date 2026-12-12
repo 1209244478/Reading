@@ -22,7 +22,7 @@ import androidx.core.content.ContextCompat;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.wrz.reading.R;
+import com.wrz.reading.coreui.R;
 
 public class LoadingDialog extends Dialog {
 

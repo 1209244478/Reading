@@ -64,6 +64,7 @@ dependencies {
     // 领域模型层（Comic/Wheel/ReadItem 等数据类）
     implementation project(':core-model')
     implementation project(':data')
+    implementation project(':core-ui')
 
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 

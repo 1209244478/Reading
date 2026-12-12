@@ -80,3 +80,4 @@ rootProject.name = "Reading"
 include ':app'
 include ':core-model'
 include ':data'
+include ':core-ui'

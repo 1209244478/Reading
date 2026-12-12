@@ -34,7 +34,7 @@ import android.view.animation.LinearInterpolator;
 
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 
-import com.wrz.reading.R;
+import com.wrz.reading.coreui.R;
 
 
 public class LoadingView extends View {

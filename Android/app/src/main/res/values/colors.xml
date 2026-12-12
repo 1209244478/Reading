@@ -111,8 +111,6 @@
     <color name="bottom_nav_default">#b0b0b0</color>
     <color name="bottom_nav_selected">#45B7D1</color>
 
-    <color name="reader_menu_bg_color">#191919</color>
-
 
     <!--通用背景色-->
     <color name="common_color">@color/white</color>
