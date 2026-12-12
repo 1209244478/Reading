@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="task_princess_carry_opposite">公主抱离你最近的异性</string>
+    <string name="task_princess_carry_same">公主抱离你最近的同性</string>
+    <string name="task_sing">唱几句歌</string>
+    <string name="task_sexy_expression">做一个性感的表情或动作</string>
+    <string name="task_hold_hands_stare">与指定人十指紧扣对视30秒。</string>
+    <string name="task_post_funny_moment">发一条搞笑的朋友圈。</string>
+    <string name="task_imitate_leader">学一段领导的经典发言。</string>
+    <string name="task_joke_dialect">用方言讲一个笑话。</string>
+    <string name="task_pushups">做5个俯卧撑。（下次翻倍）</string>
+    <string name="download_status_pending">等待下载</string>
+    <string name="download_status_downloading">下载中</string>
+    <string name="download_status_paused">已暂停</string>
+    <string name="download_status_completed">已完成</string>
+    <string name="download_status_failed">下载失败</string>
+    <string name="download_progress_sizes">%1$s / %2$s</string>
+    <string name="download_progress_unknown">已下载 %1$s</string>
+    <string name="download_percent">%1$d%%</string>
+</resources>

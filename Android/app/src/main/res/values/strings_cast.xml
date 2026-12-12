@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_receive_cast">接收投屏</string>
+    <string name="receive_mode_dlna">DLNA</string>
+    <string name="receive_mode_wrzcast">WrzCast（App 互投）</string>
+    <string name="receive_mode_airplay">AirPlay（镜像 + 音频）</string>
+    <string name="receive_mode_chromecast">Chromecast</string>
+    <string name="receive_mode_all">全部（DLNA + WrzCast + AirPlay）</string>
+    <string name="airplay_receiver_waiting">AirPlay 接收端已就绪，等待投屏画面…</string>
+    <string name="airplay_receiver_notification_title">AirPlay 接收已开启</string>
+    <string name="airplay_receiver_notification_text">正在等待 iPhone / iPad / Mac 投屏</string>
+</resources>

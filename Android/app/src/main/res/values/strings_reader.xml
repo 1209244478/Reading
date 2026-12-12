@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_comic_yet">书架空空如也</string>
+    <string name="jump_to_page">跳转到指定页码</string>
+    <string name="my_library">我的漫画库</string>
+    <string name="comic_cover">漫画封面</string>
+    <string name="sort_by_name">按名称排序</string>
+    <string name="sort_by_last_read_time">按上次阅读时间排序</string>
+    <string name="into_select_mode">编辑</string>
+    <string name="change_sort">改变\n排列</string>
+</resources>
