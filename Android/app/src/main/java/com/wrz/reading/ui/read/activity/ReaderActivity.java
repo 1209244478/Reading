@@ -567,17 +567,8 @@ public class ReaderActivity extends BaseReaderActivity {
     // ==================== 排序功能 ====================
 
     List<ReadItem> sortFiles(List<ReadItem> files) {
-        if (comic.getSort() == Comic.SORT_BY_NAME) {
-            return FileSorter.sortReadItems(files, false);
-        } else if (comic.getSort() == Comic.SORT_BY_NAME_REVERSE) {
-            return FileSorter.sortReadItems(files, true);
-        } else if (comic.getSort() == Comic.SORT_BY_MODIFY_TIME) {
-            files.sort((f1, f2) -> Long.compare(f2.getFile().lastModified(), f1.getFile().lastModified()));
-
-            return files;
-        }
-
-        return FileSorter.sortReadItems(files, false);
+        // 排序策略已下沉到 FileSorter，此处仅传入当前 Comic 的排序模式
+        return FileSorter.sortReadItemsByComicSort(files, comic.getSort());
     }
 
 

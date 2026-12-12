@@ -48,6 +48,30 @@ public class FileSorter {
     }
 
     /**
+     * 按 Comic 的排序模式对阅读条目排序（排序策略集中于此）。
+     *
+     * @param files    待排序条目
+     * @param sortMode {@link Comic#SORT_BY_NAME} / {@link Comic#SORT_BY_NAME_REVERSE} /
+     *                {@link Comic#SORT_BY_MODIFY_TIME}
+     * @return 排序后的列表；未知模式回退为按名称升序
+     */
+    public static List<ReadItem> sortReadItemsByComicSort(List<ReadItem> files, int sortMode) {
+        if (files == null || files.isEmpty()) {
+            return files;
+        }
+        if (sortMode == Comic.SORT_BY_NAME_REVERSE) {
+            return sortReadItems(files, true);
+        }
+        if (sortMode == Comic.SORT_BY_MODIFY_TIME) {
+            List<ReadItem> sorted = new ArrayList<>(files);
+            sorted.sort((f1, f2) ->
+                    Long.compare(f2.getFile().lastModified(), f1.getFile().lastModified()));
+            return sorted;
+        }
+        return sortReadItems(files, false);
+    }
+
+    /**
      * 按文件名自然排序（升序）
      * 支持格式：001.jpg, page1.jpg, chapter_1.jpg, 1.jpg 等
      */
