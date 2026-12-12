@@ -1,26 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nav_home">首页</string>
-    <string name="nav_library">书架</string>
-    <string name="nav_discover">发现</string>
-    <string name="nav_profile">我的</string>
     <string name="add">添加</string>
-    <string name="hot">热门</string>
-    <string name="cantonese_cuisine">广东菜</string>
-    <string name="beijing_cuisine">北京菜</string>
-    <string name="shanghai_cuisine">上海菜</string>
-    <string name="hangzhou_cuisine">杭州菜</string>
-    <string name="game">游戏</string>
-    <string name="truth_or_dare">真心话或大冒险</string>
-    <string name="truth">真心话</string>
-    <string name="dare">大冒险</string>
-    <string name="workout_today">今天做什么运动</string>
-    <string name="fitness_equipment">健身器材</string>
-    <string name="default_list">默认列表</string>
-    <string name="load_error">加载失败</string>
-    <string name="count_down">倒数日</string>
     <string name="about_us">关于我们</string>
-    <string name="share">分享</string>
     <string name="uncategorized">未分组</string>
     <string name="accept">接受</string>
     <string name="refuse">拒绝</string>

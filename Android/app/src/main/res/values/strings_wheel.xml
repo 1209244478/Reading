@@ -2,23 +2,9 @@
 <resources>
     <string name="refresh">刷新</string>
     <string name="more">更多</string>
-    <string name="exit">退出</string>
-    <string name="hint_wheel">点击开始旋转</string>
-    <string name="btn_start">开始旋转</string>
     <string name="dialog_title">编辑选项</string>
-    <string name="hint_add_option">输入新的选项名称</string>
-    <string name="hint_add_option_wheel">输入新的转盘名称</string>
-    <string name="btn_add">添加</string>
     <string name="btn_delete">删除</string>
     <string name="btn_save">保存</string>
-    <string name="wheel_title">我的转盘</string>
-    <string name="message_empty_input">请输入选项名称！</string>
-    <string name="message_option_exists">该选项已存在！</string>
-    <string name="message_option_add">已添加"%s"</string>
-    <string name="delete_notification">至少保留 "%s" 个嘛</string>
-    <string name="colors">颜色</string>
-    <string name="edit_color">修改颜色</string>
-    <string name="click_to_reset">点击我重置</string>
     <string name="allow_duplicates">允许重复</string>
     <string name="add_new_option">添加新选项</string>
     <string name="quantity">数量</string>
@@ -26,8 +12,6 @@
     <string name="hide_weight">隐藏权重</string>
     <string name="use_weight">使用权重</string>
     <string name="enter_the_option">请输入选项\n每行一个</string>
-    <string name="flip_coin">抛硬币</string>
-    <string name="lottery">随机抽签点名系统</string>
     <string name="wheel_time">转盘旋转时间</string>
     <string name="btn_delete_collection_and_comics">删除集合和漫画</string>
     <string name="btn_delete_collection_only">仅删除集合</string>

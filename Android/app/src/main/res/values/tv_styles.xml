@@ -14,15 +14,6 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
-    <style name="TvKickerText">
-        <item name="android:fontFamily">sans-serif-condensed</item>
-        <item name="android:textColor">@color/tv_yellow</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.22</item>
-        <item name="android:includeFontPadding">false</item>
-    </style>
-
     <style name="TvSummaryText">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textColor">@color/tv_muted</item>
@@ -52,25 +43,6 @@
     </style>
 
     <!-- 播放器控制台按钮 -->
-    <style name="TvPlayerChip">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">@dimen/tv_player_chip_height</item>
-        <item name="android:minWidth">@dimen/tv_player_chip_min_width</item>
-        <item name="android:background">@drawable/sel_tv_player_chip</item>
-        <item name="android:gravity">center</item>
-        <item name="android:paddingStart">14dp</item>
-        <item name="android:paddingEnd">14dp</item>
-        <item name="android:fontFamily">sans-serif-condensed</item>
-        <item name="android:textColor">@color/tv_player_chip_text</item>
-        <item name="android:textSize">17sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.06</item>
-        <item name="android:includeFontPadding">false</item>
-        <item name="android:focusable">true</item>
-        <item name="android:clickable">true</item>
-        <item name="android:defaultFocusHighlightEnabled">false</item>
-        <item name="android:stateListAnimator">@animator/tv_focus_lift</item>
-    </style>
 
     <style name="TvCardTitle">
         <item name="android:fontFamily">sans-serif-condensed</item>
@@ -93,20 +65,6 @@
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:includeFontPadding">false</item>
-    </style>
-
-    <style name="TvEmptyTitle">
-        <item name="android:fontFamily">sans-serif-black</item>
-        <item name="android:textColor">@color/tv_paper</item>
-        <item name="android:textSize">30sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.02</item>
-    </style>
-
-    <style name="TvEmptyHint">
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:textColor">@color/tv_muted</item>
-        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="TvPlayerTime">

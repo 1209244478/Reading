@@ -23,10 +23,36 @@ dependencies {
     api 'androidx.room:room-runtime:2.5.2'
     annotationProcessor 'androidx.room:room-compiler:2.5.2'
     implementation 'com.google.zxing:core:3.5.3'
-    // FileProvider（分享功能所需）；app 已提供完整 androidx.core 传递链，
-    // 此处仅取 core.aar 本身、关闭传递以避免离线环境版本冲突
-    compileOnly('androidx.core:core:1.13.0') { transitive = false }
+    // FileProvider（分享功能所需）；仅取 core.aar 本身、关闭传递。
+    // 用 implementation 而非 compileOnly，使 compile/runtime classpath 版本一致
+    // （Gradle 8 consistent resolution 要求），app 运行时仍会用自己的完整 core 链。
+    implementation('androidx.core:core:1.13.0') { transitive = false }
     // VideoDownloadManager 使用 OkHttp
     implementation(platform('com.squareup.okhttp3:okhttp-bom:4.11.0'))
     implementation('com.squareup.okhttp3:okhttp')
+}
+
+// Room/core 传递的 annotation 1.6.0 在离线缓存中缺失，统一到 1.10.0
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'androidx.annotation' &&
+            (details.requested.name == 'annotation' || details.requested.name == 'annotation-jvm')) {
+            details.useVersion '1.10.0'
+        }
+        // annotation-jvm 1.10.0 带 kotlin-stdlib 2.1.20（离线无缓存），统一到编译器版本 2.0.21
+        if (details.requested.group == 'org.jetbrains.kotlin' &&
+            (details.requested.name == 'kotlin-stdlib' || details.requested.name == 'kotlin-stdlib-common')) {
+            details.useVersion '2.0.21'
+        }
+    }
+}
+
+// annotationProcessor 独立 classpath：room-compiler 传递的 jdk7/jdk8:1.8.0 离线缺失，收敛到缓存版本
+configurations.matching { it.name.toLowerCase().contains('annotationprocessor') }.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin' &&
+            (details.requested.name == 'kotlin-stdlib-jdk7' || details.requested.name == 'kotlin-stdlib-jdk8')) {
+            details.useVersion '2.2.0'
+        }
+    }
 }

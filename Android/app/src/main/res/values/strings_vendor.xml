@@ -1,7 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cpv_default_title">选择一个颜色</string>
-    <string name="cpv_presets">预设</string>
-    <string name="cpv_select">选择</string>
-    <string name="cpv_transparency">透明度</string>
 </resources>

@@ -3,11 +3,6 @@
 
     <!-- 自定义loading dialog -->
 
-    <style name="cpv_ColorPickerViewStyle">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">315dp</item>
-    </style>
-
     <!-- iOS风格小标题样式 -->
     <style name="IOSSmallTitleText" parent="TextAppearance.AppCompat.SearchResult.Subtitle">
         <item name="android:textColor">@color/ios_text_primary</item>

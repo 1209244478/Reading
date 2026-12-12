@@ -3,6 +3,4 @@
     <bool name="is_night">false</bool>
 
     <bool name="is_table">false</bool>
-
-    <bool name="is_land">false</bool>
 </resources>
