@@ -61,7 +61,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.wrz.reading.R
+import com.wrz.reading.featurerandom.R
 import com.wrz.reading.ui.compose.pressFeedback
 import com.wrz.reading.ui.compose.rememberActionBarSize
 import com.wrz.reading.ui.compose.themeColor

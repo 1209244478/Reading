@@ -11,8 +11,7 @@ import androidx.appcompat.widget.SwitchCompat;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.lxj.xpopup.core.BottomPopupView;
-import com.wrz.reading.R;
-import com.wrz.reading.app.MyApplication;
+import com.wrz.reading.featurerandom.R;
 import com.wrz.reading.common.PressFeedback;
 
 public class RandomSettingPopup extends BottomPopupView {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="clear">清除全部</string>
+<string name="generate_random_number">生成随机数</string>
+<string name="random_number">随机数</string>
+<string name="msg_max_count_reached">已达最大数</string>
+</resources>

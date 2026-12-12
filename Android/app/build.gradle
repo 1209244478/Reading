@@ -65,6 +65,7 @@ dependencies {
     implementation project(':core-model')
     implementation project(':data')
     implementation project(':core-ui')
+    implementation project(':feature-random')
 
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 

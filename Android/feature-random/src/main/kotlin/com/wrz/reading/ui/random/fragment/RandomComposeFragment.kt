@@ -9,8 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.lxj.xpopup.XPopup
-import com.wrz.reading.R
-import com.wrz.reading.app.MyApplication
+import com.wrz.reading.featurerandom.R
 import com.wrz.reading.common.BaseFragment
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
 import com.wrz.reading.ui.random.popupView.RandomSettingPopup

@@ -14,4 +14,13 @@
 <color name="tv_muted">#A9A6B8</color>
 <color name="tv_paper">#F5F0E6</color>
 <color name="tv_yellow">#FFDD3D</color>
+    <color name="ios_background_reverse">#FFFF</color>
+    <color name="ios_background_primary">#A0F5F7FA</color>
+    <color name="ios_button_background">#0071E3</color>
+    <color name="ios_click_ripple">#E5E5EA</color>
+    <color name="ios_red">#FF3B30</color>
+    <color name="ios_border">#E5E5EA</color>
+    <color name="ios_text_secondary">#86868B</color>
+    <color name="ios_text_placeholder">#C7C7CC</color>
+    <color name="ios_rv_background">#FAFAFA</color>
 </resources>

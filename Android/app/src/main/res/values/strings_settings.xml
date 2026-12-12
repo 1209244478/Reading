@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setting">设置</string>
-    <string name="random_number">随机数</string>
     <string name="setting_receive_cast_desc">允许本机接收其他设备的投屏，接收协议可在下方选择</string>
     <string name="setting_receive_mode">接收方式</string>
     <string name="setting_download_list">下载列表</string>

@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.viewholder.BaseViewHolder;
-import com.wrz.reading.R;
+import com.wrz.reading.featurerandom.R;
 
 import java.util.List;
 
