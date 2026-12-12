@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.wrz.reading.data'
+    compileSdk { version = release(36) }
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    // Room @Query 的参数名绑定需要保留方法参数名，否则变成 arg0/arg1
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs += ['-parameters']
+    }
+    kotlinOptions { jvmTarget = '11' }
+}
+
+dependencies {
+    api project(':core-model')
+    api 'androidx.room:room-common:2.5.2'
+}
