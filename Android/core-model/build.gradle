@@ -25,5 +25,5 @@ dependencies {
     implementation 'androidx.room:room-common:2.5.2'
     api 'com.google.code.gson:gson:2.10.1'
     // ReadItem 实现 MultiItemEntity
-    implementation 'io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.14'
+    api 'io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.14'
 }

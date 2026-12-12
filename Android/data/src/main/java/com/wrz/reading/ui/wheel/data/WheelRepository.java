@@ -1,7 +1,7 @@
 package com.wrz.reading.ui.wheel.data;
 import com.wrz.reading.common.AppContext;
+import com.wrz.reading.common.AppRes;
 
-import com.wrz.reading.R;
 import com.wrz.reading.ui.wheel.model.Wheel;
 
 import java.util.ArrayList;
@@ -85,7 +85,7 @@ public class WheelRepository {
     public Wheel getDefaultWheel() {
         Wheel wheel = new Wheel(
                 "-1",
-                AppContext.get().getString(R.string.default_list),
+                AppRes.string("default_list"),
                 true,
                 TEMPLATE.getDefaultLists()
         );

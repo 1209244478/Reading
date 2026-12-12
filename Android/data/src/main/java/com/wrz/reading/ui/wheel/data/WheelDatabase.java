@@ -1,5 +1,6 @@
 package com.wrz.reading.ui.wheel.data;
 import com.wrz.reading.common.AppContext;
+import com.wrz.reading.common.AppRes;
 
 import android.content.Context;
 
@@ -10,7 +11,6 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-import com.wrz.reading.R;
 import com.wrz.reading.ui.wheel.model.Wheel;
 
 @Database(entities = {Wheel.class}, version = 2, exportSchema = false)
@@ -47,7 +47,7 @@ public abstract class WheelDatabase extends RoomDatabase {
                                 WheelDao dao = instance.wheelDao();
                                 Wheel defaultWheel = new Wheel(
                                         "-1",
-                                        AppContext.get().getString(R.string.default_list),
+                                        AppRes.string("default_list"),
                                         true,
                                         new Template().getDefaultLists()
                                 );

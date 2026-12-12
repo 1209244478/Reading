@@ -35,7 +35,7 @@ public final class AppServices {
         this.wheelRepository = WheelRepository.getInstance();
         this.prefManager = PrefManager.getInstance(app);
         this.template = new Template();
-        this.tablet = app.getResources().getBoolean(com.wrz.reading.R.bool.is_table);
+        this.tablet = com.wrz.reading.common.AppRes.booleanValue("is_table");
     }
 
     public static AppServices get() {
