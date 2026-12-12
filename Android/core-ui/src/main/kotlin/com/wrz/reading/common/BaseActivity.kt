@@ -11,7 +11,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 import com.wrz.reading.common.LogUtil
 import com.wrz.reading.common.ExecutorManager
 import java.io.File

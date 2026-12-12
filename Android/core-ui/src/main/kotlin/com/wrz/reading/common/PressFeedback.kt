@@ -10,7 +10,7 @@ import android.webkit.WebView
 import android.widget.AbsSeekBar
 import androidx.recyclerview.widget.RecyclerView
 import com.github.chrisbanes.photoview.PhotoView
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 
 /**
  * 全局点击反馈（Kotlin 版）：按压缩放 + 释放回弹 + 悬停微动效。

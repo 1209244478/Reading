@@ -1,7 +1,6 @@
 plugins {
     id 'com.android.library'
     id 'org.jetbrains.kotlin.android'
-    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -13,27 +12,38 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
     kotlinOptions { jvmTarget = '11' }
-    buildFeatures { compose true }
 }
 
 dependencies {
     api project(':core-model')
-    // 运行时由 app 提供完整 androidx 依赖链，此处仅编译期引用
-    compileOnly('androidx.core:core:1.13.0') { transitive = false }
-    compileOnly('androidx.interpolator:interpolator:1.0.0') { transitive = false }
-    // 依赖按需添加：迁移对应代码时再加，避免离线环境传递依赖版本冲突
+    api project(':data')
+    implementation libs.appcompat
+    implementation libs.activity
+    implementation libs.material
+    implementation libs.recyclerview
+    implementation 'androidx.fragment:fragment:1.6.0'
+    implementation 'com.github.li-xiaojun:XPopup:2.9.4'
+    implementation 'com.github.chrisbanes:photoview:2.3.0'
 }
 
-// 离线依赖版本收敛
+// 离线缓存版本收敛：将传递依赖锁定到本机缓存已有的版本。
+// Kotlin stdlib 由插件按 2.0.21 管理，勿强制。
 configurations.all {
     resolutionStrategy.eachDependency { details ->
-        if (details.requested.group == 'androidx.annotation' &&
-            (details.requested.name == 'annotation' || details.requested.name == 'annotation-jvm')) {
+        def g = details.requested.group
+        def n = details.requested.name
+        if (g == 'androidx.annotation' && (n == 'annotation' || n == 'annotation-jvm')) {
             details.useVersion '1.10.0'
-        }
-        if (details.requested.group == 'org.jetbrains.kotlin' &&
-            (details.requested.name == 'kotlin-stdlib-common' || details.requested.name == 'kotlin-stdlib-jdk8' || details.requested.name == 'kotlin-stdlib-jdk7')) {
-            details.useVersion '2.2.0'
+        } else if (g == 'androidx.constraintlayout' && n == 'constraintlayout') {
+            details.useVersion '2.1.4'
+        } else if (g == 'androidx.lifecycle' && n.startsWith('lifecycle-')) {
+            details.useVersion '2.6.2'
+        } else if (g == 'androidx.savedstate' && n == 'savedstate') {
+            details.useVersion '1.2.1'
+        } else if (g == 'org.jetbrains.kotlin' && n == 'kotlin-stdlib-common') {
+            details.useVersion '2.0.21'
+        } else if (g == 'org.jetbrains.kotlinx' && n.startsWith('kotlinx-coroutines')) {
+            details.useVersion '1.7.1'
         }
     }
 }

@@ -8,7 +8,7 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.core.content.ContextCompat
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 
 /**
  * 电视遥控器输入框适配（Kotlin 版）。

@@ -10,7 +10,7 @@ import android.view.Window
 import android.widget.TextView
 import androidx.annotation.IdRes
 import androidx.annotation.StyleRes
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 
 /**
  * 自定义 Dialog 基类（Kotlin 版）。

@@ -17,7 +17,7 @@ import androidx.annotation.IdRes
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
-import com.wrz.reading.R
+import com.wrz.reading.coreui.R
 import com.wrz.reading.common.ExecutorManager
 import java.io.File
 import java.util.concurrent.ExecutorService
