@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.utils;
+import com.wrz.reading.app.AppServices;
 
 import android.app.Activity;
 import android.content.Context;
@@ -566,7 +567,7 @@ public class FileUtils {
         if (fileName == null || fileName.isEmpty()) {
             return null;
         }
-        try (InputStream fin = MyApplication.app.getAssets().open("uploader" + fileName)) {
+        try (InputStream fin = AppServices.get().app().getAssets().open("uploader" + fileName)) {
             int length = fin.available();
             byte[] buffer = new byte[length];
             fin.read(buffer);

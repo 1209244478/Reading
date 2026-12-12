@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.utils;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 import android.os.Environment;
@@ -109,7 +110,7 @@ public class CompressionUtil {
      */
     public static File getOldComicsDirectory() {
         // 使用应用私有外部存储目录，无需申请存储权限，卸载自动清理
-        File comicsDir = new File(MyApplication.app.getExternalFilesDir(null), "漫画");
+        File comicsDir = new File(AppServices.get().app().getExternalFilesDir(null), "漫画");
         if (!comicsDir.exists() && !comicsDir.mkdirs()) {
             LogUtil.e(TAG, "Failed to create comics directory");
             return null;

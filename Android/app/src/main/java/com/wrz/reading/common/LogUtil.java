@@ -1,4 +1,5 @@
 package com.wrz.reading.common;
+import com.wrz.reading.app.AppServices;
 
 import android.content.pm.ApplicationInfo;
 
@@ -16,8 +17,8 @@ public class LogUtil {
 
     private static boolean isDebuggable() {
         try {
-            if (MyApplication.app == null) return true; // 未初始化时保守开启，不影响调试
-            ApplicationInfo info = MyApplication.app.getApplicationInfo();
+            if (AppServices.get().app() == null) return true; // 未初始化时保守开启，不影响调试
+            ApplicationInfo info = AppServices.get().app().getApplicationInfo();
             return (info.flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         } catch (Throwable t) {
             return true;

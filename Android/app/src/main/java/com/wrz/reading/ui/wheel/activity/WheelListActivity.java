@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.activity;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -82,7 +83,7 @@ public class WheelListActivity extends BaseActivity {
 
         wheelListAdapter.setOnItemClickListener((adapter, view, position) -> {
             Wheel wheel = displayList.get(position);
-            singleThread.execute(() -> MyApplication.wheelRepository.saveLastTime(wheel));
+            singleThread.execute(() -> AppServices.get().wheelRepository().saveLastTime(wheel));
             finish();
         });
 
@@ -175,7 +176,7 @@ public class WheelListActivity extends BaseActivity {
     private void makeCopy(Wheel wheel) {
         Wheel copy = wheel.copy();
         singleThread.execute(() -> {
-            MyApplication.wheelRepository.addWheel(copy);
+            AppServices.get().wheelRepository().addWheel(copy);
             runOnUiThread(this::initData);
         });
     }
@@ -186,7 +187,7 @@ public class WheelListActivity extends BaseActivity {
                 getString(R.string.confirm_deletion),
                 getString(R.string.message_delete_confirm, toDelete.getTitle()),
                 () -> singleThread.execute(() -> {
-                    MyApplication.wheelRepository.removeWheel(toDelete);
+                    AppServices.get().wheelRepository().removeWheel(toDelete);
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) return;
 
@@ -202,7 +203,7 @@ public class WheelListActivity extends BaseActivity {
     @Override
     public void initData() {
         singleThread.execute(() -> {
-            List<Wheel> wheels = MyApplication.wheelRepository.getWheelList();
+            List<Wheel> wheels = AppServices.get().wheelRepository().getWheelList();
             runOnUiThread(() -> {
                 list = wheels;
 

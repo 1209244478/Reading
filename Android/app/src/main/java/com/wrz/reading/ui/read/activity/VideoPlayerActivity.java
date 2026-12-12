@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.activity;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -898,9 +899,9 @@ public class VideoPlayerActivity extends BaseVideoActivity
         saveProgress();
         isCasting = false;
 
-        boolean enabled = DlnaRendererManager.isReceiverEnabled(MyApplication.app);
+        boolean enabled = DlnaRendererManager.isReceiverEnabled(AppServices.get().app());
         if (enabled) {
-            DlnaRendererManager.getInstance().reStart(MyApplication.app);
+            DlnaRendererManager.getInstance().reStart(AppServices.get().app());
         }
         // 由基类释放 ExoPlayer
         super.onDestroy();

@@ -1,4 +1,5 @@
 package com.wrz.reading.common
+import com.wrz.reading.app.AppServices;
 
 import android.graphics.Color
 import com.wrz.reading.app.MyApplication
@@ -28,7 +29,7 @@ object Constant {
     fun getPathData(): String {
         var value = pathData
         if (value == null) {
-            value = FileUtils.createRootPath(MyApplication.app) + "/cache"
+            value = FileUtils.createRootPath(AppServices.get().app()) + "/cache"
             pathData = value
         }
         return value
@@ -38,7 +39,7 @@ object Constant {
     fun getPathCollect(): String {
         var value = pathCollect
         if (value == null) {
-            value = FileUtils.createRootPath(MyApplication.app) + "/collect"
+            value = FileUtils.createRootPath(AppServices.get().app()) + "/collect"
             pathCollect = value
         }
         return value
@@ -78,7 +79,7 @@ object Constant {
     fun getBasePath(): String {
         var value = basePath
         if (value == null) {
-            value = MyApplication.app.cacheDir.path
+            value = AppServices.get().app().cacheDir.path
             basePath = value
         }
         return value

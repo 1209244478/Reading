@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.data;
+import com.wrz.reading.app.AppServices;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -41,7 +42,7 @@ public class VideoProgressRepository {
     public void restore(long comicId, String videoTitle, boolean isFromRead, SeekCallback onSeekTo) {
         if (comicId == -1L) return;
         ioExecutor.execute(() -> {
-            Comic loaded = MyApplication.comicDatabase.comicDao().getComicById(comicId);
+            Comic loaded = AppServices.get().comicDatabase().comicDao().getComicById(comicId);
             if (loaded == null/* || loaded.getFileType().equals(FileType.MUSIC.getCode())*/)
                 return;
 
@@ -75,7 +76,7 @@ public class VideoProgressRepository {
         final long current = currentPosition;
         final long[] duration = {durationMs};
         ioExecutor.execute(() -> {
-            Comic comic = MyApplication.comicDatabase.comicDao().getComicById(comicId);
+            Comic comic = AppServices.get().comicDatabase().comicDao().getComicById(comicId);
             if (comic != null) {
                 long pos;
                 if (isCasting) {
@@ -106,7 +107,7 @@ public class VideoProgressRepository {
                     }
                 } else {
                     final long lastRead = System.currentTimeMillis();
-                    MyApplication.comicDatabase.comicDao().updateVideoProgress(comicId, pos, lastRead, duration[0]);
+                    AppServices.get().comicDatabase().comicDao().updateVideoProgress(comicId, pos, lastRead, duration[0]);
                 }
             }
         });

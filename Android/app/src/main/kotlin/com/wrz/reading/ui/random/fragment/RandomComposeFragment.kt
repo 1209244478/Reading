@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.random.fragment
+import com.wrz.reading.app.AppServices;
 
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -72,7 +73,7 @@ class RandomComposeFragment : BaseFragment() {
 
     /** 与原 initData() 一致：每次回到页面都从偏好设置刷新范围与数量 */
     private fun reloadSettings() {
-        val manager = MyApplication.manager ?: return
+        val manager = AppServices.get().manager() ?: return
         randomStart = manager.getRandomStart()
         randomEnd = manager.getRandomEnd()
         randomQuantity = manager.getRandomQuantity()
@@ -102,7 +103,7 @@ class RandomComposeFragment : BaseFragment() {
                 start = randomStart,
                 end = randomEnd,
                 existing = items,
-                allowDuplicates = MyApplication.manager.getRandomAllowDuplicates()
+                allowDuplicates = AppServices.get().manager().getRandomAllowDuplicates()
             )
             if (number == RandomNumberGenerator.EXHAUSTED) {
                 Toast.makeText(ctx, getString(R.string.msg_max_count_reached), Toast.LENGTH_SHORT)

@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.adapter;
+import com.wrz.reading.app.AppServices;
 
 
 import android.annotation.SuppressLint;
@@ -143,7 +144,7 @@ public class WheelAdapter extends BaseQuickAdapter<List<Option>, BaseViewHolder>
     }
 
     private void showColorPicker(int position, int vp_position) {
-        List<Integer> colors = MyApplication.template.getColors();
+        List<Integer> colors = AppServices.get().template().getColors();
         int currentColor = this.getData().get(vp_position).get(position).getColor();
 
         ColorPickerDialog dialog = new ColorPickerDialog(this.getContext(), colors, currentColor);
@@ -218,7 +219,7 @@ public class WheelAdapter extends BaseQuickAdapter<List<Option>, BaseViewHolder>
         for (Option option : getData().get(vp_position)) {
             usedColors.add(option.getColor());
         }
-        for (Integer color : MyApplication.template.getColors()) {
+        for (Integer color : AppServices.get().template().getColors()) {
             if (!usedColors.contains(color)) {
                 return color;
             }
@@ -288,11 +289,11 @@ public class WheelAdapter extends BaseQuickAdapter<List<Option>, BaseViewHolder>
     }
 
     public boolean isLand() {
-        return (MyApplication.app.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
+        return (AppServices.get().app().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
     }
 
     public boolean isTv() {
-        return (MyApplication.app.getResources().getBoolean(R.bool.is_tv));
+        return (AppServices.get().app().getResources().getBoolean(R.bool.is_tv));
     }
 
 }

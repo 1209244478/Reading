@@ -1,4 +1,5 @@
 package com.wrz.reading.app;
+import com.wrz.reading.app.AppServices;
 
 import android.Manifest;
 import android.app.Activity;
@@ -15,47 +16,26 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.wrz.reading.R;
-import com.wrz.reading.ui.read.data.ComicDatabase;
 import com.wrz.reading.ui.read.data.VideoDownloadManager;
 import com.wrz.reading.ui.wheel.data.EmojiData;
-import com.wrz.reading.ui.wheel.data.Template;
-import com.wrz.reading.ui.wheel.data.WheelDatabase;
-import com.wrz.reading.ui.wheel.data.WheelRepository;
 import com.wrz.reading.ui.read.dlna.DlnaRendererManager;
-import com.wrz.reading.common.PrefManager;
 
 public class MyApplication extends Application {
 
-    public static ComicDatabase comicDatabase;
-    public static WheelDatabase wheelDatabase;
-    public static WheelRepository wheelRepository;
-
-    public static MyApplication app;
-    public static Template template;
-    public static PrefManager manager;
-    public static boolean isTablet = false;
 
     @Override
     public void onCreate() {
         super.onCreate();
 
-        app = this;
-
-        comicDatabase = ComicDatabase.getInstance(this);
+        // 初始化应用服务容器（集中持有数据库/仓库/偏好/模板等单例）
+        AppServices.init(this);
         // 初始化视频下载管理器：重置进程重启后未完成的下载状态（保留断点文件）
-        VideoDownloadManager.getInstance().init(this);
-        wheelDatabase = WheelDatabase.getInstance(this);
-        wheelRepository = WheelRepository.getInstance();
+        com.wrz.reading.ui.read.data.VideoDownloadManager.getInstance().init(this);
 
-        isTablet = getResources().getBoolean(R.bool.is_table);
-
-        manager = PrefManager.getInstance(this);
-
-        if (MyApplication.manager.getCastName().isEmpty()) {
-            MyApplication.manager.saveCastName(String.valueOf(System.currentTimeMillis()));
+        if (AppServices.get().manager().getCastName().isEmpty()) {
+            AppServices.get().manager().saveCastName(String.valueOf(System.currentTimeMillis()));
         }
 
-        template = new Template();
 
         // EmojiData 保持真懒加载：其所有 getter 内部已调用 init()，
         // 首次进入转盘页时才解析，不在冷启动主线程预热。
@@ -63,11 +43,11 @@ public class MyApplication extends Application {
         // DLNA 接收端需绑定 Cling 服务、起前台服务、拿 MulticastLock/WifiLock，
         // 属于冷启动最重的一步。挪到首帧绘制之后执行，让 onCreate 立即返回、首屏更快出现。
         // 开启接收端的用户极少，且投屏本身可容忍秒级就绪，延迟无感知。
-        boolean receiverEnabled = DlnaRendererManager.isReceiverEnabled(app);
+        boolean receiverEnabled = DlnaRendererManager.isReceiverEnabled(this);
         if (receiverEnabled) {
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                if (DlnaRendererManager.isReceiverEnabled(app)) {
-                    DlnaRendererManager.getInstance().start(app);
+                if (DlnaRendererManager.isReceiverEnabled(this)) {
+                    DlnaRendererManager.getInstance().start(this);
                 }
             }, 1500);
         }

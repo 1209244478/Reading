@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.data;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 
@@ -47,9 +48,9 @@ public abstract class WheelDatabase extends RoomDatabase {
                                 WheelDao dao = instance.wheelDao();
                                 Wheel defaultWheel = new Wheel(
                                         "-1",
-                                        MyApplication.app.getString(R.string.default_list),
+                                        AppServices.get().app().getString(R.string.default_list),
                                         true,
-                                        MyApplication.template.getDefaultLists()
+                                        AppServices.get().template().getDefaultLists()
                                 );
                                 defaultWheel.setTemplate(false);
                                 dao.insertOrReplace(defaultWheel);

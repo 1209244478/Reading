@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.data;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 
@@ -121,7 +122,7 @@ public abstract class ComicDatabase extends RoomDatabase {
         isUpdating = true;
         ExecutorManager.getInstance().getSingleThreadExecutor().execute(() -> {
             try {
-                MyApplication.comicDatabase.comicDao().updateComic(comic);
+                AppServices.get().comicDatabase().comicDao().updateComic(comic);
             } finally {
                 writeInFlight.set(false);
                 isUpdating = false;
@@ -137,10 +138,10 @@ public abstract class ComicDatabase extends RoomDatabase {
         if (list == null || list.isEmpty()) {
             return;
         }
-        MyApplication.comicDatabase.runInTransaction(() -> {
+        AppServices.get().comicDatabase().runInTransaction(() -> {
             for (Comic comic : list) {
                 if (comic != null) {
-                    MyApplication.comicDatabase.comicDao().updateComic(comic);
+                    AppServices.get().comicDatabase().comicDao().updateComic(comic);
                 }
             }
         });
@@ -151,7 +152,7 @@ public abstract class ComicDatabase extends RoomDatabase {
      * 调用方需在后台线程调用（与 Room 主线程检查约定一致）。
      */
     public static void updateCover(long id, String path) {
-        MyApplication.comicDatabase.runInTransaction(() ->
-                MyApplication.comicDatabase.comicDao().updateCoverPath(id, path));
+        AppServices.get().comicDatabase().runInTransaction(() ->
+                AppServices.get().comicDatabase().comicDao().updateCoverPath(id, path));
     }
 }

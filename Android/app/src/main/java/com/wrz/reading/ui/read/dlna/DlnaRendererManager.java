@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.dlna;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.content.ComponentName;
@@ -373,7 +374,7 @@ public class DlnaRendererManager {
             rendererDevice = new LocalDevice(
                     new DeviceIdentity(udn),
                     new UDADeviceType("MediaRenderer", 1),
-                    new DeviceDetails(MyApplication.manager.getCastName(), new ManufacturerDetails("WRZ")),
+                    new DeviceDetails(AppServices.get().manager().getCastName(), new ManufacturerDetails("WRZ")),
                     new LocalService[]{avt, rc});
 
             upnpService.getRegistry().addDevice(rendererDevice);

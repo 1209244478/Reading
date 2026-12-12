@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.activity;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -274,10 +275,10 @@ public class FolderPickerActivity extends BaseActivity implements View.OnClickLi
     @Override
     public void initData() {
         // 从根目录或从上次导入的目录开始
-        String lastAddPath = MyApplication.manager.getLastAdd();
+        String lastAddPath = AppServices.get().manager().getLastAdd();
         File lastAddDir = new File(lastAddPath);
 
-        if (MyApplication.manager.getLastAdd().isEmpty() || !lastAddDir.exists()) {
+        if (AppServices.get().manager().getLastAdd().isEmpty() || !lastAddDir.exists()) {
             if (isStorageDirectReadable()) {
                 currentDir = Environment.getExternalStorageDirectory();
             } else {
@@ -362,7 +363,7 @@ public class FolderPickerActivity extends BaseActivity implements View.OnClickLi
                 }
             }
 
-            List<Comic> comics = MyApplication.comicDatabase.comicDao().getAllComicsSortedByName();
+            List<Comic> comics = AppServices.get().comicDatabase().comicDao().getAllComicsSortedByName();
 
             for (Comic comic : comics) {
                 for (FolderBean folder : tempList) {
@@ -415,7 +416,7 @@ public class FolderPickerActivity extends BaseActivity implements View.OnClickLi
             if (selectedFolders.isEmpty()) {
                 Toast.makeText(this, R.string.msg_select_at_least_one, Toast.LENGTH_SHORT).show();
             } else {
-                MyApplication.manager.saveLastAdd(currentDir.getAbsolutePath());
+                AppServices.get().manager().saveLastAdd(currentDir.getAbsolutePath());
 
                 Intent resultIntent = new Intent();
                 resultIntent.putStringArrayListExtra(EXTRA_SELECTED_FOLDERS, new ArrayList<>(selectedFolders));

@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.wrzcast;
+import com.wrz.reading.app.AppServices;
 
 import android.util.Log;
 
@@ -93,7 +94,7 @@ public class WrzCastSender {
                 fail(listener, "无法获取本机 IP，请确认已连接 WiFi");
                 return;
             }
-            String casterName = MyApplication.manager.getCastName();
+            String casterName = AppServices.get().manager().getCastName();
             String casterParam;
             try {
                 casterParam = URLEncoder.encode(casterName, "UTF-8");
@@ -124,7 +125,7 @@ public class WrzCastSender {
             load.type = WrzCastProtocol.TYPE_LOAD;
             load.uri = uri;
             load.title = title;
-            load.caster = MyApplication.manager.getCastName();
+            load.caster = AppServices.get().manager().getCastName();
             load.position = Math.max(startPositionMs, 0);
             sendLoad(dev, load, listener);
         });

@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.fragment
+import com.wrz.reading.app.AppServices;
 
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -83,7 +84,7 @@ class WheelComposeFragment : BaseFragment() {
 
     override fun initData() {
         singleThread.execute {
-            val loaded = MyApplication.wheelRepository.getLastWheel() ?: return@execute
+            val loaded = AppServices.get().wheelRepository().getLastWheel() ?: return@execute
             runOnUiIfAlive {
                 if (!Wheel.isSame(loaded, wheel)) {
                     wheel = loaded
@@ -106,7 +107,7 @@ class WheelComposeFragment : BaseFragment() {
         wheelView?.stopSpin()
         val currentWheel = wheel
         singleThread.execute {
-            MyApplication.wheelRepository.updateWheel(currentWheel)
+            AppServices.get().wheelRepository().updateWheel(currentWheel)
         }
     }
 

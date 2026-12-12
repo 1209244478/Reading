@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.airplay
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context
 import android.content.Intent
@@ -122,7 +123,7 @@ class AirPlayReceiverManager private constructor() : RaopCallbackHandler, LogLis
             val renderer = VideoRenderer(app)
             videoRenderer = renderer
 
-            val name = MyApplication.manager.castName.ifBlank { "Reading" }
+            val name = AppServices.get().manager().castName.ifBlank { "Reading" }
             val keyFile = File(app.filesDir, "airplay.pem").absolutePath
             handle = NativeBridge.nativeInit(this, getHwAddr(app), name, keyFile, true, false)
             if (handle == 0L) {

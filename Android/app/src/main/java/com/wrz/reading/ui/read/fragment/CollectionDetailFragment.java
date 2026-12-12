@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -311,7 +312,7 @@ public class CollectionDetailFragment extends BaseFragment {
 
     @Override
     public void configViews() {
-        comicRecyclerView.setLayoutManager(new GridLayoutManager(activity, isTv() ? 6 : (MyApplication.isTablet || isLand()) ? 4 : 3));
+        comicRecyclerView.setLayoutManager(new GridLayoutManager(activity, isTv() ? 6 : (AppServices.get().isTablet() || isLand()) ? 4 : 3));
         comicAdapter = new ComicAdapter(R.layout.item_comic, displayComics);
         comicRecyclerView.setAdapter(comicAdapter);
 
@@ -450,11 +451,11 @@ public class CollectionDetailFragment extends BaseFragment {
         threadPool.execute(() -> {
             List<Comic> comics;
             if (collectionId == CollectionFragment.UNCATEGORIZED_ID) {
-                comics = MyApplication.comicDatabase.comicDao().getUncategorizedComics();
+                comics = AppServices.get().comicDatabase().comicDao().getUncategorizedComics();
             } else if (collectionId == CollectionFragment.ALL_ID) {
-                comics = MyApplication.comicDatabase.comicDao().getAllComics();
+                comics = AppServices.get().comicDatabase().comicDao().getAllComics();
             } else {
-                comics = MyApplication.comicDatabase.comicDao().getComicsByCollection(collectionId);
+                comics = AppServices.get().comicDatabase().comicDao().getComicsByCollection(collectionId);
             }
 
             // 后台预校验封面文件存在性（失效的置空），列表绑定时不再做磁盘 stat
@@ -518,7 +519,7 @@ public class CollectionDetailFragment extends BaseFragment {
             return; // 未分组没有集合记录，无需持久化
         }
         threadPool.execute(() -> {
-            List<Comic> comics = MyApplication.comicDatabase.comicDao()
+            List<Comic> comics = AppServices.get().comicDatabase().comicDao()
                     .getComicsByCollection(targetCollectionId);
             long[] totalSize = ComicSizeCalculator.calculate(comics);
             updateCollectionSizeInDb(targetCollectionId, totalSize[0], totalSize[1]);
@@ -526,11 +527,11 @@ public class CollectionDetailFragment extends BaseFragment {
     }
 
     private static void updateCollectionSizeInDb(long collectionId, long cacheSize, long fileSize) {
-        Collection collection = MyApplication.comicDatabase.collectionDao().getCollectionById(collectionId);
+        Collection collection = AppServices.get().comicDatabase().collectionDao().getCollectionById(collectionId);
         if (collection != null) {
             collection.setCacheSize(cacheSize);
             collection.setFileSize(fileSize);
-            MyApplication.comicDatabase.collectionDao().updateCollection(collection);
+            AppServices.get().comicDatabase().collectionDao().updateCollection(collection);
         }
     }
 
@@ -740,7 +741,7 @@ public class CollectionDetailFragment extends BaseFragment {
     private void deleteComics(List<Comic> comics, boolean del) {
         singleThread.execute(() -> {
             for (Comic c : comics) {
-                MyApplication.comicDatabase.comicDao().deleteComic(c);
+                AppServices.get().comicDatabase().comicDao().deleteComic(c);
                 if (del) {
                     new File(c.getPath()).delete();
                 }
@@ -770,7 +771,7 @@ public class CollectionDetailFragment extends BaseFragment {
 
     private void showMoveDialog(List<Comic> comics) {
         singleThread.execute(() -> {
-            List<Collection> collections = MyApplication.comicDatabase.collectionDao().getAllCollections();
+            List<Collection> collections = AppServices.get().comicDatabase().collectionDao().getAllCollections();
             // 在后台线程构建目标列表（含数量查询），避免主线程访问数据库
             List<MoveTargetAdapter.MoveTarget> targets = new ArrayList<>();
             if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
@@ -778,7 +779,7 @@ public class CollectionDetailFragment extends BaseFragment {
             }
             for (Collection c : collections) {
                 if (c.getId() != collectionId) {
-                    int count = MyApplication.comicDatabase.collectionDao().getComicCountInCollection(c.getId());
+                    int count = AppServices.get().comicDatabase().collectionDao().getComicCountInCollection(c.getId());
                     targets.add(new MoveTargetAdapter.MoveTarget(c.getId(), c.getName(), count + " 本"));
                 }
             }
@@ -812,7 +813,7 @@ public class CollectionDetailFragment extends BaseFragment {
      */
     private void createCollectionAndResumeMove(List<Comic> comics, String name) {
         singleThread.execute(() -> {
-            long newId = MyApplication.comicDatabase.collectionDao().insertCollection(Collection.create(name));
+            long newId = AppServices.get().comicDatabase().collectionDao().insertCollection(Collection.create(name));
             runOnUiIfAlive(() -> {
                 Toast.makeText(activity, getString(R.string.msg_collection_created, name), Toast.LENGTH_SHORT).show();
                 // 直接移动到新集合
@@ -840,9 +841,9 @@ public class CollectionDetailFragment extends BaseFragment {
         }
         singleThread.execute(() -> {
             if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID) {
-                MyApplication.comicDatabase.comicDao().moveOutOfCollection(ids);
+                AppServices.get().comicDatabase().comicDao().moveOutOfCollection(ids);
             } else {
-                MyApplication.comicDatabase.comicDao().moveToCollection(targetCollectionId, ids);
+                AppServices.get().comicDatabase().comicDao().moveToCollection(targetCollectionId, ids);
             }
             // 源集合与目标集合的大小都发生变化：源集合由全量加载统计持久化，
             // 目标集合不在当前页展示，需单独持久化（未分组无记录则跳过）
@@ -954,7 +955,7 @@ public class CollectionDetailFragment extends BaseFragment {
             // token 防止同网段其他设备随意访问上传页
             String token = UUID.randomUUID().toString().replace("-", "").substring(0, 12);
             LocalImportServer server = LocalImportServer.startServer(
-                    MyApplication.app, token, destDir, createImportServerListener());
+                    AppServices.get().app(), token, destDir, createImportServerListener());
             if (server == null) {
                 runOnUiIfAlive(() -> {
                     if (importDialog == dialog) {
@@ -1016,7 +1017,7 @@ public class CollectionDetailFragment extends BaseFragment {
         if (isDirWritable(publicDir)) {
             return publicDir;
         }
-        Context context = MyApplication.app;
+        Context context = AppServices.get().app();
         if (context == null) {
             return null;
         }
@@ -1119,7 +1120,7 @@ public class CollectionDetailFragment extends BaseFragment {
                     if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
                         comic.setCollectionId(collectionId);
                     }
-                    MyApplication.comicDatabase.comicDao().insertComic(comic);
+                    AppServices.get().comicDatabase().comicDao().insertComic(comic);
                     imported = true;
                 }
             } else if (failReason.isEmpty()) {
@@ -1503,7 +1504,7 @@ public class CollectionDetailFragment extends BaseFragment {
                     if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
                         comic.setCollectionId(collectionId);
                     }
-                    MyApplication.comicDatabase.comicDao().insertComic(comic);
+                    AppServices.get().comicDatabase().comicDao().insertComic(comic);
                     imported++;
                 }
             }

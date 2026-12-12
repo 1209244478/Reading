@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.main.fragment;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 import android.widget.CompoundButton;
@@ -52,7 +53,7 @@ public class SettingFragment extends BaseFragment {
     @Override
     public void initData() {
         // 初始化数据
-        cast_name = MyApplication.manager.getCastName();
+        cast_name = AppServices.get().manager().getCastName();
     }
 
     @Override
@@ -80,9 +81,9 @@ public class SettingFragment extends BaseFragment {
                     text -> {
                         cast_name = text;
                         tv_name.setText(cast_name);
-                        MyApplication.manager.saveCastName(text);
+                        AppServices.get().manager().saveCastName(text);
                         if (switchReceiveCast.isChecked()) {
-                            DlnaRendererManager.getInstance().reStart(MyApplication.app);
+                            DlnaRendererManager.getInstance().reStart(AppServices.get().app());
                         }
                     });
         });
@@ -91,9 +92,9 @@ public class SettingFragment extends BaseFragment {
 
         setClick(ll_download_list, v -> DownloadListActivity.start(ctx));
 
-        switchClearCache.setChecked(MyApplication.manager.getClearCache());
+        switchClearCache.setChecked(AppServices.get().manager().getClearCache());
         switchClearCache.setOnCheckedChangeListener((buttonView, isChecked) ->
-                MyApplication.manager.saveClearCache(isChecked));
+                AppServices.get().manager().saveClearCache(isChecked));
     }
 
     /** 弹出接收方式单选弹窗：DLNA / WrzCast / AirPlay / Chromecast / 全部。 */
@@ -143,7 +144,7 @@ public class SettingFragment extends BaseFragment {
                     }
                     // 接收已开启时重启接收端，使新接收方式立即生效
                     if (switchReceiveCast.isChecked()) {
-                        DlnaRendererManager.getInstance().reStart(MyApplication.app);
+                        DlnaRendererManager.getInstance().reStart(AppServices.get().app());
                     }
                 })
                 .show();

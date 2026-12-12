@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.wrzcast;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -262,7 +263,7 @@ public class WrzCastReceiverManager {
             announce.protocol = WrzCastProtocol.PROTOCOL;
             announce.version = WrzCastProtocol.VERSION;
             announce.id = deviceId;
-            announce.name = MyApplication.manager.getCastName();
+            announce.name = AppServices.get().manager().getCastName();
             announce.port = controlPort;
             byte[] data = gson.toJson(announce).getBytes(StandardCharsets.UTF_8);
             socket.send(new DatagramPacket(data, data.length, packet.getAddress(), packet.getPort()));

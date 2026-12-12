@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.model;
+import com.wrz.reading.app.AppServices;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -413,7 +414,7 @@ public class Comic {
     }
 
     public static boolean isComicExists(String originalPath) {
-        List<Comic> all = MyApplication.comicDatabase.comicDao().getAllComics();
+        List<Comic> all = AppServices.get().comicDatabase().comicDao().getAllComics();
         for (Comic c : all) {
             if (originalPath.equals(c.getOriginalPath())) {
                 return true;

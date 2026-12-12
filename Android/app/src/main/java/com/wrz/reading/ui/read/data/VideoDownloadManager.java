@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.data;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 import android.os.Environment;
@@ -141,7 +142,7 @@ public class VideoDownloadManager {
             return;
         }
         appContext = context.getApplicationContext();
-        dao = MyApplication.comicDatabase.downloadDao();
+        dao = AppServices.get().comicDatabase().downloadDao();
         dbExecutor.execute(() -> {
             try {
                 dao.updateStatus(DownloadTask.STATUS_DOWNLOADING, DownloadTask.STATUS_PAUSED);
@@ -154,7 +155,7 @@ public class VideoDownloadManager {
 
     private void ensureReady() {
         if (appContext == null) {
-            init(MyApplication.app);
+            init(AppServices.get().app());
         }
     }
 
@@ -557,7 +558,7 @@ public class VideoDownloadManager {
 
             Comic comic = Comic.buildComicFromFile(target);
             if (comic != null && !Comic.isComicExists(comic.getOriginalPath())) {
-                MyApplication.comicDatabase.comicDao().insertComic(comic);
+                AppServices.get().comicDatabase().comicDao().insertComic(comic);
             }
         }
 

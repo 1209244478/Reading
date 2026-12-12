@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.activity;
+import com.wrz.reading.app.AppServices;
 
 import static com.wrz.reading.common.Constant.EXTRA_COMIC_ID;
 import static com.wrz.reading.common.Constant.EXTRA_COMIC_NAME;
@@ -60,7 +61,7 @@ public abstract class BaseReaderActivity extends BaseActivity {
     /** 后台加载 Comic，成功后回调 {@link #onComicLoaded(Comic)} */
     protected void loadComic() {
         singleThread.execute(() -> {
-            Comic loaded = MyApplication.comicDatabase.comicDao().getComicById(comicId);
+            Comic loaded = AppServices.get().comicDatabase().comicDao().getComicById(comicId);
             if (loaded == null) {
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
@@ -90,7 +91,7 @@ public abstract class BaseReaderActivity extends BaseActivity {
         if (comicId != -1) {
 
             singleThread.execute(() -> {
-                comic = MyApplication.comicDatabase.comicDao().getComicById(comicId);
+                comic = AppServices.get().comicDatabase().comicDao().getComicById(comicId);
                 runOnUiThread(this::updateReadProgress);
             });
         }

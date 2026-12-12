@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment
+import com.wrz.reading.app.AppServices;
 
 import android.os.Bundle
 import android.widget.Toast
@@ -157,7 +158,7 @@ class CollectionComposeFragment : BaseFragment() {
 
     private fun createCollection(name: String) {
         singleThread.execute {
-            MyApplication.comicDatabase.collectionDao()
+            AppServices.get().comicDatabase().collectionDao()
                 .insertCollection(Collection.create(name))
             runOnUiIfAlive {
                 Toast.makeText(
@@ -189,7 +190,7 @@ class CollectionComposeFragment : BaseFragment() {
         val targets = list.toList()
         singleThread.execute {
             for (item in targets) {
-                MyApplication.comicDatabase.collectionDao().updateCollection(item.collection)
+                AppServices.get().comicDatabase().collectionDao().updateCollection(item.collection)
             }
             runOnUiIfAlive {
                 loadCollections()
@@ -229,13 +230,13 @@ class CollectionComposeFragment : BaseFragment() {
         singleThread.execute {
             for (collection in targets) {
                 if (deleteComics) {
-                    MyApplication.comicDatabase.comicDao()
+                    AppServices.get().comicDatabase().comicDao()
                         .deleteComicsInCollection(collection.id)
                 } else {
-                    MyApplication.comicDatabase.comicDao()
+                    AppServices.get().comicDatabase().comicDao()
                         .clearCollectionReference(collection.id)
                 }
-                MyApplication.comicDatabase.collectionDao().deleteCollection(collection)
+                AppServices.get().comicDatabase().collectionDao().deleteCollection(collection)
             }
             runOnUiIfAlive {
                 Toast.makeText(
@@ -262,9 +263,9 @@ class CollectionComposeFragment : BaseFragment() {
     private fun loadCollections() {
         val generation = loadGeneration.incrementAndGet()
         threadPool.execute {
-            val collections = MyApplication.comicDatabase.collectionDao().getAllCollections()
-            val uncategorizedComics = MyApplication.comicDatabase.comicDao().getUncategorizedComics()
-            val allComics = MyApplication.comicDatabase.comicDao().getAllComics()
+            val collections = AppServices.get().comicDatabase().collectionDao().getAllCollections()
+            val uncategorizedComics = AppServices.get().comicDatabase().comicDao().getUncategorizedComics()
+            val allComics = AppServices.get().comicDatabase().comicDao().getAllComics()
 
             val freshItems = ArrayList<CollectionUiItem>(collections.size + 1)
 
@@ -283,7 +284,7 @@ class CollectionComposeFragment : BaseFragment() {
             freshItems.add(CollectionUiItem(uncategorized, uncategorizedComics.size))
 
             for (collection in collections) {
-                val count = MyApplication.comicDatabase.collectionDao()
+                val count = AppServices.get().comicDatabase().collectionDao()
                     .getComicCountInCollection(collection.id)
                 freshItems.add(CollectionUiItem(collection, count))
             }

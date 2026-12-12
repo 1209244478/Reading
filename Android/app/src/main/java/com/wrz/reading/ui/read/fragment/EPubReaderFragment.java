@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.graphics.PorterDuff;
@@ -137,7 +138,7 @@ public class EPubReaderFragment extends BaseFragment {
         mSafeHandler = new SafeHandler(this);
 
         singleThread.execute(() -> {
-            comic = MyApplication.comicDatabase.comicDao().getComicById(mComicId);
+            comic = AppServices.get().comicDatabase().comicDao().getComicById(mComicId);
 
             mSafeHandler.post(() -> {
                 Fragment fragment = mSafeHandler.fragmentRef.get();

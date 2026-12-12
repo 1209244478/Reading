@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.dlna;
+import com.wrz.reading.app.AppServices;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -416,7 +417,7 @@ public class DlnaManager {
         String casterParam;
         try {
             casterParam = java.net.URLEncoder.encode(
-                    com.wrz.reading.app.MyApplication.manager.getCastName(), "UTF-8");
+                    com.wrz.reading.app.AppServices.get().manager().getCastName(), "UTF-8");
         } catch (Exception e) {
             casterParam = "unknown";
         }
@@ -521,7 +522,7 @@ public class DlnaManager {
         String casterParam;
         try {
             casterParam = java.net.URLEncoder.encode(
-                    com.wrz.reading.app.MyApplication.manager.getCastName(), "UTF-8");
+                    com.wrz.reading.app.AppServices.get().manager().getCastName(), "UTF-8");
         } catch (Exception e) {
             casterParam = "unknown";
         }

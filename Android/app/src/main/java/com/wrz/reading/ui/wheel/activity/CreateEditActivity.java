@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.activity;
+import com.wrz.reading.app.AppServices;
 
 import static com.wrz.reading.ui.wheel.activity.BatchAddActivity.RESULT_BATCH_ADD;
 
@@ -231,30 +232,30 @@ public class CreateEditActivity extends BaseActivity {
     private Wheel loadWheel() {
         // 创建转盘（从模板）
         if (Objects.equals(requestId, Request.Create_Wheel.getCode())) {
-            Wheel template = MyApplication.wheelRepository.getTemplateById(id);
+            Wheel template = AppServices.get().wheelRepository().getTemplateById(id);
             return template != null ? template.copy() : null;
 
             // 编辑转盘
         } else if (Objects.equals(requestId, Request.Edit_Wheel.getCode())) {
-            return MyApplication.wheelRepository.getWheelById(id);
+            return AppServices.get().wheelRepository().getWheelById(id);
 
             // 创建模板
         } else if (Objects.equals(requestId, Request.Create_Template.getCode())) {
-            Wheel w = MyApplication.wheelRepository.getBlankWheel();
+            Wheel w = AppServices.get().wheelRepository().getBlankWheel();
             w.setId(String.valueOf(System.currentTimeMillis()));
             return w;
 
             // 编辑模板
         } else if (Objects.equals(requestId, Request.Edit_Template.getCode())) {
-            return MyApplication.wheelRepository.getTemplateById(id);
+            return AppServices.get().wheelRepository().getTemplateById(id);
 
             // 从空白转盘创建转盘
         } else if (Objects.equals(requestId, Request.Create_Wheel_Fron_Blank.getCode())) {
 
-            return MyApplication.wheelRepository.getBlankWheel();
+            return AppServices.get().wheelRepository().getBlankWheel();
             // 使用默认转盘
         } else {
-            Wheel w = MyApplication.wheelRepository.getDefaultWheel();
+            Wheel w = AppServices.get().wheelRepository().getDefaultWheel();
             w.setId(String.valueOf(System.currentTimeMillis()));
             return w;
         }
@@ -428,18 +429,18 @@ public class CreateEditActivity extends BaseActivity {
 
         singleThread.execute(() -> {
             if (Objects.equals(requestId, Request.Edit_Template.getCode())) {
-                MyApplication.wheelRepository.updateTemplate(wheel);
+                AppServices.get().wheelRepository().updateTemplate(wheel);
 
             } else if (Objects.equals(requestId, Request.Create_Template.getCode())) {
-                MyApplication.wheelRepository.addTemplate(wheel);
+                AppServices.get().wheelRepository().addTemplate(wheel);
 
             } else if (Objects.equals(requestId, Request.Create_Wheel.getCode())
                     || Objects.equals(requestId, Request.Create_Wheel_Fron_Blank.getCode())) {
                 // 创建的新转盘：插入并设为最后使用，使其立即激活
-                MyApplication.wheelRepository.saveLastTime(wheel);
+                AppServices.get().wheelRepository().saveLastTime(wheel);
 
             } else {
-                MyApplication.wheelRepository.updateWheel(wheel);
+                AppServices.get().wheelRepository().updateWheel(wheel);
 
             }
             runOnUiThread(() -> {

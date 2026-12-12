@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.compose
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context
 import android.graphics.Typeface
@@ -165,7 +166,7 @@ private fun bindCover(view: FrameLayout, comic: Comic) {
                 val savedPath = VideoUtils.saveThumbnail(bitmap, comic.title)
                 if (savedPath != null) {
                     comic.coverPath = savedPath
-                    MyApplication.comicDatabase.comicDao()
+                    AppServices.get().comicDatabase().comicDao()
                         .updateCoverPath(comicId, savedPath)
                 }
                 image.post {

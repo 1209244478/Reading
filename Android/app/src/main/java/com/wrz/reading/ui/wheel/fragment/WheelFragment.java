@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.fragment;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
@@ -90,7 +91,7 @@ public class WheelFragment extends BaseFragment {
     @Override
     public void initData() {
         singleThread.execute(() -> {
-            Wheel w = MyApplication.wheelRepository.getLastWheel();
+            Wheel w = AppServices.get().wheelRepository().getLastWheel();
             if (w == null) return;
             // 复用 BaseFragment 的 activity 字段与 runOnUiIfAlive，
             // 内部已做 isAdded() 双重校验，避免回调执行时 Fragment 已 detach
@@ -207,7 +208,7 @@ public class WheelFragment extends BaseFragment {
         editBtn.setEnabled(true);
         btn_menu.setEnabled(true);
 
-        resultText.setText(MyApplication.app.getString(R.string.message_result, option));
+        resultText.setText(AppServices.get().app().getString(R.string.message_result, option));
         resultText.setTextColor(ContextCompat.getColor(parentView.getContext(), R.color.apple_red));
 
         Toast.makeText(parentView.getContext(), getString(R.string.msg_wheel_choice, option), Toast.LENGTH_SHORT).show();
@@ -234,7 +235,7 @@ public class WheelFragment extends BaseFragment {
         wheelView.stopSpin();
 
         singleThread.execute(() -> {
-            MyApplication.wheelRepository.updateWheel(wheel);
+            AppServices.get().wheelRepository().updateWheel(wheel);
         });
     }
 

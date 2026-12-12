@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.adapter;
+import com.wrz.reading.app.AppServices;
 
 import android.graphics.Bitmap;
 import android.widget.ImageView;
@@ -83,7 +84,7 @@ public class ComicAdapter extends BaseQuickAdapter<Comic, BaseViewHolder> {
                 String path = VideoUtils.saveThumbnail(bmp, comic.getTitle());
                 if (path != null) {
                     comic.setCoverPath(path);
-                    MyApplication.comicDatabase.comicDao().updateCoverPath(comicId, path);
+                    AppServices.get().comicDatabase().comicDao().updateCoverPath(comicId, path);
                 }
                 holder.itemView.post(() -> {
                     Object tag = coverImageView.getTag(R.id.comic_cover_image);

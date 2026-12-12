@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
@@ -96,7 +97,7 @@ public class CollectionFragment extends BaseFragment {
 
     @Override
     public void configViews() {
-        collectionRecyclerView.setLayoutManager(new GridLayoutManager(activity, isTv() ? 5 : (MyApplication.isTablet || isLand()) ? 4 : 3));
+        collectionRecyclerView.setLayoutManager(new GridLayoutManager(activity, isTv() ? 5 : (AppServices.get().isTablet() || isLand()) ? 4 : 3));
         collectionAdapter = new CollectionAdapter(collectionItems);
         collectionRecyclerView.setAdapter(collectionAdapter);
         collectionRecyclerView.setHasFixedSize(true);
@@ -158,7 +159,7 @@ public class CollectionFragment extends BaseFragment {
         singleThread.execute(() -> {
             for (CollectionItem collectionItem : collections) {
                 if (collectionItem != null) {
-                    MyApplication.comicDatabase.collectionDao().updateCollection(collectionItem.getCollection());
+                    AppServices.get().comicDatabase().collectionDao().updateCollection(collectionItem.getCollection());
                 }
             }
 
@@ -191,9 +192,9 @@ public class CollectionFragment extends BaseFragment {
         // 只读查询与重磁盘 IO 均在共享线程池执行，不阻塞数据库单线程
         threadPool.execute(() -> {
             // 阶段一：仅查库构建列表并立即渲染，进页不再等待体积统计
-            List<Collection> collections = MyApplication.comicDatabase.collectionDao().getAllCollections();
-            List<Comic> uncategorizedComics = MyApplication.comicDatabase.comicDao().getUncategorizedComics();
-            List<Comic> allComics = MyApplication.comicDatabase.comicDao().getAllComics();
+            List<Collection> collections = AppServices.get().comicDatabase().collectionDao().getAllCollections();
+            List<Comic> uncategorizedComics = AppServices.get().comicDatabase().comicDao().getUncategorizedComics();
+            List<Comic> allComics = AppServices.get().comicDatabase().comicDao().getAllComics();
 
 
             // 在后台线程构建临时列表，避免与主线程 Adapter 访问竞态
@@ -215,7 +216,7 @@ public class CollectionFragment extends BaseFragment {
 
 
             for (Collection c : collections) {
-                int count = MyApplication.comicDatabase.collectionDao().getComicCountInCollection(c.getId());
+                int count = AppServices.get().comicDatabase().collectionDao().getComicCountInCollection(c.getId());
                 tempList.add(new CollectionItem(c, count));
             }
 
@@ -277,7 +278,7 @@ public class CollectionFragment extends BaseFragment {
 
     private void createCollection(String name) {
         singleThread.execute(() -> {
-            MyApplication.comicDatabase.collectionDao().insertCollection(Collection.create(name));
+            AppServices.get().comicDatabase().collectionDao().insertCollection(Collection.create(name));
             runOnUiIfAlive(() -> {
                 Toast.makeText(activity, getString(R.string.msg_collection_created, name), Toast.LENGTH_SHORT).show();
                 loadCollections(true);
@@ -366,11 +367,11 @@ public class CollectionFragment extends BaseFragment {
         singleThread.execute(() -> {
             for (Collection c : collections) {
                 if (deleteComics) {
-                    MyApplication.comicDatabase.comicDao().deleteComicsInCollection(c.getId());
+                    AppServices.get().comicDatabase().comicDao().deleteComicsInCollection(c.getId());
                 } else {
-                    MyApplication.comicDatabase.comicDao().clearCollectionReference(c.getId());
+                    AppServices.get().comicDatabase().comicDao().clearCollectionReference(c.getId());
                 }
-                MyApplication.comicDatabase.collectionDao().deleteCollection(c);
+                AppServices.get().comicDatabase().collectionDao().deleteCollection(c);
             }
             runOnUiIfAlive(() -> {
                 Toast.makeText(activity, getString(R.string.msg_deleted_collections, collections.size()), Toast.LENGTH_SHORT).show();
@@ -402,10 +403,10 @@ public class CollectionFragment extends BaseFragment {
 
     /*private void renameCollection(long collectionId, String newName) {
         singleThread.execute(() -> {
-            Collection c = MyApplication.comicDatabase.collectionDao().getCollectionById(collectionId);
+            Collection c = AppServices.get().comicDatabase().collectionDao().getCollectionById(collectionId);
             if (c != null) {
                 c.setName(newName);
-                MyApplication.comicDatabase.collectionDao().updateCollection(c);
+                AppServices.get().comicDatabase().collectionDao().updateCollection(c);
             }
             runOnUiIfAlive(() -> {
                 loadCollections(true);

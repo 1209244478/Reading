@@ -1,4 +1,5 @@
 package com.wrz.reading.common;
+import com.wrz.reading.app.AppServices;
 
 import android.util.Log;
 
@@ -13,7 +14,7 @@ import java.io.OutputStreamWriter;
 
 public class LogImpl implements Logable {
     private BufferedWriter bufferedWriter;
-    private static final String LOG_DIRECTORY = MyApplication.app.getCacheDir() + MyApplication.app.getPackageName() + File.separator;
+    private static final String LOG_DIRECTORY = AppServices.get().app().getCacheDir() + AppServices.get().app().getPackageName() + File.separator;
 //    private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat(DatePattern.NORM_DATETIME_PATTERN, Locale.getDefault());
 
     public LogImpl() {

@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.read.fragment
+import com.wrz.reading.app.AppServices;
 
 import android.app.Activity
 import android.content.Intent
@@ -227,11 +228,11 @@ class CollectionDetailComposeFragment : BaseFragment() {
         val generation = loadGeneration.incrementAndGet()
         threadPool.execute {
             val comics = if (collectionId == CollectionFragment.UNCATEGORIZED_ID) {
-                MyApplication.comicDatabase.comicDao().getUncategorizedComics()
+                AppServices.get().comicDatabase().comicDao().getUncategorizedComics()
             } else if (collectionId == CollectionFragment.ALL_ID) {
-                MyApplication.comicDatabase.comicDao().getAllComics()
+                AppServices.get().comicDatabase().comicDao().getAllComics()
             } else {
-                MyApplication.comicDatabase.comicDao().getComicsByCollection(collectionId)
+                AppServices.get().comicDatabase().comicDao().getComicsByCollection(collectionId)
             }
 
             // 后台预校验封面文件存在性
@@ -281,11 +282,11 @@ class CollectionDetailComposeFragment : BaseFragment() {
     }
 
     private fun updateCollectionSizeInDb(collectionId: Long, cacheSize: Long, fileSize: Long) {
-        val collection = MyApplication.comicDatabase.collectionDao()
+        val collection = AppServices.get().comicDatabase().collectionDao()
             .getCollectionById(collectionId) ?: return
         collection.cacheSize = cacheSize
         collection.fileSize = fileSize
-        MyApplication.comicDatabase.collectionDao().updateCollection(collection)
+        AppServices.get().comicDatabase().collectionDao().updateCollection(collection)
     }
 
     // ==================== 搜索 / 排序 ====================
@@ -440,7 +441,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
         val targets = comics.toList()
         singleThread.execute {
             for (comic in targets) {
-                MyApplication.comicDatabase.comicDao().deleteComic(comic)
+                AppServices.get().comicDatabase().comicDao().deleteComic(comic)
                 if (deleteFile) {
                     File(comic.path).delete()
                 }
@@ -508,7 +509,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
 
     private fun showMoveDialog(comics: List<Comic>) {
         singleThread.execute {
-            val collections = MyApplication.comicDatabase.collectionDao().getAllCollections()
+            val collections = AppServices.get().comicDatabase().collectionDao().getAllCollections()
             val targets = ArrayList<MoveTargetAdapter.MoveTarget>()
             if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
                 targets.add(
@@ -521,7 +522,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
             }
             for (collection in collections) {
                 if (collection.id != collectionId) {
-                    val count = MyApplication.comicDatabase.collectionDao()
+                    val count = AppServices.get().comicDatabase().collectionDao()
                         .getComicCountInCollection(collection.id)
                     targets.add(
                         MoveTargetAdapter.MoveTarget(
@@ -563,7 +564,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
 
     private fun createCollectionAndResumeMove(comics: List<Comic>, name: String) {
         singleThread.execute {
-            val newId = MyApplication.comicDatabase.collectionDao()
+            val newId = AppServices.get().comicDatabase().collectionDao()
                 .insertCollection(Collection.create(name))
             runOnUiIfAlive {
                 Toast.makeText(
@@ -587,9 +588,9 @@ class CollectionDetailComposeFragment : BaseFragment() {
         val ids = comics.map { it.id }
         singleThread.execute {
             if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID) {
-                MyApplication.comicDatabase.comicDao().moveOutOfCollection(ids)
+                AppServices.get().comicDatabase().comicDao().moveOutOfCollection(ids)
             } else {
-                MyApplication.comicDatabase.comicDao().moveToCollection(targetCollectionId, ids)
+                AppServices.get().comicDatabase().comicDao().moveToCollection(targetCollectionId, ids)
             }
             // 目标集合不在当前页展示，需单独持久化体积；源集合由全量加载统计
             persistCollectionSize(targetCollectionId)
@@ -608,7 +609,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
     private fun persistCollectionSize(targetCollectionId: Long) {
         if (targetCollectionId == CollectionFragment.UNCATEGORIZED_ID || targetCollectionId == CollectionFragment.ALL_ID) return
         threadPool.execute {
-            val comics = MyApplication.comicDatabase.comicDao()
+            val comics = AppServices.get().comicDatabase().comicDao()
                 .getComicsByCollection(targetCollectionId)
             val totalSize = ComicSizeCalculator.calculate(comics)
             updateCollectionSizeInDb(targetCollectionId, totalSize[0], totalSize[1])
@@ -690,7 +691,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
                     if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
                         comic.collectionId = collectionId
                     }
-                    MyApplication.comicDatabase.comicDao().insertComic(comic)
+                    AppServices.get().comicDatabase().comicDao().insertComic(comic)
                     imported++
                 }
             }
@@ -737,7 +738,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
 
             val token = UUID.randomUUID().toString().replace("-", "").substring(0, 12)
             val server = LocalImportServer.startServer(
-                MyApplication.app,
+                AppServices.get().app(),
                 token,
                 destDir,
                 createImportServerListener()
@@ -800,7 +801,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
         if (isDirWritable(publicDir)) {
             return publicDir
         }
-        val context = MyApplication.app ?: return null
+        val context = AppServices.get().app() ?: return null
         val base = context.getExternalFilesDir(null) ?: context.filesDir ?: return null
         val fallback = File(base, "import")
         return if (isDirWritable(fallback)) fallback else null
@@ -875,7 +876,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
                     if (collectionId != CollectionFragment.UNCATEGORIZED_ID) {
                         comic.collectionId = collectionId
                     }
-                    MyApplication.comicDatabase.comicDao().insertComic(comic)
+                    AppServices.get().comicDatabase().comicDao().insertComic(comic)
                     imported = true
                 }
             } else if (failReason.isEmpty()) {

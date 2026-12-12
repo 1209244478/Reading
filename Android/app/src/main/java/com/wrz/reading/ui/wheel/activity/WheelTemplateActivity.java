@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.wheel.activity;
+import com.wrz.reading.app.AppServices;
 
 import static com.wrz.reading.ui.wheel.model.Wheel.TYPE_CONTENT;
 import static com.wrz.reading.ui.wheel.model.Wheel.TYPE_TITLE;
@@ -92,7 +93,7 @@ public class WheelTemplateActivity extends BaseActivity {
     @Override
     public void initData() {
         singleThread.execute(() -> {
-            List<Wheel> templates = MyApplication.wheelRepository.getTemplateList();
+            List<Wheel> templates = AppServices.get().wheelRepository().getTemplateList();
             List<Wheel> grouped = buildGroupedList(templates);
             runOnUiThread(() -> {
                 // adapter 在 initView 中已通过 setNewInstance(list) 持有 list 引用
@@ -153,7 +154,7 @@ public class WheelTemplateActivity extends BaseActivity {
     private void makeCopyTemplate(int position) {
         Wheel copy = list.get(position).copy();
         singleThread.execute(() -> {
-            MyApplication.wheelRepository.addTemplate(copy);
+            AppServices.get().wheelRepository().addTemplate(copy);
             runOnUiThread(this::initData);
         });
     }
@@ -167,7 +168,7 @@ public class WheelTemplateActivity extends BaseActivity {
                 getString(R.string.confirm_deletion),
                 getString(R.string.message_delete_confirm, item.getTitle()),
                 () -> singleThread.execute(() -> {
-                    MyApplication.wheelRepository.delTemplate(item);
+                    AppServices.get().wheelRepository().delTemplate(item);
                     // 删除后重新加载分组，确保空分类标题被移除
                     runOnUiThread(this::initData);
                 }));

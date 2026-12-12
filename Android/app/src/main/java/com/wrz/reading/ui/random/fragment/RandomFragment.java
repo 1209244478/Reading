@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.random.fragment;
+import com.wrz.reading.app.AppServices;
 
 import android.annotation.SuppressLint;
 import android.view.View;
@@ -113,7 +114,7 @@ public class RandomFragment extends BaseFragment {
         int range = (max - min + 1);
 
         int num = random.nextInt(range) + min;
-        if (!MyApplication.manager.getRandomAllowDuplicates()) {
+        if (!AppServices.get().manager().getRandomAllowDuplicates()) {
             if (list.size() >= range) {
                 return -1;
             }
@@ -129,9 +130,9 @@ public class RandomFragment extends BaseFragment {
 
     @Override
     public void initData() {
-        start = MyApplication.manager.getRandomStart();
-        end = MyApplication.manager.getRandomEnd();
-        quantity = MyApplication.manager.getRandomQuantity();
+        start = AppServices.get().manager().getRandomStart();
+        end = AppServices.get().manager().getRandomEnd();
+        quantity = AppServices.get().manager().getRandomQuantity();
     }
 
     @Override

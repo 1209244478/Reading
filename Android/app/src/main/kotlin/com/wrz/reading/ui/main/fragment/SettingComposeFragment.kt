@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.main.fragment
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context
 import android.content.DialogInterface
@@ -63,7 +64,7 @@ class SettingComposeFragment : BaseFragment() {
 
     override fun initData() {
         val ctx = context ?: return
-        castName = MyApplication.manager.castName.orEmpty()
+        castName = AppServices.get().manager().castName.orEmpty()
         receiveEnabled = DlnaRendererManager.isReceiverEnabled(ctx)
         receiveMode = DlnaRendererManager.getReceiveMode(ctx)
         // 已开启接收但缺少本地网络权限（如升级到 Android 16+）：进入设置页时补授权
@@ -198,7 +199,7 @@ class SettingComposeFragment : BaseFragment() {
                 }
 
                 if (receiveEnabled) {
-                    DlnaRendererManager.getInstance().reStart(MyApplication.app)
+                    DlnaRendererManager.getInstance().reStart(AppServices.get().app())
                 }
             }
             .show()
@@ -214,9 +215,9 @@ class SettingComposeFragment : BaseFragment() {
             castName
         ) { text ->
             castName = text
-            MyApplication.manager.saveCastName(text)
+            AppServices.get().manager().saveCastName(text)
             if (receiveEnabled) {
-                DlnaRendererManager.getInstance().reStart(MyApplication.app)
+                DlnaRendererManager.getInstance().reStart(AppServices.get().app())
             }
         }
     }

@@ -1,4 +1,5 @@
 package com.wrz.reading.ui.main.popupView;
+import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
 import android.text.Editable;
@@ -117,17 +118,17 @@ public class RandomSettingPopup extends BottomPopupView {
         tv_cancel.setOnClickListener(v -> this.dismiss());
 
         tv_save.setOnClickListener(v -> {
-            if (MyApplication.manager != null) {
+            if (AppServices.get().manager() != null) {
                 if (tv_start.getText() != null) {
-                    MyApplication.manager.saveRandomStart(Integer.parseInt(tv_start.getText().toString()));
+                    AppServices.get().manager().saveRandomStart(Integer.parseInt(tv_start.getText().toString()));
                 }
                 if (tv_end.getText() != null) {
-                    MyApplication.manager.saveRandomEnd(Integer.parseInt(tv_end.getText().toString()));
+                    AppServices.get().manager().saveRandomEnd(Integer.parseInt(tv_end.getText().toString()));
                 }
                 if (tv_quantity.getText() != null) {
-                    MyApplication.manager.saveRandomQuantity(Integer.parseInt(tv_quantity.getText().toString()));
+                    AppServices.get().manager().saveRandomQuantity(Integer.parseInt(tv_quantity.getText().toString()));
                 }
-                MyApplication.manager.saveRandomAllowDuplicates(isChecked);
+                AppServices.get().manager().saveRandomAllowDuplicates(isChecked);
                 if (onSaveListener != null) {
                     onSaveListener.onSaved();
                 }
@@ -139,11 +140,11 @@ public class RandomSettingPopup extends BottomPopupView {
             this.isChecked = isChecked;
         });
 
-        tv_start.setText(String.valueOf(MyApplication.manager.getRandomStart()));
-        tv_end.setText(String.valueOf(MyApplication.manager.getRandomEnd()));
-        tv_quantity.setText(String.valueOf(MyApplication.manager.getRandomQuantity()));
+        tv_start.setText(String.valueOf(AppServices.get().manager().getRandomStart()));
+        tv_end.setText(String.valueOf(AppServices.get().manager().getRandomEnd()));
+        tv_quantity.setText(String.valueOf(AppServices.get().manager().getRandomQuantity()));
 
-        isChecked = MyApplication.manager.getRandomAllowDuplicates();
+        isChecked = AppServices.get().manager().getRandomAllowDuplicates();
 
         switchAllowDuplicates.setChecked(isChecked);
 
