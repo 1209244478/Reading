@@ -3,7 +3,7 @@ package com.wrz.reading.ui.read.activity;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.dlna.DlnaManager;
 
 /**

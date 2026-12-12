@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.wrz.reading.R;
 import com.wrz.reading.common.BaseDialog;
 import com.wrz.reading.common.TvFocusHelper;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.model.Comic;
 import com.wrz.reading.ui.read.adapter.PlayListAdapter;
 import com.wrz.reading.ui.read.model.FileType;

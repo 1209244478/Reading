@@ -4,8 +4,8 @@ import android.util.Log;
 
 import com.google.gson.Gson;
 import com.wrz.reading.app.MyApplication;
-import com.wrz.reading.ui.main.Log.LogUtil;
-import com.wrz.reading.ui.main.utils.ExecutorManager;
+import com.wrz.reading.common.LogUtil;
+import com.wrz.reading.common.ExecutorManager;
 import com.wrz.reading.ui.read.dlna.DlnaManager;
 import com.wrz.reading.ui.read.dlna.LocalVideoServer;
 

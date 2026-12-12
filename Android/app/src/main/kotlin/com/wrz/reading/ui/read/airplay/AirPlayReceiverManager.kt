@@ -12,7 +12,7 @@ import android.util.Log
 import android.view.Surface
 import com.wrz.reading.app.MyApplication
 import com.wrz.reading.common.LocalNetworkPermission
-import com.wrz.reading.ui.main.Log.LogUtil
+import com.wrz.reading.common.LogUtil
 import io.github.jqssun.airplay.bridge.LogListener
 import io.github.jqssun.airplay.bridge.NativeBridge
 import io.github.jqssun.airplay.bridge.RaopCallbackHandler

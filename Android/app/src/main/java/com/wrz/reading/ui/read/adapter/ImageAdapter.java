@@ -19,7 +19,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.wrz.reading.R;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.model.ReadItem;
 import com.wrz.reading.ui.read.model.SubProgress;
 import com.wrz.reading.ui.read.utils.FileUtils;

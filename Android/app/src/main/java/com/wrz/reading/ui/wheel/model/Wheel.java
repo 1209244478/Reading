@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
 import androidx.room.TypeConverters;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.wheel.utils.WheelConverter;
 
 import java.util.ArrayList;

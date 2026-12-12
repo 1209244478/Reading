@@ -15,7 +15,7 @@ import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.BaseFragment;
 import com.wrz.reading.ui.read.dlna.DlnaRendererManager;
 import com.wrz.reading.ui.main.activity.DownloadListActivity;
-import com.wrz.reading.ui.main.utils.DialogHelper;
+import com.wrz.reading.common.DialogHelper;
 
 public class SettingFragment extends BaseFragment {
 

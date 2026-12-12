@@ -13,7 +13,7 @@ import com.wrz.reading.R
 import com.wrz.reading.common.BaseActivity
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
 import com.wrz.reading.ui.main.compose.DownloadListScreen
-import com.wrz.reading.ui.main.utils.DialogHelper
+import com.wrz.reading.common.DialogHelper
 import com.wrz.reading.ui.read.activity.VideoPlayerActivity
 import com.wrz.reading.ui.read.data.VideoDownloadManager
 import com.wrz.reading.ui.read.model.DownloadTask

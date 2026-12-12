@@ -9,7 +9,7 @@ import com.google.zxing.EncodeHintType;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 
 import java.util.EnumMap;
 import java.util.Map;

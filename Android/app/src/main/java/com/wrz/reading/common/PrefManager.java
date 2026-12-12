@@ -1,4 +1,4 @@
-package com.wrz.reading.ui.main.utils;
+package com.wrz.reading.common;
 
 import android.content.Context;
 import android.content.SharedPreferences;

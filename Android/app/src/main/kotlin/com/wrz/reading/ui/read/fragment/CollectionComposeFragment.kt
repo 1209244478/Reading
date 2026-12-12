@@ -16,7 +16,7 @@ import com.wrz.reading.R
 import com.wrz.reading.app.MyApplication
 import com.wrz.reading.common.BaseFragment
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
-import com.wrz.reading.ui.main.utils.DialogHelper
+import com.wrz.reading.common.DialogHelper
 import com.wrz.reading.ui.read.compose.CollectionScreen
 import com.wrz.reading.ui.read.compose.CollectionSelectionState
 import com.wrz.reading.ui.read.compose.CollectionUiItem

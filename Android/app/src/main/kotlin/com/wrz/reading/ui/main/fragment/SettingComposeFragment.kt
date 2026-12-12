@@ -17,7 +17,7 @@ import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
 import com.wrz.reading.ui.main.activity.DownloadListActivity
 import com.wrz.reading.ui.main.compose.SettingScreen
 import com.wrz.reading.ui.main.compose.receiveModeLabelRes
-import com.wrz.reading.ui.main.utils.DialogHelper
+import com.wrz.reading.common.DialogHelper
 import com.wrz.reading.ui.read.dlna.DlnaRendererManager
 import com.wrz.reading.ui.read.dlna.DlnaRendererManager.ReceiveMode
 

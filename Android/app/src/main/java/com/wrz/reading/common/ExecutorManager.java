@@ -1,4 +1,4 @@
-package com.wrz.reading.ui.main.utils;
+package com.wrz.reading.common;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

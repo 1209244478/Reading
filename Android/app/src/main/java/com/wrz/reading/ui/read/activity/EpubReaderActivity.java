@@ -11,7 +11,7 @@ import android.widget.Toast;
 import com.wrz.reading.R;
 import com.wrz.reading.common.BaseDialog;
 import com.wrz.reading.common.Constant;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.adapter.EPubReaderAdapter;
 import com.wrz.reading.ui.read.data.ComicDatabase;
 import com.wrz.reading.ui.read.model.BookMixAToc;

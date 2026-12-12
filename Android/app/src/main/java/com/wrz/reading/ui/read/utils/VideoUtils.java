@@ -4,8 +4,8 @@ import android.graphics.Bitmap;
 import android.media.MediaMetadataRetriever;
 import android.util.Log;
 
-import com.wrz.reading.ui.main.Log.LogUtil;
-import com.wrz.reading.ui.main.utils.ExecutorManager;
+import com.wrz.reading.common.LogUtil;
+import com.wrz.reading.common.ExecutorManager;
 
 import java.io.File;
 import java.io.FileOutputStream;

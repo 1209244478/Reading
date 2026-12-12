@@ -10,7 +10,7 @@ import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.wrz.reading.app.MyApplication;
-import com.wrz.reading.ui.main.utils.ExecutorManager;
+import com.wrz.reading.common.ExecutorManager;
 import com.wrz.reading.ui.read.model.Collection;
 import com.wrz.reading.ui.read.model.Comic;
 import com.wrz.reading.ui.read.model.DownloadTask;

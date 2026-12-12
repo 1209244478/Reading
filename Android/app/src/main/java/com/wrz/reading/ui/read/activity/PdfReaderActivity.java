@@ -6,8 +6,8 @@ import android.view.KeyEvent;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.wrz.reading.R;
-import com.wrz.reading.ui.main.Log.LogUtil;
-import com.wrz.reading.ui.main.utils.DialogHelper;
+import com.wrz.reading.common.LogUtil;
+import com.wrz.reading.common.DialogHelper;
 import com.wrz.reading.ui.read.model.Comic;
 import com.wrz.reading.ui.read.view.pdfview.PdfDocument;
 import com.wrz.reading.ui.read.view.pdfview.PdfPageAdapter;

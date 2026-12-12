@@ -5,7 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 
 import com.google.gson.Gson;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;

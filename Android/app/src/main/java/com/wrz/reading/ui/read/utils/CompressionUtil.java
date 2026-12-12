@@ -5,7 +5,7 @@ import android.os.Environment;
 import android.util.Log;
 
 import com.wrz.reading.app.MyApplication;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;

@@ -45,7 +45,7 @@ import androidx.core.view.accessibility.AccessibilityRecordCompat;
 import androidx.core.widget.EdgeEffectCompat;
 
 import com.wrz.reading.R;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;

@@ -21,8 +21,8 @@ import com.wrz.reading.app.MyApplication
 import com.wrz.reading.common.BaseFragment
 import com.wrz.reading.ui.compose.SelectionState
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
-import com.wrz.reading.ui.main.Log.LogUtil
-import com.wrz.reading.ui.main.utils.DialogHelper
+import com.wrz.reading.common.LogUtil
+import com.wrz.reading.common.DialogHelper
 import com.wrz.reading.ui.read.activity.EpubReaderActivity
 import com.wrz.reading.ui.read.activity.FolderPickerActivity
 import com.wrz.reading.ui.read.activity.PdfReaderActivity

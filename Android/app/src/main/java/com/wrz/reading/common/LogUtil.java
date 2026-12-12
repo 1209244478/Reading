@@ -1,4 +1,4 @@
-package com.wrz.reading.ui.main.Log;
+package com.wrz.reading.common;
 
 import android.content.pm.ApplicationInfo;
 

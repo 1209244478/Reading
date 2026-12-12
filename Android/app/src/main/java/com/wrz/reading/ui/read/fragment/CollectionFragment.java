@@ -20,7 +20,7 @@ import com.wrz.reading.R;
 import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.BaseFragment;
 import com.wrz.reading.common.TvFocusHelper;
-import com.wrz.reading.ui.main.utils.DialogHelper;
+import com.wrz.reading.common.DialogHelper;
 import com.wrz.reading.ui.read.adapter.CollectionAdapter;
 import com.wrz.reading.ui.read.data.ComicSizeCalculator;
 import com.wrz.reading.ui.read.model.Collection;

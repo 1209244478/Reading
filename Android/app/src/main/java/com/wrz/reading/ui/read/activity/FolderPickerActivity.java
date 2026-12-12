@@ -23,7 +23,7 @@ import com.wrz.reading.R;
 import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.BaseActivity;
 import com.wrz.reading.common.TvInputHelper;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.adapter.FolderAdapter;
 import com.wrz.reading.ui.read.model.Comic;
 import com.wrz.reading.ui.read.model.FolderBean;

@@ -1,4 +1,4 @@
-package com.wrz.reading.ui.main.utils;
+package com.wrz.reading.common;
 
 import android.app.Activity;
 import android.content.Context;

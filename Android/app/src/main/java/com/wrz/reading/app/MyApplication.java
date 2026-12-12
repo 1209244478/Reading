@@ -22,7 +22,7 @@ import com.wrz.reading.ui.wheel.data.Template;
 import com.wrz.reading.ui.wheel.data.WheelDatabase;
 import com.wrz.reading.ui.wheel.data.WheelRepository;
 import com.wrz.reading.ui.read.dlna.DlnaRendererManager;
-import com.wrz.reading.ui.main.utils.PrefManager;
+import com.wrz.reading.common.PrefManager;
 
 public class MyApplication extends Application {
 

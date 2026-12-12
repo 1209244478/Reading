@@ -22,8 +22,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.wrz.reading.R;
-import com.wrz.reading.ui.main.Log.LogUtil;
-import com.wrz.reading.ui.main.utils.DialogHelper;
+import com.wrz.reading.common.LogUtil;
+import com.wrz.reading.common.DialogHelper;
 import com.wrz.reading.ui.read.adapter.ImageAdapter;
 import com.wrz.reading.ui.read.adapter.PreviewAdapter;
 import com.wrz.reading.ui.read.data.ComicDatabase;

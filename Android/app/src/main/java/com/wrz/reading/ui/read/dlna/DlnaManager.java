@@ -11,7 +11,7 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.util.Log;
 
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 
 import org.fourthline.cling.android.AndroidUpnpService;
 import org.fourthline.cling.controlpoint.ActionCallback;

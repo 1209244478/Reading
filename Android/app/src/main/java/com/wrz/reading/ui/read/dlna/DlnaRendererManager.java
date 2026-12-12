@@ -14,7 +14,7 @@ import android.util.Log;
 
 import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.LocalNetworkPermission;
-import com.wrz.reading.ui.main.Log.LogUtil;
+import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.activity.VideoPlayerActivity;
 import com.wrz.reading.ui.read.airplay.AirPlayReceiverManager;
 import com.wrz.reading.ui.read.wrzcast.WrzCastReceiverManager;

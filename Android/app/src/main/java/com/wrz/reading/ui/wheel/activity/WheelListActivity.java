@@ -15,7 +15,7 @@ import com.lxj.xpopup.util.XPopupUtils;
 import com.wrz.reading.R;
 import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.BaseActivity;
-import com.wrz.reading.ui.main.utils.DialogHelper;
+import com.wrz.reading.common.DialogHelper;
 import com.wrz.reading.ui.wheel.adapter.ListTagAdapter;
 import com.wrz.reading.ui.wheel.adapter.WheelListAdapter;
 import com.wrz.reading.ui.wheel.model.Request;

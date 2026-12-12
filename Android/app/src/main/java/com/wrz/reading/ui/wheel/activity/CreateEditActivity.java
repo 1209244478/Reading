@@ -29,7 +29,7 @@ import com.wrz.reading.common.BaseActivity;
 import com.wrz.reading.common.TvInputHelper;
 import com.wrz.reading.ui.main.popupView.EmojiPopup;
 import com.wrz.reading.ui.main.popupView.WeightChangePopup;
-import com.wrz.reading.ui.main.utils.DialogHelper;
+import com.wrz.reading.common.DialogHelper;
 import com.wrz.reading.ui.wheel.adapter.TagAdapter;
 import com.wrz.reading.ui.wheel.adapter.WheelAdapter;
 import com.wrz.reading.ui.wheel.model.Option;

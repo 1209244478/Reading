@@ -1,4 +1,4 @@
-package com.wrz.reading.ui.main.utils;
+package com.wrz.reading.common;
 public class Prefs {
     public static final String PREF_NAME = "reading_pref_name";
     public static final String KEY_LAST_ADD = "key_last_add";

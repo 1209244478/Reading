@@ -19,7 +19,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import com.wrz.reading.R
 import com.wrz.reading.ui.main.dialog.LoadingDialog
-import com.wrz.reading.ui.main.utils.ExecutorManager
+import com.wrz.reading.common.ExecutorManager
 import java.io.File
 import java.util.concurrent.ExecutorService
 
