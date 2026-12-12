@@ -9,7 +9,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
 
-import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.read.model.Comic;
 import com.wrz.reading.ui.read.model.DownloadTask;

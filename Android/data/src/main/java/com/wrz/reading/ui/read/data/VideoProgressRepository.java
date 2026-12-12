@@ -4,7 +4,6 @@ import com.wrz.reading.app.AppServices;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.ExecutorManager;
 import com.wrz.reading.ui.read.model.Comic;
 import com.wrz.reading.ui.read.model.SubProgress;

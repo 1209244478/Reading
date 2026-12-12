@@ -22,4 +22,11 @@ dependencies {
     api project(':core-model')
     api 'androidx.room:room-runtime:2.5.2'
     annotationProcessor 'androidx.room:room-compiler:2.5.2'
+    implementation 'com.google.zxing:core:3.5.3'
+    // FileProvider（分享功能所需）；app 已提供完整 androidx.core 传递链，
+    // 此处仅取 core.aar 本身、关闭传递以避免离线环境版本冲突
+    compileOnly('androidx.core:core:1.13.0') { transitive = false }
+    // VideoDownloadManager 使用 OkHttp
+    implementation(platform('com.squareup.okhttp3:okhttp-bom:4.11.0'))
+    implementation('com.squareup.okhttp3:okhttp')
 }

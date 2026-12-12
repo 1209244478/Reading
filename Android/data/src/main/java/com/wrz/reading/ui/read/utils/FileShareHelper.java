@@ -7,7 +7,6 @@ import android.webkit.MimeTypeMap;
 
 import androidx.core.content.FileProvider;
 
-import com.wrz.reading.R;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -53,7 +52,7 @@ public final class FileShareHelper {
             intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
         }
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.share)));
+        activity.startActivity(Intent.createChooser(intent, com.wrz.reading.common.AppRes.string("share")));
     }
 
     /**
@@ -72,7 +71,7 @@ public final class FileShareHelper {
         intent.putExtra(Intent.EXTRA_STREAM, uri);
 
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.share)));
+        activity.startActivity(Intent.createChooser(intent, com.wrz.reading.common.AppRes.string("share")));
     }
 
     /**

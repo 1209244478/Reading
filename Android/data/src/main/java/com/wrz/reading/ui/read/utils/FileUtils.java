@@ -11,9 +11,7 @@ import android.webkit.MimeTypeMap;
 
 import androidx.core.content.FileProvider;
 
-import com.wrz.reading.R;
 import com.wrz.reading.common.LogUtil;
-import com.wrz.reading.app.MyApplication;
 import com.wrz.reading.common.Constant;
 import com.wrz.reading.ui.read.model.ReadItem;
 
