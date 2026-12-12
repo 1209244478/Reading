@@ -34,6 +34,7 @@ import com.wrz.reading.ui.read.adapter.MoveTargetAdapter
 import com.wrz.reading.ui.read.compose.CollectionDetailScreen
 import com.wrz.reading.ui.read.compose.ComicListSorter
 import com.wrz.reading.ui.read.data.ComicDatabase
+import com.wrz.reading.ui.read.data.ComicFactory
 import com.wrz.reading.ui.read.data.ComicSizeCalculator
 import com.wrz.reading.ui.read.data.VideoPlaylistStore
 import com.wrz.reading.ui.read.model.Collection
@@ -687,8 +688,8 @@ class CollectionDetailComposeFragment : BaseFragment() {
             for (path in folderPaths) {
                 val file = File(path)
                 if (!file.exists()) continue
-                val comic = Comic.buildComicFromFile(file)
-                if (comic != null && !Comic.isComicExists(comic.originalPath)) {
+                val comic = ComicFactory.buildComicFromFile(file)
+                if (comic != null && !ComicDatabase.isComicExists(comic.originalPath)) {
                     if (collectionId != CollectionContract.UNCATEGORIZED_ID) {
                         comic.collectionId = collectionId
                     }
@@ -864,14 +865,14 @@ class CollectionDetailComposeFragment : BaseFragment() {
             var comic: Comic? = null
             var failReason = ""
             try {
-                comic = Comic.buildComicFromFile(file)
+                comic = ComicFactory.buildComicFromFile(file)
             } catch (e: Exception) {
                 failReason = e.message ?: "解析失败"
             }
 
             var imported = false
             if (comic != null) {
-                if (Comic.isComicExists(comic.originalPath)) {
+                if (ComicDatabase.isComicExists(comic.originalPath)) {
                     failReason = "文件已导入过"
                 } else {
                     if (collectionId != CollectionContract.UNCATEGORIZED_ID) {

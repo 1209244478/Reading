@@ -104,6 +104,15 @@ public abstract class ComicDatabase extends RoomDatabase {
     private static final AtomicBoolean writeInFlight = new AtomicBoolean(false);
 
     /**
+     * 判断指定源路径的漫画是否已入库（DAO 层 COUNT 查询，需后台线程调用）。
+     * 从 Comic model 迁移至此，使 model 层不再依赖 AppServices。
+     */
+    public static boolean isComicExists(String originalPath) {
+        return com.wrz.reading.app.AppServices.get().comicDatabase().comicDao()
+                .countByOriginalPath(originalPath) > 0;
+    }
+
+    /**
      * 节流更新单个 Comic：UPDATE_LIMIT 毫秒内最多一次，DB 写入切换到后台单线程执行。
      * 使用 CAS 保证并发调用下既不重复节流放行、也不会并发写库。
      */

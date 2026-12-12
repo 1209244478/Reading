@@ -7,7 +7,6 @@ import androidx.room.PrimaryKey;
 import androidx.room.TypeConverters;
 
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import com.wrz.reading.common.LogUtil;
 import com.wrz.reading.ui.wheel.utils.WheelConverter;
 
 import java.util.ArrayList;
@@ -258,7 +257,6 @@ public class Wheel implements MultiItemEntity {
 
     public static boolean isSame(Wheel newWheel, Wheel oldWheel) {
         if (oldWheel == null) return false;
-        LogUtil.e("Wheel", "isListEqual(newWheel.getList(), oldWheel.getList())" + isListEqual(newWheel.getList(), oldWheel.getList()));
         return Objects.equals(newWheel.getId(), oldWheel.getId())
                 && Objects.equals(newWheel.getTitle(), oldWheel.getTitle())
                 && Objects.equals(newWheel.getSubtitle(), oldWheel.getSubtitle())

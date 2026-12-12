@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.wrz.reading.model'
+    compileSdk { version = release(36) }
+
+    defaultConfig {
+        minSdk 23
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+}
+
+dependencies {
+    // Room 注解（Entity/PrimaryKey/Ignore）——DAO 仍留在 :app，此处仅注解
+    implementation 'androidx.room:room-common:2.5.2'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    // ReadItem 实现 MultiItemEntity
+    implementation 'io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.14'
+}

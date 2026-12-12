@@ -1,4 +1,6 @@
 package com.wrz.reading.ui.read.data;
+import com.wrz.reading.ui.read.data.ComicFactory;
+import com.wrz.reading.ui.read.data.ComicDatabase;
 import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
@@ -556,8 +558,8 @@ public class VideoDownloadManager {
             persist(task);
             notifyChanged(task);
 
-            Comic comic = Comic.buildComicFromFile(target);
-            if (comic != null && !Comic.isComicExists(comic.getOriginalPath())) {
+            Comic comic = ComicFactory.buildComicFromFile(target);
+            if (comic != null && !ComicDatabase.isComicExists(comic.getOriginalPath())) {
                 AppServices.get().comicDatabase().comicDao().insertComic(comic);
             }
         }

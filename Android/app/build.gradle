@@ -61,6 +61,9 @@ android {
 }
 
 dependencies {
+    // 领域模型层（Comic/Wheel/ReadItem 等数据类）
+    implementation project(':core-model')
+
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
     implementation libs.activity.ktx

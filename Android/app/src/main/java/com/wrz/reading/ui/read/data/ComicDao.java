@@ -18,6 +18,9 @@ import java.util.List;
  */
 @Dao
 public interface ComicDao {
+    @Query("SELECT COUNT(*) FROM comics WHERE originalPath = :originalPath")
+    int countByOriginalPath(String originalPath);
+
     @Query("SELECT * FROM comics ORDER BY lastRead DESC")
     List<Comic> getAllComics();
 
