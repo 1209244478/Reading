@@ -8,6 +8,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -55,12 +57,19 @@ public class MyApplication extends Application {
 
         template = new Template();
 
-        // 初始化emoji数据（懒加载，首次使用时初始化）
-        EmojiData.init();
+        // EmojiData 保持真懒加载：其所有 getter 内部已调用 init()，
+        // 首次进入转盘页时才解析，不在冷启动主线程预热。
 
-        boolean enabled = DlnaRendererManager.isReceiverEnabled(app);
-        if (enabled) {
-            DlnaRendererManager.getInstance().start(app);
+        // DLNA 接收端需绑定 Cling 服务、起前台服务、拿 MulticastLock/WifiLock，
+        // 属于冷启动最重的一步。挪到首帧绘制之后执行，让 onCreate 立即返回、首屏更快出现。
+        // 开启接收端的用户极少，且投屏本身可容忍秒级就绪，延迟无感知。
+        boolean receiverEnabled = DlnaRendererManager.isReceiverEnabled(app);
+        if (receiverEnabled) {
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                if (DlnaRendererManager.isReceiverEnabled(app)) {
+                    DlnaRendererManager.getInstance().start(app);
+                }
+            }, 1500);
         }
     }
 

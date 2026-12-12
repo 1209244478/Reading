@@ -49,6 +49,7 @@ internal fun ComicCover(
                 if (image != null) {
                     Glide.with(image).clear(image)
                     image.setTag(R.id.comic_cover_image, null)
+                    view.tag = null
                 }
             }
         }
@@ -101,9 +102,18 @@ private fun createCoverView(context: Context, isTv: Boolean): FrameLayout {
     return frame
 }
 
+/** 记录当前 view 已绑定的数据，避免同一份数据在重组时重复加载。 */
+private data class CoverBinding(val comicId: Long, val coverPath: String?, val fileType: FileType)
+
 private fun bindCover(view: FrameLayout, comic: Comic) {
     val image = view.getChildAt(0) as? ImageView ?: return
     val title = view.getChildAt(1) as? TextView ?: return
+
+    // AndroidView.update 每次重组都会回调，且 view 会被列表复用。若绑定的数据未变，
+    // 直接跳过：避免滚动时反复 Glide.clear（闪白）、磁盘 stat 与视频抽帧（掉帧主因）。
+    val binding = CoverBinding(comic.id, comic.coverPath, comic.fileTypeEnum)
+    if (view.tag == binding) return
+    view.tag = binding
 
     Glide.with(image).clear(image)
     image.setTag(R.id.comic_cover_image, null)
@@ -112,17 +122,20 @@ private fun bindCover(view: FrameLayout, comic: Comic) {
     title.text = ""
 
     val coverPath = comic.coverPath
-    if (!File(coverPath).exists() && File(comic.path).isDirectory) {
+    // 封面存在性只 stat 一次，下面两处复用该结果
+    val coverExists = !coverPath.isNullOrEmpty() && File(coverPath).exists()
+
+    // 无有效封面且本身是目录：后台补一张封面（不阻塞主线程）
+    if (!coverExists && File(comic.path).isDirectory) {
         VideoUtils.runOnIoThread {
             val firstImage = FileUtils.getFirstImageFile(File(comic.path))
-            var newCover: String
+            val newCover: String
             if (firstImage == null) {
                 val firstVideo = FileUtils.getFirstVideoFile(File(comic.path))
-
                 val bitmap = VideoUtils.extractThumbnail(firstVideo)
-                if (bitmap == null) return@runOnIoThread
-                val savedPath = VideoUtils.saveThumbnail(bitmap, comic.title)
-                newCover = savedPath
+                    ?: return@runOnIoThread
+                newCover = VideoUtils.saveThumbnail(bitmap, comic.title)
+                    ?: return@runOnIoThread
             } else {
                 newCover = firstImage.path
             }
@@ -130,7 +143,7 @@ private fun bindCover(view: FrameLayout, comic: Comic) {
         }
     }
 
-    if (!coverPath.isNullOrEmpty() && File(coverPath).exists()) {
+    if (coverExists) {
         Glide.with(image)
             .load(coverPath)
             .placeholder(R.drawable.ic_launcher_background)

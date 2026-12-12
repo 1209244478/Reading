@@ -10,7 +10,6 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
@@ -64,7 +63,8 @@ class CollectionDetailComposeFragment : BaseFragment() {
     private var collectionId: Long = CollectionFragment.UNCATEGORIZED_ID
 
     private val allComics = ArrayList<Comic>()
-    private val displayComics = mutableStateListOf<Comic>()
+    // 整体替换而非逐条增删：rebuildDisplayList 时只发一次重组通知，避免滑动/搜索时多次重组抖动
+    private var displayComics by mutableStateOf<List<Comic>>(emptyList())
 
     private var selection by mutableStateOf(SelectionState())
     private var titleState by mutableStateOf("")
@@ -87,7 +87,8 @@ class CollectionDetailComposeFragment : BaseFragment() {
     private val mSplashRunnable = object : Runnable {
         override fun run() {
             if (ComicDatabase.isUpdating) {
-                mSplash.postDelayed(this, 1000)
+                // 原实现固定等 1 秒再poll，返回阅读器后有明显空转；改为 150ms 快轮询
+                mSplash.postDelayed(this, 150)
             } else {
                 loadComics(true)
             }
@@ -203,7 +204,8 @@ class CollectionDetailComposeFragment : BaseFragment() {
         if (isFirst) {
             isFirst = false
         } else {
-            mSplash.postDelayed(mSplashRunnable, 1000)
+            // 立即检查 DB 写入状态，不再无条件空等 1 秒（进度刷新感知最快）
+            mSplashRunnable.run()
         }
     }
 
@@ -275,9 +277,7 @@ class CollectionDetailComposeFragment : BaseFragment() {
     }
 
     private fun rebuildDisplayList() {
-        val sorted = ComicListSorter.sortAndFilter(allComics, searchKeyword, currentSort)
-        displayComics.clear()
-        displayComics.addAll(sorted)
+        displayComics = ComicListSorter.sortAndFilter(allComics, searchKeyword, currentSort)
     }
 
     private fun updateCollectionSizeInDb(collectionId: Long, cacheSize: Long, fileSize: Long) {

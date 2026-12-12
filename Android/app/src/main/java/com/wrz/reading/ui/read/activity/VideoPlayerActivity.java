@@ -913,7 +913,9 @@ public class VideoPlayerActivity extends BaseVideoActivity
         isFromRead = getIntent().getBooleanExtra(EXTRA_FROM_READ, false);
         comicId = getIntent().getLongExtra(EXTRA_COMIC_ID, -1L);
 
-        // 播放本地视频时停止接收端服务（避免同时存在发送端和接收端）
+        // 播放本地视频时停止接收端服务（避免同时存在发送端和接收端）。
+        // stop() 内含 unbindService/锁释放，必须在主线程调用，保持同步。
+        // 其开头有 !started 短路，未开启接收端时几乎零耗时。
         DlnaRendererManager.getInstance().stop();
 
         if (videoPath == null || !new File(videoPath).exists()) {
@@ -954,6 +956,13 @@ public class VideoPlayerActivity extends BaseVideoActivity
             gone(R.id.view_blank);
             applyBrightness(startBrightness);
         });
+
+        // 提前创建播放器并开始 prepare：与剩余控件初始化并行，缩短首帧出现时间。
+        // player_view 已在 bindPlayerViews() 绑定，videoPath 在 getIntentData() 已解析。
+        // 路径无效时 onIntentParsed 已 finish()，此处不再初始化播放器，避免空源崩溃。
+        if (!isFinishing() && videoPath != null) {
+            initPlayer();
+        }
     }
 
     private void bindPlayerViews() {
@@ -1059,7 +1068,10 @@ public class VideoPlayerActivity extends BaseVideoActivity
 
         player_view.setControllerVisibilityListener(
                 (PlayerView.ControllerVisibilityListener) this::onControllerVisibilityChanged);
-        initPlayer();
+        // 兜底：极端情况下 initView 未初始化播放器（如配置变更重建），此处补上
+        if (player == null && !isFinishing() && videoPath != null) {
+            initPlayer();
+        }
         tv_name.setText(videoTitle);
         restoreProgress();
 
