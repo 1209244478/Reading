@@ -20,7 +20,7 @@
             android:layout_width="30dp"
             android:layout_height="40dp"
             android:contentDescription="@string/delete"
-            android:src="@drawable/reduce_circle"
+            android:src="@drawable/ic_reduce_circle"
             app:tint="@color/ios_text_secondary" />
 
         <com.google.android.material.textfield.TextInputLayout
@@ -35,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:background="@color/ios_card_background"
                 android:defaultFocusHighlightEnabled="false"
-                android:foreground="@drawable/bg_tv_focusable"
+                android:foreground="@drawable/sel_tv_focusable"
                 android:paddingBottom="24dp"
                 android:text="@string/dialog_title"
                 android:textColor="@color/ios_text_primary"

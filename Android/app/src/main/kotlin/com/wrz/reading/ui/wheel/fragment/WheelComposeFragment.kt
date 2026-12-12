@@ -211,7 +211,7 @@ class WheelComposeFragment : BaseFragment() {
         val title = getString(R.string.wheel_explanation)
         if (explanationDialog == null) {
             explanationDialog = object : BaseDialog(activity) {
-                override fun getLayoutId(): Int = R.layout.dialog_comfirm
+                override fun getLayoutId(): Int = R.layout.dialog_confirm
 
                 override fun initView() {
                     setText(R.id.dialog_title, title)

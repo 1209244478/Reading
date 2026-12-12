@@ -35,7 +35,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">@dimen/tv_action_height</item>
         <item name="android:minWidth">@dimen/tv_action_min_width</item>
-        <item name="android:background">@drawable/bg_tv_action</item>
+        <item name="android:background">@drawable/sel_tv_action</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingStart">22dp</item>
         <item name="android:paddingEnd">22dp</item>
@@ -56,7 +56,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">@dimen/tv_player_chip_height</item>
         <item name="android:minWidth">@dimen/tv_player_chip_min_width</item>
-        <item name="android:background">@drawable/bg_tv_player_chip</item>
+        <item name="android:background">@drawable/sel_tv_player_chip</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingStart">14dp</item>
         <item name="android:paddingEnd">14dp</item>
@@ -121,7 +121,7 @@
     <style name="TvPlayerButtonPrimary">
         <item name="android:layout_width">102dp</item>
         <item name="android:layout_height">66dp</item>
-        <item name="android:background">@drawable/bg_tv_player_primary</item>
+        <item name="android:background">@drawable/sel_tv_player_primary</item>
         <item name="android:clickable">true</item>
         <item name="android:defaultFocusHighlightEnabled">false</item>
         <item name="android:focusable">true</item>
@@ -136,7 +136,7 @@
     <style name="TvPlayerButtonSecondary">
         <item name="android:layout_width">80dp</item>
         <item name="android:layout_height">66dp</item>
-        <item name="android:background">@drawable/bg_tv_player_secondary</item>
+        <item name="android:background">@drawable/sel_tv_player_secondary</item>
         <item name="android:clickable">true</item>
         <item name="android:defaultFocusHighlightEnabled">false</item>
         <item name="android:focusable">true</item>

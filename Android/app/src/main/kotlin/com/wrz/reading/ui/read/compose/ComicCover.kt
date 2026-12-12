@@ -177,9 +177,9 @@ private fun bindCover(view: FrameLayout, comic: Comic) {
             }
         }
 
-        FileType.PDF -> image.setImageResource(R.drawable.pdf_24px)
+        FileType.PDF -> image.setImageResource(R.drawable.ic_pdf_24px)
 
-        FileType.EPUB -> image.setImageResource(R.drawable.menu_book_24px)
+        FileType.EPUB -> image.setImageResource(R.drawable.ic_menu_book_24px)
 
         else -> {
             image.visibility = ImageView.GONE

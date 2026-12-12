@@ -402,7 +402,7 @@ private fun SettingsButton(
         interactionSource = interactionSource
     ) {
         Icon(
-            painter = painterResource(R.drawable.menu_24px),
+            painter = painterResource(R.drawable.ic_menu_24px),
             contentDescription = stringResource(R.string.setting),
             tint = colorResource(R.color.ios_text_primary),
             modifier = Modifier.size(24.dp)

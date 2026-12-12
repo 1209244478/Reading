@@ -6,7 +6,7 @@
     <item
         android:id="@+id/action_page_jump"
         android:title="跳转页面"
-        app:actionLayout="@layout/menu_item_page_jump"
+        app:actionLayout="@layout/item_menu_page_jump"
         app:showAsAction="always" />
 
     <!-- 排序子菜单：使用 group 实现单选选中状态 -->

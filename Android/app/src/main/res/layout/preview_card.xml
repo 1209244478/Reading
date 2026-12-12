@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/view_preview_card"
     android:layout_height="wrap_content"
-    android:background="@drawable/preview_card_bg"
+    android:background="@drawable/bg_preview_card"
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="6dp">
@@ -20,7 +20,7 @@
         android:id="@+id/preview_page_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/reader_control_deck_bg"
+        android:background="@drawable/bg_reader_control_deck"
         android:layout_marginTop="4dp"
         android:padding="4dp"
         android:text="1/100"

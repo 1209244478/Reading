@@ -391,7 +391,7 @@ private fun TvCtaBlock(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 painter = painterResource(
-                    if (selectMode) R.drawable.delete_24px else R.drawable.add_24px
+                    if (selectMode) R.drawable.ic_delete_24px else R.drawable.ic_add_themed
                 ),
                 contentDescription = null,
                 modifier = Modifier.size(28.dp),

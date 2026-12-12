@@ -66,9 +66,9 @@ public class ImageAdapter extends BaseMultiItemQuickAdapter<ReadItem, BaseViewHo
         super(data);
         this.listener = listener;
 
-        addItemType(ReadItem.TYPE_IMAGE, R.layout.image_item);
-        addItemType(ReadItem.TYPE_VIDEO, R.layout.video_item);
-        addItemType(ReadItem.TYPE_MUSIC, R.layout.video_item);
+        addItemType(ReadItem.TYPE_IMAGE, R.layout.item_image);
+        addItemType(ReadItem.TYPE_VIDEO, R.layout.item_video);
+        addItemType(ReadItem.TYPE_MUSIC, R.layout.item_video);
     }
 
     final Map<String, ExoPlayer> playerMap = new HashMap<>();

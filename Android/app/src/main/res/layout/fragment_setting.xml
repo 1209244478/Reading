@@ -74,7 +74,7 @@
         android:background="?android:attr/selectableItemBackground"
         android:defaultFocusHighlightEnabled="false"
         android:focusable="true"
-        android:foreground="@drawable/bg_tv_focusable"
+        android:foreground="@drawable/sel_tv_focusable"
         android:gravity="center_vertical"
         android:orientation="vertical"
         android:padding="16dp">
@@ -104,7 +104,7 @@
         android:background="?android:attr/selectableItemBackground"
         android:defaultFocusHighlightEnabled="false"
         android:focusable="true"
-        android:foreground="@drawable/bg_tv_focusable"
+        android:foreground="@drawable/sel_tv_focusable"
         android:gravity="center_vertical"
         android:orientation="vertical"
         android:padding="16dp">
@@ -135,7 +135,7 @@
         android:background="?android:attr/selectableItemBackground"
         android:defaultFocusHighlightEnabled="false"
         android:focusable="true"
-        android:foreground="@drawable/bg_tv_focusable"
+        android:foreground="@drawable/sel_tv_focusable"
         android:gravity="center_vertical"
         android:orientation="vertical"
         android:padding="16dp">

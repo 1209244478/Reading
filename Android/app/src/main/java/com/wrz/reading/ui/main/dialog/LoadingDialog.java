@@ -35,7 +35,7 @@ public class LoadingDialog extends Dialog {
     }
 
     public static LoadingDialog instance(Activity activity) {
-        LoadingView v = (LoadingView) View.inflate(activity, R.layout.common_progress_view, null);
+        LoadingView v = (LoadingView) View.inflate(activity, R.layout.view_common_progress, null);
         v.setColor(ContextCompat.getColor(activity, R.color.reader_menu_bg_color));
         LoadingDialog dialog = new LoadingDialog(activity, R.style.loading_dialog);
         dialog.setContentView(v,

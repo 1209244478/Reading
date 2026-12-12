@@ -59,7 +59,7 @@
         android:layout_height="40dp"
         android:layout_marginEnd="8dp"
         android:contentDescription="@string/more"
-        android:src="@drawable/more_horiz_24px"
+        android:src="@drawable/ic_more_horiz_24px"
         app:tint="@color/ios_text_placeholder" />
 
 </LinearLayout>

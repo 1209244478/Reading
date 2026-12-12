@@ -66,7 +66,7 @@ public class WheelFragment extends BaseFragment {
             if (explanationDialog == null) {
                 explanationDialog = new BaseDialog(activity) {
                     @Override
-                    public int getLayoutId() {return R.layout.dialog_comfirm;}
+                    public int getLayoutId() {return R.layout.dialog_confirm;}
 
                     @Override
                     public void initView() {

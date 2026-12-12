@@ -278,7 +278,7 @@ private fun TvDetailHeader(
             )
         }
         TvCtaBlock(
-            iconRes = if (selection.selectMode) R.drawable.delete_24px else R.drawable.add_24px,
+            iconRes = if (selection.selectMode) R.drawable.ic_delete_24px else R.drawable.ic_add_themed,
             label = stringResource(
                 if (selection.selectMode) {
                     R.string.tv_action_delete_selected

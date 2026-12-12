@@ -139,7 +139,7 @@
             app:backgroundTint="@color/ios_blue"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:srcCompat="@drawable/add_24px"
+            app:srcCompat="@drawable/ic_add_themed"
             app:tint="@color/white" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

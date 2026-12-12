@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/tv_card_gap"
-    android:background="@drawable/bg_tv_card"
+    android:background="@drawable/sel_tv_card"
     android:clickable="true"
     android:clipChildren="false"
     android:defaultFocusHighlightEnabled="false"

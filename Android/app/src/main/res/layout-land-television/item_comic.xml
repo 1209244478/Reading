@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/tv_card_gap"
-    android:background="@drawable/bg_tv_card"
+    android:background="@drawable/sel_tv_card"
     android:clickable="true"
     android:clipChildren="false"
     android:defaultFocusHighlightEnabled="false"
@@ -60,7 +60,7 @@
                 android:indeterminate="false"
                 android:max="100"
                 android:progress="0"
-                android:progressDrawable="@drawable/progress_tv_brutal" />
+                android:progressDrawable="@drawable/bg_progress_tv_brutal" />
 
             <FrameLayout
                 android:id="@+id/select_indicator"

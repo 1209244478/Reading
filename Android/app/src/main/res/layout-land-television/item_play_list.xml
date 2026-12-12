@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="5dp"
     android:layout_marginBottom="5dp"
-    android:background="@drawable/bg_tv_dialog_item"
+    android:background="@drawable/sel_tv_dialog_item"
     android:clickable="true"
     android:defaultFocusHighlightEnabled="false"
     android:focusable="true"
@@ -57,7 +57,7 @@
         android:layout_marginBottom="10dp"
         android:indeterminate="false"
         android:progress="0"
-        android:progressDrawable="@drawable/progress_tv_brutal" />
+        android:progressDrawable="@drawable/bg_progress_tv_brutal" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/sub_recycler_view"

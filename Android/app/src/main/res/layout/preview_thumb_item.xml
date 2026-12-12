@@ -5,7 +5,7 @@
     android:layout_marginHorizontal="3dp"
     android:defaultFocusHighlightEnabled="false"
     android:focusable="true"
-    android:foreground="@drawable/bg_preview_thumb">
+    android:foreground="@drawable/sel_preview_thumb">
 
     <ImageView
         android:id="@+id/thumb_image"
@@ -18,7 +18,7 @@
         android:id="@+id/thumb_highlight"
         android:layout_width="54dp"
         android:layout_height="72dp"
-        android:background="@drawable/preview_thumb_highlight"
+        android:background="@drawable/bg_preview_thumb_highlight"
         android:visibility="gone" />
 
     <TextView

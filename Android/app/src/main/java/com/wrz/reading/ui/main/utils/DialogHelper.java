@@ -40,7 +40,7 @@ public final class DialogHelper {
         new BaseDialog(activity) {
             @Override
             public int getLayoutId() {
-                return R.layout.dialog_comfirm;
+                return R.layout.dialog_confirm;
             }
 
             @Override
@@ -64,7 +64,7 @@ public final class DialogHelper {
         new BaseDialog(activity) {
             @Override
             public int getLayoutId() {
-                return R.layout.dialog_comfirm;
+                return R.layout.dialog_confirm;
             }
 
             @Override
@@ -96,7 +96,7 @@ public final class DialogHelper {
         new BaseDialog(activity) {
             @Override
             public int getLayoutId() {
-                return R.layout.dialog_del_comfirm;
+                return R.layout.dialog_delete_confirm;
             }
 
             @Override

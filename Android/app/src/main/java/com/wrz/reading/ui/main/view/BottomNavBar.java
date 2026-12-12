@@ -60,7 +60,7 @@ public class BottomNavBar extends LinearLayout {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     child.setDefaultFocusHighlightEnabled(false);
                 }
-                child.setBackgroundResource(R.drawable.bg_tv_focusable);
+                child.setBackgroundResource(R.drawable.sel_tv_focusable);
             }
         }
     }

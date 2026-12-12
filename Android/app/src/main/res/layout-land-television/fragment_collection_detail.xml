@@ -61,7 +61,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/tv_action_height"
             android:layout_marginStart="20dp"
-            android:background="@drawable/bg_tv_cta"
+            android:background="@drawable/sel_tv_cta"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="false"
@@ -77,7 +77,7 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:contentDescription="@null"
-                android:src="@drawable/add_24px"
+                android:src="@drawable/ic_add_themed"
                 app:tint="@color/tv_ink" />
 
             <TextView

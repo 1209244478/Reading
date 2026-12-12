@@ -50,7 +50,7 @@ object TvInputHelper {
         }
         focusTarget.foreground = ContextCompat.getDrawable(
             focusTarget.context,
-            R.drawable.bg_tv_focusable
+            R.drawable.sel_tv_focusable
         )
         focusTarget.setOnClickListener {
             activate(editText)

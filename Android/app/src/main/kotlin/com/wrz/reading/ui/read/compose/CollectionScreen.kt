@@ -206,7 +206,7 @@ private fun PhoneCollectionScreen(
             ) {
                 Icon(
                     painter = painterResource(
-                        if (selection.selectMode) R.drawable.delete_24px else R.drawable.add_24px
+                        if (selection.selectMode) R.drawable.ic_delete_24px else R.drawable.ic_add_themed
                     ),
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),

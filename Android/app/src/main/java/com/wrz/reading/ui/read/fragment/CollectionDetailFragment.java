@@ -677,11 +677,11 @@ public class CollectionDetailFragment extends BaseFragment {
 
         if (addFab instanceof FloatingActionButton) {
             ((FloatingActionButton) addFab).setImageResource(
-                    selectMode ? R.drawable.delete_24px : R.drawable.add_24px);
+                    selectMode ? R.drawable.ic_delete_24px : R.drawable.ic_add_themed);
         } else {
             if (addFabIcon != null) {
                 addFabIcon.setImageResource(selectMode
-                        ? R.drawable.delete_24px : R.drawable.add_24px);
+                        ? R.drawable.ic_delete_24px : R.drawable.ic_add_themed);
             }
             if (addFabLabel != null) {
                 addFabLabel.setText(selectMode

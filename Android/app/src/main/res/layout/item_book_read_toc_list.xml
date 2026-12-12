@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="20dp"
-    android:background="@drawable/touch_bg"
+    android:background="@drawable/sel_touch"
     android:orientation="vertical">
 
     <TextView
@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:drawableLeft="@drawable/toc_item_icon_selector"
+        android:drawableLeft="@drawable/sel_toc_item_icon"
         android:drawablePadding="10dp"
         android:padding="10dp"
         android:text="1.第一章 八十大寿"

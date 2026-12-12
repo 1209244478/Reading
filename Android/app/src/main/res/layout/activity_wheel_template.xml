@@ -10,7 +10,7 @@
     <!-- 顶部栏 -->
     <include
         android:id="@+id/top"
-        layout="@layout/layout_topbar" />
+        layout="@layout/view_topbar" />
 
     <!-- 模板列表 -->
     <androidx.recyclerview.widget.RecyclerView

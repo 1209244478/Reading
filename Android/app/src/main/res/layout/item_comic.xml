@@ -8,7 +8,7 @@
     android:layout_margin="6dp"
     android:defaultFocusHighlightEnabled="false"
     android:focusable="true"
-    android:foreground="@drawable/bg_tv_focusable"
+    android:foreground="@drawable/sel_tv_focusable"
     app:cardCornerRadius="8dp"
     app:cardElevation="1dp"
     app:cardUseCompatPadding="true">
@@ -96,7 +96,7 @@
                 android:background="@color/progress_track"
                 android:indeterminate="false"
                 android:progress="75"
-                android:progressDrawable="@drawable/progress_horizontal" />
+                android:progressDrawable="@drawable/bg_progress_horizontal" />
 
             <!-- 选择指示器 -->
             <com.google.android.material.card.MaterialCardView

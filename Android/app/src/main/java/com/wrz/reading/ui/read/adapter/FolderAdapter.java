@@ -38,11 +38,11 @@ public class FolderAdapter extends BaseQuickAdapter<FolderBean, BaseViewHolder> 
         if (item.getFile().isDirectory()) {
             file_icon.setImageResource(R.drawable.ic_folder);
         } else if (item.getFile().getName().endsWith(FileUtils.SPECIAL_FORMATS)) {
-            file_icon.setImageResource(R.drawable.folder_zip_24px);
+            file_icon.setImageResource(R.drawable.ic_folder_zip_24px);
         } else if (item.getFile().getName().endsWith(FileUtils.PDF_FORMATS)) {
-            file_icon.setImageResource(R.drawable.pdf_24px);
+            file_icon.setImageResource(R.drawable.ic_pdf_24px);
         } else if (item.getFile().getName().endsWith(FileUtils.EPUB_FORMATS)) {
-            file_icon.setImageResource(R.drawable.menu_book_24px);
+            file_icon.setImageResource(R.drawable.ic_menu_book_24px);
         } else /*if (item.getFile().getName().endsWith(".excel")) {*/ {
             file_icon.setImageResource(R.drawable.ic_file_excel);
         }

@@ -26,7 +26,7 @@
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:contentDescription="@string/delete"
-        android:src="@drawable/reduce_circle"
+        android:src="@drawable/ic_reduce_circle"
         app:tint="@color/ios_text_secondary" />
 
 

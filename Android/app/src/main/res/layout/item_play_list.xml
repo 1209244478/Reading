@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:layout_marginVertical="8dp"
     android:orientation="vertical"
-    android:background="@drawable/selector_dialog_play_list_item">
+    android:background="@drawable/sel_dialog_play_list_item">
 
     <!-- 主行：标题 + 进度 + 展开箭头 -->
     <LinearLayout
@@ -47,7 +47,7 @@
         android:background="@color/progress_track"
         android:indeterminate="false"
         android:progress="75"
-        android:progressDrawable="@drawable/progress_horizontal" />
+        android:progressDrawable="@drawable/bg_progress_horizontal" />
 
     <!-- 子列表：目录下的视频文件 -->
     <androidx.recyclerview.widget.RecyclerView

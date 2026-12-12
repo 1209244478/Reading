@@ -80,7 +80,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="播放列表"
             android:focusable="true"
-            android:src="@drawable/menu_24px"
+            android:src="@drawable/ic_menu_24px"
             app:tint="@android:color/white" />
 
     </LinearLayout>

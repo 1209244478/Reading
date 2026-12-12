@@ -9,7 +9,7 @@
     android:orientation="vertical"
     tools:context=".ui.wheel.activity.BatchAddActivity">
 
-    <include layout="@layout/layout_topbar" />
+    <include layout="@layout/view_topbar" />
 
 
     <EditText

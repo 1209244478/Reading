@@ -9,7 +9,7 @@
 
     <include
         android:id="@+id/top"
-        layout="@layout/layout_topbar" />
+        layout="@layout/view_topbar" />
 
     <!-- tag区域 -->
     <androidx.recyclerview.widget.RecyclerView

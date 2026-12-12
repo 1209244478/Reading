@@ -10,7 +10,7 @@
 
     <include
         android:id="@+id/top"
-        layout="@layout/layout_topbar" />
+        layout="@layout/view_topbar" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/sv_content"
@@ -225,7 +225,7 @@
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/delete"
                         android:padding="10dp"
-                        android:src="@drawable/reduce_circle" />
+                        android:src="@drawable/ic_reduce_circle" />
 
                     <ImageButton
                         android:id="@+id/btn_add_list"
@@ -235,7 +235,7 @@
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/add"
                         android:padding="10dp"
-                        android:src="@drawable/add_circle" />
+                        android:src="@drawable/ic_add_circle" />
 
 
                 </LinearLayout>
@@ -301,7 +301,7 @@
                         android:layout_gravity="center_vertical|end"
                         android:layout_marginEnd="20dp"
                         android:contentDescription="@string/add"
-                        android:src="@drawable/add_circle" />
+                        android:src="@drawable/ic_add_circle" />
 
                 </com.google.android.material.card.MaterialCardView>
 

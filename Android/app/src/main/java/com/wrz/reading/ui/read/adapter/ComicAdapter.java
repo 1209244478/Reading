@@ -96,10 +96,10 @@ public class ComicAdapter extends BaseQuickAdapter<Comic, BaseViewHolder> {
         } else {
             switch (fileType) {
                 case PDF:
-                    coverImageView.setImageResource(R.drawable.pdf_24px);
+                    coverImageView.setImageResource(R.drawable.ic_pdf_24px);
                     break;
                 case EPUB:
-                    coverImageView.setImageResource(R.drawable.menu_book_24px);
+                    coverImageView.setImageResource(R.drawable.ic_menu_book_24px);
                     break;
                 default:
                     holder.setText(R.id.tv_cover, comic.getTitle());

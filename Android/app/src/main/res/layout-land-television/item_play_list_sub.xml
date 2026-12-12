@@ -7,7 +7,7 @@
     android:layout_marginTop="4dp"
     android:layout_marginEnd="18dp"
     android:layout_marginBottom="4dp"
-    android:background="@drawable/bg_tv_playlist_sub"
+    android:background="@drawable/sel_tv_playlist_sub"
     android:clickable="true"
     android:defaultFocusHighlightEnabled="false"
     android:focusable="true"

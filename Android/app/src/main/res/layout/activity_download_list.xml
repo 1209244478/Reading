@@ -8,7 +8,7 @@
 
     <include
         android:id="@+id/top"
-        layout="@layout/layout_topbar" />
+        layout="@layout/view_topbar" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_downloads"

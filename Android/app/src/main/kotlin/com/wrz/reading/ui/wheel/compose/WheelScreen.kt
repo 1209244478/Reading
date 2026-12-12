@@ -497,7 +497,7 @@ private fun WheelMenuButton(
         interactionSource = interactionSource
     ) {
         Icon(
-            painter = painterResource(R.drawable.menu_24px),
+            painter = painterResource(R.drawable.ic_menu_24px),
             contentDescription = stringResource(R.string.my_wheel),
             modifier = Modifier.size(24.dp),
             tint = colorResource(R.color.ios_text_primary).copy(

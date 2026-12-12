@@ -82,7 +82,7 @@
                 android:layout_marginEnd="4dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/setting"
-                android:src="@drawable/menu_24px"
+                android:src="@drawable/ic_menu_24px"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/ios_text_primary" />
