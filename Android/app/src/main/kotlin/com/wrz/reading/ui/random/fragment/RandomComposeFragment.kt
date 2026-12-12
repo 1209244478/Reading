@@ -13,7 +13,7 @@ import com.wrz.reading.R
 import com.wrz.reading.app.MyApplication
 import com.wrz.reading.common.BaseFragment
 import com.wrz.reading.ui.compose.theme.ReadingComposeTheme
-import com.wrz.reading.ui.main.popupView.RandomSettingPopup
+import com.wrz.reading.ui.random.popupView.RandomSettingPopup
 import com.wrz.reading.ui.random.compose.RandomNumberGenerator
 import com.wrz.reading.ui.random.compose.RandomScreen
 import java.util.Random

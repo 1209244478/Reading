@@ -13,7 +13,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.wrz.reading.R
 import com.wrz.reading.common.LogUtil
-import com.wrz.reading.ui.main.dialog.LoadingDialog
 import com.wrz.reading.common.ExecutorManager
 import java.io.File
 import java.util.concurrent.ExecutorService

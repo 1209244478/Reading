@@ -17,7 +17,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.lxj.xpopup.XPopup;
 import com.wrz.reading.R;
 import com.wrz.reading.app.MyApplication;
-import com.wrz.reading.ui.main.popupView.WeightChangePopup;
+import com.wrz.reading.ui.wheel.popupView.WeightChangePopup;
 import com.wrz.reading.common.DialogHelper;
 import com.wrz.reading.ui.wheel.activity.BatchAddActivity;
 import com.wrz.reading.ui.wheel.activity.CreateEditActivity;

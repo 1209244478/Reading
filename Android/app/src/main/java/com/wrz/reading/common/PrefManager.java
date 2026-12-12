@@ -3,11 +3,9 @@ package com.wrz.reading.common;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.wrz.reading.ui.wheel.data.WheelRepository;
-
 /**
  * 应用偏好设置管理：仅负责 SharedPreferences 读写。
- * Wheel/Template 数据库操作已迁移至 {@link WheelRepository}。
+ * Wheel/Template 数据库操作已迁移至 WheelRepository（ui.wheel.data）。
  */
 public class PrefManager {
 

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.wrz.reading.ui.main.dialog;
+package com.wrz.reading.common;
 
 import android.app.Activity;
 import android.app.Dialog;

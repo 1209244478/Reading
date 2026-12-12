@@ -537,19 +537,11 @@ public class FileUtils {
      * @return
      */
     public static String createRootPath(Context context) {
-        String cacheRootPath = "";
-        if (isSdCardAvailable()) {
-            // /sdcard/Android/data/<application package>/cache
-            cacheRootPath = context.getExternalCacheDir().getPath();
-        } else {
-            // /data/data/<application package>/cache
-            cacheRootPath = context.getCacheDir().getPath();
-        }
-        return cacheRootPath;
+        return com.wrz.reading.common.PathProvider.createRootPath(context);
     }
 
     public static boolean isSdCardAvailable() {
-        return Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState());
+        return com.wrz.reading.common.PathProvider.isSdCardAvailable();
     }
 
     /**

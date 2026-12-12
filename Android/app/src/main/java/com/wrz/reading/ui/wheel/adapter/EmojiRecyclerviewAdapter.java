@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.wrz.reading.R;
 import com.wrz.reading.ui.wheel.model.Emoji;
-import com.wrz.reading.ui.main.popupView.EmojiPopup;
+import com.wrz.reading.ui.wheel.popupView.EmojiPopup;
 
 import java.util.List;
 

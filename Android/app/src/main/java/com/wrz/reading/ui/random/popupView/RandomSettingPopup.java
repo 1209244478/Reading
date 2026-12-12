@@ -1,4 +1,4 @@
-package com.wrz.reading.ui.main.popupView;
+package com.wrz.reading.ui.random.popupView;
 import com.wrz.reading.app.AppServices;
 
 import android.content.Context;
