@@ -2,7 +2,6 @@ package com.wrz.reading.common
 import com.wrz.reading.app.AppServices;
 
 import android.graphics.Color
-import com.wrz.reading.app.MyApplication
 /**
  * 全局常量与懒初始化路径（Kotlin 版）。
  * 字段保持 Java 静态访问方式：const/@JvmField，路径方法使用 @JvmStatic。

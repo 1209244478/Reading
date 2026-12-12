@@ -3,7 +3,6 @@ import com.wrz.reading.app.AppServices;
 
 import android.content.pm.ApplicationInfo;
 
-import com.wrz.reading.app.MyApplication;
 
 public class LogUtil {
     private static volatile Logable mLog;

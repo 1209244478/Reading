@@ -3,7 +3,6 @@ import com.wrz.reading.app.AppServices;
 
 import android.util.Log;
 
-import com.wrz.reading.app.MyApplication;
 
 import java.io.BufferedWriter;
 import java.io.File;
