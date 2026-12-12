@@ -67,9 +67,7 @@ public class DirectionalViewpager extends ViewGroup {
 
     private static final int MIN_FLING_VELOCITY = 400; // dips
 
-    private static final int[] LAYOUT_ATTRS = new int[]{
-            android.R.attr.layout_gravity
-    };
+
 
     public enum Direction {
         HORIZONTAL,
@@ -83,14 +81,6 @@ public class DirectionalViewpager extends ViewGroup {
     private int mExpectedAdapterCount;
     public String mDirection = Direction.VERTICAL.name();
 
-    static class ItemInfo {
-        Object object;
-        int position;
-        boolean scrolling;
-        float widthFactor;
-        float heightFactor;
-        float offset;
-    }
 
     private static final Comparator<ItemInfo> COMPARATOR = (lhs, rhs) -> lhs.position - rhs.position;
 
@@ -493,7 +483,7 @@ public class DirectionalViewpager extends ViewGroup {
     private void removeNonDecorViews() {
         for (int i = 0; i < getChildCount(); i++) {
             final View child = getChildAt(i);
-            final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+            final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
             if (!lp.isDecor) {
                 removeViewAt(i);
                 i--;
@@ -744,7 +734,7 @@ public class DirectionalViewpager extends ViewGroup {
     @Override
     protected int getChildDrawingOrder(int childCount, int i) {
         final int index = mDrawingOrder == DRAW_ORDER_REVERSE ? childCount - 1 - i : i;
-        final int result = ((LayoutParams) mDrawingOrderedChildren.get(index).getLayoutParams()).childIndex;
+        final int result = ((PagerLayoutParams) mDrawingOrderedChildren.get(index).getLayoutParams()).childIndex;
         return result;
     }
 
@@ -1055,7 +1045,7 @@ public class DirectionalViewpager extends ViewGroup {
             final int childCount = getChildCount();
             for (int i = 0; i < childCount; i++) {
                 final View child = getChildAt(i);
-                final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                 if (!lp.isDecor) {
                     if (isHorizontal()) {
                         lp.widthFactor = 0.f;
@@ -1293,12 +1283,12 @@ public class DirectionalViewpager extends ViewGroup {
         mAdapter.finishUpdate(this);
 
         // Check width measurement of current pages and drawing sort order.
-        // Update LayoutParams as needed.
+        // Update PagerLayoutParams as needed.
         final int childCount = getChildCount();
         if (isHorizontal()) {
             for (int i = 0; i < childCount; i++) {
                 final View child = getChildAt(i);
-                final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                 lp.childIndex = i;
                 if (!lp.isDecor && lp.widthFactor == 0.f) {
                     // 0 means requery the adapter for this, it doesn't have a valid width.
@@ -1327,7 +1317,7 @@ public class DirectionalViewpager extends ViewGroup {
         } else {
             for (int i = 0; i < childCount; i++) {
                 final View child = getChildAt(i);
-                final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                 lp.childIndex = i;
                 if (!lp.isDecor && lp.heightFactor == 0.f) {
                     // 0 means requery the adapter for this, it doesn't have a valid width.
@@ -1551,52 +1541,6 @@ public class DirectionalViewpager extends ViewGroup {
      * state, in which case it should implement a subclass of this which
      * contains that state.
      */
-    public static class SavedState extends BaseSavedState {
-        int position;
-        Parcelable adapterState;
-        ClassLoader loader;
-
-        public SavedState(Parcelable superState) {
-            super(superState);
-        }
-
-        @Override
-        public void writeToParcel(Parcel out, int flags) {
-            super.writeToParcel(out, flags);
-            out.writeInt(position);
-            out.writeParcelable(adapterState, flags);
-        }
-
-        @Override
-        public String toString() {
-            return "FragmentPager.SavedState{"
-                    + Integer.toHexString(System.identityHashCode(this))
-                    + " position=" + position + "}";
-        }
-
-        public static final Creator<SavedState> CREATOR
-                = ParcelableCompat.newCreator(new ParcelableCompatCreatorCallbacks<SavedState>() {
-            @Override
-            public SavedState createFromParcel(Parcel in, ClassLoader loader) {
-                return new SavedState(in, loader);
-            }
-
-            @Override
-            public SavedState[] newArray(int size) {
-                return new SavedState[size];
-            }
-        });
-
-        SavedState(Parcel in, ClassLoader loader) {
-            super(in);
-            if (loader == null) {
-                loader = getClass().getClassLoader();
-            }
-            position = in.readInt();
-            adapterState = in.readParcelable(loader);
-            this.loader = loader;
-        }
-    }
 
     @Override
     public Parcelable onSaveInstanceState() {
@@ -1634,7 +1578,7 @@ public class DirectionalViewpager extends ViewGroup {
         if (!checkLayoutParams(params)) {
             params = generateLayoutParams(params);
         }
-        final LayoutParams lp = (LayoutParams) params;
+        final PagerLayoutParams lp = (PagerLayoutParams) params;
         lp.isDecor |= child instanceof Decor;
         if (mInLayout) {
             if (lp != null && lp.isDecor) {
@@ -1740,7 +1684,7 @@ public class DirectionalViewpager extends ViewGroup {
         for (int i = 0; i < size; ++i) {
             final View child = getChildAt(i);
             if (child.getVisibility() != GONE) {
-                final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                 if (lp != null && lp.isDecor) {
                     final int hgrav = lp.gravity & Gravity.HORIZONTAL_GRAVITY_MASK;
                     final int vgrav = lp.gravity & Gravity.VERTICAL_GRAVITY_MASK;
@@ -1798,7 +1742,7 @@ public class DirectionalViewpager extends ViewGroup {
                 if (DEBUG) Log.v(TAG, "Measuring #" + i + " " + child
                         + ": " + mChildWidthMeasureSpec);
 
-                final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                 if (lp == null || !lp.isDecor) {
                     if (isHorizontal()) {
                         int widthSpec = MeasureSpec.makeMeasureSpec(
@@ -1906,7 +1850,7 @@ public class DirectionalViewpager extends ViewGroup {
         for (int i = 0; i < count; i++) {
             final View child = getChildAt(i);
             if (child.getVisibility() != GONE) {
-                final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                 int childLeft = 0;
                 int childTop = 0;
                 if (lp.isDecor) {
@@ -1965,7 +1909,7 @@ public class DirectionalViewpager extends ViewGroup {
             for (int i = 0; i < count; i++) {
                 final View child = getChildAt(i);
                 if (child.getVisibility() != GONE) {
-                    final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                    final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                     ItemInfo ii;
                     if (!lp.isDecor && (ii = infoForChild(child)) != null) {
                         int loff = (int) (childWidth * ii.offset);
@@ -2000,7 +1944,7 @@ public class DirectionalViewpager extends ViewGroup {
             for (int i = 0; i < count; i++) {
                 final View child = getChildAt(i);
                 if (child.getVisibility() != GONE) {
-                    final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                    final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                     ItemInfo ii;
                     if (!lp.isDecor && (ii = infoForChild(child)) != null) {
                         int toff = (int) (childHeight * ii.offset);
@@ -2141,7 +2085,7 @@ public class DirectionalViewpager extends ViewGroup {
                 final int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     final View child = getChildAt(i);
-                    final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                    final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                     if (!lp.isDecor) continue;
 
                     final int hgrav = lp.gravity & Gravity.HORIZONTAL_GRAVITY_MASK;
@@ -2179,7 +2123,7 @@ public class DirectionalViewpager extends ViewGroup {
                 final int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     final View child = getChildAt(i);
-                    final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                    final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
 
                     if (lp.isDecor) continue;
                     final float transformPos = (float) (child.getLeft() - scrollX) / getClientWidth();
@@ -2195,7 +2139,7 @@ public class DirectionalViewpager extends ViewGroup {
                 final int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     final View child = getChildAt(i);
-                    final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                    final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
                     if (!lp.isDecor) continue;
 
                     final int vgrav = lp.gravity & Gravity.VERTICAL_GRAVITY_MASK;
@@ -2238,7 +2182,7 @@ public class DirectionalViewpager extends ViewGroup {
                 final int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     final View child = getChildAt(i);
-                    final LayoutParams lp = (LayoutParams) child.getLayoutParams();
+                    final PagerLayoutParams lp = (PagerLayoutParams) child.getLayoutParams();
 
                     if (lp.isDecor) continue;
 
@@ -3821,7 +3765,7 @@ public class DirectionalViewpager extends ViewGroup {
 
     @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
-        return new LayoutParams();
+        return new PagerLayoutParams();
     }
 
     @Override
@@ -3831,12 +3775,12 @@ public class DirectionalViewpager extends ViewGroup {
 
     @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams p) {
-        return p instanceof LayoutParams && super.checkLayoutParams(p);
+        return p instanceof PagerLayoutParams && super.checkLayoutParams(p);
     }
 
     @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attrs) {
-        return new LayoutParams(getContext(), attrs);
+        return new PagerLayoutParams(getContext(), attrs);
     }
 
     class MyAccessibilityDelegate extends AccessibilityDelegateCompat {
@@ -3948,67 +3892,7 @@ public class DirectionalViewpager extends ViewGroup {
      * Layout parameters that should be supplied for views added to a
      * ViewPager.
      */
-    public static class LayoutParams extends ViewGroup.LayoutParams {
-        /**
-         * true if this view is a decoration on the pager itself and not
-         * a view supplied by the adapter.
-         */
-        public boolean isDecor;
 
-        /**
-         * Gravity setting for use on decor views only:
-         * Where to position the view page within the overall ViewPager
-         * container; constants are defined in {@link Gravity}.
-         */
-        public int gravity;
-
-        /**
-         * Width as a 0-1 multiplier of the measured pager width
-         */
-        float widthFactor = 0.f;
-
-        float heightFactor = 0.f;
-
-        /**
-         * true if this view was added during layout and needs to be measured
-         * before being positioned.
-         */
-        boolean needsMeasure;
-
-        /**
-         * Adapter position this view is for if !isDecor
-         */
-        int position;
-
-        /**
-         * Current child index within the ViewPager that this view occupies
-         */
-        int childIndex;
-
-        public LayoutParams() {
-            super(FILL_PARENT, FILL_PARENT);
-        }
-
-        public LayoutParams(Context context, AttributeSet attrs) {
-            super(context, attrs);
-
-            final TypedArray a = context.obtainStyledAttributes(attrs, LAYOUT_ATTRS);
-            gravity = a.getInteger(0, Gravity.TOP);
-            a.recycle();
-        }
-    }
-
-    static class ViewPositionComparator implements Comparator<View> {
-        @Override
-        public int compare(View lhs, View rhs) {
-            final LayoutParams llp = (LayoutParams) lhs.getLayoutParams();
-            final LayoutParams rlp = (LayoutParams) rhs.getLayoutParams();
-            if (llp.isDecor != rlp.isDecor) {
-                return llp.isDecor ? 1 : -1;
-            }
-            return llp.position - rlp.position;
-        }
-    }
 
     public void setDirection(Direction direction) {
         mDirection = direction.name();
